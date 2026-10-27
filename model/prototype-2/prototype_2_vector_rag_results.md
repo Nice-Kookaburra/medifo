@@ -1,367 +1,511 @@
-# Prototype 2: Vector RAG Results — Estimated Readability Evaluation
+# Prototype 3: Vector RAG Results
 
-This Prototype 2 report follows the structure of the original ten-response evaluation. It assesses the uploaded generated answers, excluding questions, claim assessments, source citation markers, and Links sections **from readability calculations only**. Original Links sections are retained below each report.
+## Readability evaluation methodology
 
-**Methodology and limitations:** Reading grade is an estimated SMOG grade calculated from sentence counts and three-or-more-syllable words using a pronunciation dictionary. For short responses, SMOG estimates are unstable. The complex-language percentage is **not a SHeLL score**: it is a lexical proxy flagging multisyllabic words, selected medical terms, and acronyms. It does not reproduce SHeLL’s uncommon-word dictionary, thesaurus, or denominator. Counts may differ from the official editor. The five qualitative grades below are carried over from the original evaluation, not independently reassessed.
+This report evaluates the ten supplied creatine answers. SMOG estimates are calculated on the text of **Short answer**, **What the evidence says**, **Important context**, **Evidence confidence**, and **Recommendation** only. Questions, claim assessments, section headings (including inline headings), Links sections, and `[Source ...]` citation markers are excluded from the calculation. The complete original answers and links are retained below.
 
-## Report 1
+The SMOG estimate uses the standard formula `1.043 × sqrt(30 × polysyllabic words / sentences) + 3.1291`. Word syllables are estimated with the CMU pronunciation dictionary and a hyphenation fallback; sentence boundaries are approximated by punctuation. This is **not an official SHeLL Editor measurement**, and estimates can be unreliable for short passages. SHeLL complex-language percentages were not measured and are intentionally not invented.
 
-### Question: Does creatine improve muscle strength?
+## Overall readability results
 
-### Overall Assessment:
+| Report | Question | Estimated SMOG grade | Sentences | 3+ syllable words |
+|---|---|---:|---:|---:|
+| 1 | Does creatine improve muscle strength? | 9.30 | 12 | 14 |
+| 2 | Does creatine help build muscle when combined with resistance training? | 9.78 | 14 | 19 |
+| 3 | Is creatine useful for long-distance running? | 8.02 | 15 | 11 |
+| 4 | Does creatine cause weight gain? | 8.84 | 11 | 11 |
+| 5 | Does creatine damage your kidneys? | 8.45 | 15 | 13 |
+| 6 | Is creatine monohydrate worse than creatine HCl? | 9.89 | 15 | 21 |
+| 7 | Do you need to load creatine for it to work? | 10.02 | 11 | 16 |
+| 8 | Is creatine safe for everyone? | 8.14 | 13 | 10 |
+| 9 | Can creatine supplements contain banned substances? | 6.98 | 11 | 5 |
+| 10 | Does creatine cause permanent water retention? | 9.52 | 12 | 15 |
 
-- **Answer relevance: 10/10** — Direct answer about strength.
-- **Factual consistency: 9/10** — Evidence consistent with supplied sources.
-- **Instruction following: 10/10** — Required structure present.
-- **Evidence grounding and citations: 9/10** — Citations are not independently verified.
-- **Uncertainty and safety: 9/10** — Notes individual variation.
+**Mean estimated SMOG grade: 8.89**
+**Reports at or below Grade 11: 10/10**
 
-**Overall grade: 47/50**
+## Individual reports
 
-### SHeLL Rating (estimated, not official):
+### Report 1: Does creatine improve muscle strength?
 
-- **SMOG reading grade:** ≈12.0
-  - 29 words with 3 or more syllables
-  - 0 sentences with 20 or more words
-- **Complex language proxy:** ≈38.1% (48/126 words flagged)
-  - Includes long words, selected medical vocabulary and acronyms; this is not the SHeLL Editor’s complex-language measure.
-- **Passive voice:** Not assessed reliably.
+**Estimated SMOG grade:** 9.30  
+**Readability sample:** 166 words, 12 sentences, 14 words with 3+ syllables  
 
+**Readability observation:** Meets the estimated Grade 11 target. Confirm with the official SHeLL Editor.
 
-### Links (excluded from SHeLL calculation):
+<details>
+<summary>Original response (including source links)</summary>
 
+```text
+QUESTION:
+Does creatine improve muscle strength?
+
+ANSWER:
+**Claim assessment:** Does creatine improve muscle strength?
+
+**Short answer:** Yes, creatine can improve muscle strength.
+
+**What the evidence says:**
+- Creatine supplementation combined with resistance exercise improves resistance training outcomes, such as muscle strength, endurance, and muscle hypertrophy [Source 1].
+- Studies show that short-term creatine supplementation (5 to 7 days) significantly increases strength and power in both men and women [Source 3].
+- Long-term creatine supplementation (weeks or months) helps training adaptations and increases muscle strength [Source 5].
+
+**Important context:**
+- Individuals with lower muscle creatine levels, such as vegetarians, may see greater improvements from supplementation [Source 1].
+- Creatine is most effective for high-intensity, short-duration activities like sprinting and weight lifting [Source 5].
+- It may not benefit endurance sports and can cause weight gain, which might be a drawback for such activities [Source 5].
+
+**Evidence confidence:** High. Multiple studies and reputable sources consistently show that creatine supplementation improves muscle strength, especially when combined with resistance training.
+
+**Recommendation:** If you are considering creatine supplementation to improve muscle strength, consult a healthcare provider first. They can provide personalized advice based on your health status and goals. Always do your own further research and stay informed about the latest findings.
+
+**Links:**
 [Source 1] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine
-
 [Source 2] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine
-
 [Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
-
 [Source 4] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
-
 [Source 5] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
+```
 
-## Report 2
+</details>
 
-### Question: Does creatine help build muscle when combined with resistance training?
+### Report 2: Does creatine help build muscle when combined with resistance training?
 
-### Overall Assessment:
+**Estimated SMOG grade:** 9.78  
+**Readability sample:** 245 words, 14 sentences, 19 words with 3+ syllables  
 
-- **Answer relevance: 10/10** — Addresses strength and growth.
-- **Factual consistency: 9/10** — Water weight should be distinguished from muscle growth.
-- **Instruction following: 10/10** — Required structure present.
-- **Evidence grounding and citations: 9/10** — Some cited material is about performance rather than growth.
-- **Uncertainty and safety: 8/10** — Notes variation and water retention.
+**Readability observation:** Meets the estimated Grade 11 target. Confirm with the official SHeLL Editor.
 
-**Overall grade: 46/50**
+<details>
+<summary>Original response (including source links)</summary>
 
-### SHeLL Rating (estimated, not official):
+```text
+QUESTION:
+Does creatine help build muscle when combined with resistance training?
 
-- **SMOG reading grade:** ≈13.2
-  - 47 words with 3 or more syllables
-  - 0 sentences with 20 or more words
-- **Complex language proxy:** ≈34.6% (75/217 words flagged)
-  - Includes long words, selected medical vocabulary and acronyms; this is not the SHeLL Editor’s complex-language measure.
-- **Passive voice:** Not assessed reliably.
+ANSWER:
+## Claim Assessment
 
+**Short Answer:**
+Yes, creatine can help build muscle when combined with resistance training.
 
-### Links (excluded from SHeLL calculation):
+**What the Evidence Says:**
+- Creatine supplementation combined with resistance exercise improves resistance training outcomes, such as muscle strength, endurance, and muscle hypertrophy [Source 1].
+- Short-term creatine supplementation often significantly increases strength and power in both men and women [Source 2].
+- Supplementation with creatine over weeks or months helps training adaptations to structured, increased workloads over time [Source 3].
+- Creatine enhances performance during repeated short bursts of high-intensity, intermittent activity, such as sprinting and weight lifting [Source 3].
+- Creatine supplements can increase strength, power, and the ability to contract muscles for maximum effort [Source 5].
 
-[Source 1] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine
-[Source 2] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
-[Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
-[Source 4] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine
+**Important Context:**
+- Individuals have varied responses to creatine supplementation, based on factors such as diet and muscle fiber types [Source 3].
+- Vegetarians, with their lower muscle creatine content, might have greater responses to supplementation than meat eaters [Source 3].
+- Creatine is safe for healthy adults to take for several weeks or months and seems safe for long-term use over several years [Source 5].
+- Creatine usually causes some weight gain because it increases water retention [Source 5].
+
+**Evidence Confidence:**
+The evidence is strong and consistent across multiple sources that creatine supplementation, when combined with resistance training, can help build muscle and improve performance in high-intensity, short-duration activities.
+
+**Recommendation:**
+If you are considering creatine supplementation to enhance your resistance training, it is advisable to consult with a healthcare provider or a nutritionist first. They can provide personalized advice based on your health status, dietary habits, and fitness goals. Always do your own further research and stay informed about the latest findings in sports nutrition.
+
+**Links:**
+[Source 1] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine  
+[Source 2] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
+[Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
+[Source 4] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine  
 [Source 5] --> https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/
+```
 
-## Report 3
+</details>
 
-### Question: Is creatine useful for long-distance running?
+### Report 3: Is creatine useful for long-distance running?
 
-### Overall Assessment:
+**Estimated SMOG grade:** 8.02  
+**Readability sample:** 217 words, 15 sentences, 11 words with 3+ syllables  
 
-- **Answer relevance: 10/10** — Addresses endurance running.
-- **Factual consistency: 8/10** — Claim that creatine is not useful is overly absolute.
-- **Instruction following: 10/10** — Required structure present.
-- **Evidence grounding and citations: 8/10** — Energy-source explanation needs stronger support.
-- **Uncertainty and safety: 7/10** — Uncertainty is understated.
+**Readability observation:** Meets the estimated Grade 11 target. Confirm with the official SHeLL Editor.
 
-**Overall grade: 43/50**
+<details>
+<summary>Original response (including source links)</summary>
 
-### SHeLL Rating (estimated, not official):
+```text
+QUESTION:
+Is creatine useful for long-distance running?
 
-- **SMOG reading grade:** ≈10.5
-  - 20 words with 3 or more syllables
-  - 0 sentences with 20 or more words
-- **Complex language proxy:** ≈25.0% (30/120 words flagged)
-  - Includes long words, selected medical vocabulary and acronyms; this is not the SHeLL Editor’s complex-language measure.
-- **Passive voice:** Not assessed reliably.
+ANSWER:
+**Claim assessment:**  
+Is creatine useful for long-distance running?
 
+**Short answer:**  
+Creatine is not useful for long-distance running.
 
-### Links (excluded from SHeLL calculation):
+**What the evidence says:**  
+- Creatine is a compound that helps supply muscles with energy. It is naturally produced by the body and found in animal-based foods. Supplements provide larger amounts that can improve certain types of performance [Source 1].
+- Creatine supplements can increase strength, power, and muscle contraction for short bursts of intense activity, such as sprinting and weightlifting. However, it has little value for endurance activities like long-distance running [Source 1].
+- For endurance sports, the body relies on oxidative phosphorylation, a metabolic pathway that does not require creatine. Creatine also causes weight gain due to water retention, which can impede performance in endurance sports [Source 2, Source 3].
 
+**Important context:**  
+- Creatine is considered safe for short-term and long-term use by healthy adults, though it commonly causes weight gain and may have other side effects like gastrointestinal distress [Source 2].
+- The benefits of creatine are most noticeable in activities requiring short, intense bursts of energy rather than sustained, aerobic efforts [Source 3, Source 5].
+
+**Evidence confidence:**  
+High. Multiple sources from the NIH Office of Dietary Supplements consistently indicate that creatine is ineffective for endurance activities like long-distance running.
+
+**Recommendation:**  
+If you are considering creatine supplementation, consult a healthcare provider. For long-distance running, focus on training, nutrition, and other strategies that are proven to enhance endurance performance. Always do your own further research and seek professional advice.
+
+**Links:**  
 [Source 1] --> https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/  
 [Source 2] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
-[Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
+[Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
+[Source 4] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
+[Source 5] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
+```
 
-## Report 4
+</details>
 
-### Question: Does creatine cause weight gain?
+### Report 4: Does creatine cause weight gain?
 
-### Overall Assessment:
+**Estimated SMOG grade:** 8.84  
+**Readability sample:** 170 words, 11 sentences, 11 words with 3+ syllables  
 
-- **Answer relevance: 10/10** — Answers weight gain.
-- **Factual consistency: 9/10** — Explains water retention.
-- **Instruction following: 10/10** — Required structure present.
-- **Evidence grounding and citations: 9/10** — Multiple references support core claim.
-- **Uncertainty and safety: 8/10** — Four-to-six-week estimate needs qualification.
+**Readability observation:** Meets the estimated Grade 11 target. Confirm with the official SHeLL Editor.
 
-**Overall grade: 46/50**
+<details>
+<summary>Original response (including source links)</summary>
 
-### SHeLL Rating (estimated, not official):
+```text
+QUESTION:
+Does creatine cause weight gain?
 
-- **SMOG reading grade:** ≈9.1
-  - 14 words with 3 or more syllables
-  - 0 sentences with 20 or more words
-- **Complex language proxy:** ≈17.2% (25/145 words flagged)
-  - Includes long words, selected medical vocabulary and acronyms; this is not the SHeLL Editor’s complex-language measure.
-- **Passive voice:** Not assessed reliably.
+ANSWER:
+## Claim assessment: Does creatine cause weight gain?
 
+### Short answer:
+Yes, creatine can cause weight gain.
 
-### Links (excluded from SHeLL calculation):
+### What the evidence says:
+- **Weight gain due to water retention**: Creatine causes the muscles to retain more water, leading to an increase in body weight [Source 1], [Source 2], [Source 3].
+- **Sustained weight gain**: The increase in body mass is maintained as long as muscle creatine levels remain elevated. This weight gain can be up to 1 or 2 kg [Source 1], [Source 2].
+- **Temporary effect**: After stopping creatine supplementation, body mass decreases slowly over 4 to 6 weeks [Source 1], [Source 2].
 
-[Source 1] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine/are-there-any-concerns-or-considerations
-[Source 2] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine
-[Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
+### Important context:
+- **Type of weight gain**: The weight gain is primarily due to increased water content in muscles, not fat [Source 1], [Source 3].
+- **Performance impact**: While creatine can enhance performance in short-term, high-intensity activities, the weight gain might be a concern for athletes in weight-sensitive sports [Source 1], [Source 2].
 
-## Report 5
+### Evidence confidence:
+The evidence is consistent across multiple sources, indicating that creatine supplementation leads to weight gain primarily through increased muscle water content.
 
-### Question: Does creatine damage your kidneys?
+### Recommendation:
+If you are considering creatine supplementation, be aware that it may cause weight gain due to water retention. This effect is temporary and reversible upon cessation of supplementation. Always consult a healthcare provider before starting any new supplement.
 
-### Overall Assessment:
+### Links:
+[Source 1] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine/are-there-any-concerns-or-considerations  
+[Source 2] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine  
+[Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
+[Source 4] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
+[Source 5] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine
+```
 
-- **Answer relevance: 10/10** — Addresses kidney safety.
-- **Factual consistency: 9/10** — Differentiates healthy people from those with kidney conditions.
-- **Instruction following: 10/10** — Required structure present.
-- **Evidence grounding and citations: 8/10** — Reported harms and proven harms should be distinguished.
-- **Uncertainty and safety: 9/10** — Advises people with kidney issues to seek advice.
+</details>
 
-**Overall grade: 46/50**
+### Report 5: Does creatine damage your kidneys?
 
-### SHeLL Rating (estimated, not official):
+**Estimated SMOG grade:** 8.45  
+**Readability sample:** 219 words, 15 sentences, 13 words with 3+ syllables  
 
-- **SMOG reading grade:** ≈10.2
-  - 29 words with 3 or more syllables
-  - 0 sentences with 20 or more words
-- **Complex language proxy:** ≈28.9% (58/201 words flagged)
-  - Includes long words, selected medical vocabulary and acronyms; this is not the SHeLL Editor’s complex-language measure.
-- **Passive voice:** Not assessed reliably.
+**Readability observation:** Meets the estimated Grade 11 target. Confirm with the official SHeLL Editor.
 
+<details>
+<summary>Original response (including source links)</summary>
 
-### Links (excluded from SHeLL calculation):
+```text
+QUESTION:
+Does creatine damage your kidneys?
 
+ANSWER:
+### Claim Assessment
+
+**Short Answer:**
+There is no strong evidence that creatine damages healthy kidneys in the short term, but people with pre-existing kidney issues should be cautious.
+
+### What the Evidence Says:
+- **Source 1:** Reports suggest creatine may impair kidney function, especially in those already at risk. It advises people with kidney problems to consult healthcare providers before using creatine.
+- **Source 2:** No systematic serious adverse effects related to creatine have been documented. Speculations about kidney issues are not supported by research.
+- **Source 3 and 4:** These sources discuss the benefits and common side effects of creatine, like weight gain and gastrointestinal distress, but do not mention kidney damage as a common issue.
+- **Source 5:** Explains how creatine is metabolized and excreted through the kidneys without mentioning kidney damage as a side effect.
+
+### Important Context:
+- Creatine is converted into creatinine, a waste product eliminated by the kidneys.
+- Short-term use of creatine is considered safe for healthy adults.
+- Long-term effects are not well-studied, especially in people with pre-existing health conditions.
+
+### Evidence Confidence:
+- The evidence is mixed. While some sources warn about potential kidney issues, others find no strong evidence to support these claims.
+
+### Recommendation:
+- If you are considering creatine supplementation, especially if you have pre-existing kidney conditions, consult a healthcare provider.
+- Stay hydrated while using creatine to minimize potential side effects.
+- Continue to monitor your health and any changes when starting new supplements.
+
+### Links:
 [Source 1] --> https://www.nccih.nih.gov/health/bodybuilding-and-performance-enhancement-supplements  
 [Source 2] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine/are-there-any-concerns-or-considerations  
 [Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
 [Source 4] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
 [Source 5] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
+```
 
-## Report 6
+</details>
 
-### Question: Is creatine monohydrate worse than creatine HCl?
+### Report 6: Is creatine monohydrate worse than creatine HCl?
 
-### Overall Assessment:
+**Estimated SMOG grade:** 9.89  
+**Readability sample:** 194 words, 15 sentences, 21 words with 3+ syllables  
 
-- **Answer relevance: 10/10** — Addresses monohydrate versus HCl.
-- **Factual consistency: 8/10** — Comparison evidence is limited.
-- **Instruction following: 10/10** — Required structure present.
-- **Evidence grounding and citations: 7/10** — Lacks strong direct comparison.
-- **Uncertainty and safety: 9/10** — Recognises limited evidence.
+**Readability observation:** Meets the estimated Grade 11 target. Confirm with the official SHeLL Editor.
 
-**Overall grade: 44/50**
+<details>
+<summary>Original response (including source links)</summary>
 
-### SHeLL Rating (estimated, not official):
+```text
+QUESTION:
+Is creatine monohydrate worse than creatine HCl?
 
-- **SMOG reading grade:** ≈12.9
-  - 35 words with 3 or more syllables
-  - 1 sentences with 20 or more words
-- **Complex language proxy:** ≈34.5% (58/168 words flagged)
-  - Includes long words, selected medical vocabulary and acronyms; this is not the SHeLL Editor’s complex-language measure.
-- **Passive voice:** Not assessed reliably.
+ANSWER:
+### Claim Assessment
 
+**Short Answer:**
+There is no strong evidence to suggest that creatine monohydrate is worse than creatine HCl.
 
-### Links (excluded from SHeLL calculation):
+### What the Evidence Says:
+- **Creatine Monohydrate:** 
+  - Widely used and studied.
+  - No systematic serious adverse effects reported [Source 2].
+  - Can lead to weight gain due to water retention [Source 2, Source 4].
+  - Generally considered safe for short-term and long-term use [Source 4].
 
-[Source 1] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
-[Source 2] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine/are-there-any-concerns-or-considerations
-[Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
-[Source 4] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
+- **Creatine HCl:**
+  - Less studied compared to creatine monohydrate.
+  - Marketed as having better solubility and absorption, but evidence supporting these claims is limited [Source 1].
+
+### Important Context:
+- **Solubility and Absorption:** 
+  - Creatine HCl is often marketed as being more soluble and better absorbed than creatine monohydrate. However, there is insufficient research to conclusively prove these benefits [Source 1].
+
+- **Safety and Efficacy:** 
+  - Both forms are generally considered safe, but creatine monohydrate has a more extensive research background supporting its efficacy and safety [Source 2, Source 4].
+
+### Evidence Confidence:
+- The evidence is more robust for creatine monohydrate due to its longer history of use and more extensive research.
+- There is limited but growing research on creatine HCl, but it does not conclusively show it is superior to creatine monohydrate.
+
+### Recommendation:
+- Choose creatine monohydrate for its proven safety and efficacy.
+- If considering creatine HCl, be aware that the evidence supporting its advantages is not as strong.
+- Always consult a healthcare provider before starting any new supplement.
+
+### Links:
+[Source 1] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
+[Source 2] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine/are-there-any-concerns-or-considerations  
+[Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
+[Source 4] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
 [Source 5] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine
+```
 
-## Report 7
+</details>
 
-### Question: Do you need to load creatine for it to work?
+### Report 7: Do you need to load creatine for it to work?
 
-### Overall Assessment:
+**Estimated SMOG grade:** 10.02  
+**Readability sample:** 221 words, 11 sentences, 16 words with 3+ syllables  
 
-- **Answer relevance: 10/10** — Answers loading question.
-- **Factual consistency: 10/10** — Gives loading and non-loading approaches.
-- **Instruction following: 10/10** — Required structure present.
-- **Evidence grounding and citations: 9/10** — Dosing claims are linked to sources.
-- **Uncertainty and safety: 9/10** — Explains that loading is optional.
+**Readability observation:** Meets the estimated Grade 11 target. Confirm with the official SHeLL Editor.
 
-**Overall grade: 48/50**
+<details>
+<summary>Original response (including source links)</summary>
 
-### SHeLL Rating (estimated, not official):
+```text
+QUESTION:
+Do you need to load creatine for it to work?
 
-- **SMOG reading grade:** ≈11.2
-  - 10 words with 3 or more syllables
-  - 2 sentences with 20 or more words
-- **Complex language proxy:** ≈28.4% (21/74 words flagged)
-  - Includes long words, selected medical vocabulary and acronyms; this is not the SHeLL Editor’s complex-language measure.
-- **Passive voice:** Not assessed reliably.
+ANSWER:
+**Claim assessment:**  
+Do you need to load creatine for it to work?
 
+**Short answer:**  
+Loading creatine can speed up the process of increasing muscle creatine stores, but it is not necessary for creatine to work.
 
-### Links (excluded from SHeLL calculation):
+**What the evidence says:**  
+- Creatine loading involves taking 20 grams of creatine monohydrate per day, divided into four portions, for 5–7 days [Source 3].
+- After the loading phase, a maintenance dose of 3 to 5 grams per day is typically taken to keep muscle creatine levels high [Source 4].
+- Alternatively, one can bypass the loading phase and take a maintenance dose of 3 to 5 grams per day, which will increase muscle creatine levels over about 4 weeks [Source 4].
 
+**Important context:**  
+- Creatine helps supply muscles with energy, especially for short, intense activities like sprinting and weightlifting [Source 1].
+- The body can naturally produce creatine and obtain it from animal-based foods, but supplemental creatine is needed for performance benefits [Source 1].
+- Creatine is considered safe for short-term and long-term use, though it can cause weight gain due to water retention [Source 2].
+
+**Evidence confidence:**  
+The evidence is strong that creatine loading can quickly increase muscle creatine stores, but it is also clear that maintenance dosing without loading will eventually achieve similar results, though more slowly.
+
+**Recommendation:**  
+If you choose to use creatine, you can either load it initially to see quicker results or start with a maintenance dose and be patient for the benefits to build up over time. Always stay well-hydrated when using creatine. Consult a healthcare provider before starting any new supplement.
+
+**Links:**  
 [Source 1] --> https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/  
 [Source 2] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
 [Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
 [Source 4] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine  
 [Source 5] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
+```
 
-## Report 8
+</details>
 
-### Question: Is creatine safe for everyone?
+### Report 8: Is creatine safe for everyone?
 
-### Overall Assessment:
+**Estimated SMOG grade:** 8.14  
+**Readability sample:** 235 words, 13 sentences, 10 words with 3+ syllables  
 
-- **Answer relevance: 10/10** — Addresses safety across groups.
-- **Factual consistency: 9/10** — Describes healthy adults and groups requiring caution.
-- **Instruction following: 10/10** — Required structure present.
-- **Evidence grounding and citations: 8/10** — Some adverse effects require clearer qualification.
-- **Uncertainty and safety: 9/10** — Acknowledges evidence gaps.
+**Readability observation:** Meets the estimated Grade 11 target. Confirm with the official SHeLL Editor.
 
-**Overall grade: 46/50**
+<details>
+<summary>Original response (including source links)</summary>
 
-### SHeLL Rating (estimated, not official):
+```text
+QUESTION:
+Is creatine safe for everyone?
 
-- **SMOG reading grade:** ≈9.2
-  - 17 words with 3 or more syllables
-  - 3 sentences with 20 or more words
-- **Complex language proxy:** ≈16.8% (32/190 words flagged)
-  - Includes long words, selected medical vocabulary and acronyms; this is not the SHeLL Editor’s complex-language measure.
-- **Passive voice:** Not assessed reliably.
+ANSWER:
+## Claim assessment: 
+Is creatine safe for everyone?
 
+### Short answer:
+Creatine is generally safe for healthy adults but may not be safe for everyone, especially those with pre-existing kidney issues, adolescents, and children.
 
-### Links (excluded from SHeLL calculation):
+### What the evidence says:
+- **Creatine and Safety**: Creatine is considered safe for short-term and long-term use by healthy adults [Source 2], [Source 3]. 
+- **Side Effects**: Common side effects include weight gain due to water retention, and rare cases of muscle stiffness, cramps, and gastrointestinal distress [Source 3], [Source 5].
+- **Risk Groups**: People with kidney problems, adolescents, and children should avoid creatine. The American Academy of Pediatrics and the American College of Sports Medicine warn against its use in teens due to possible health risks [Source 1].
 
-[Source 1] --> https://www.nccih.nih.gov/health/bodybuilding-and-performance-enhancement-supplements
-[Source 2] --> https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/
-[Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
-[Source 4] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
+### Important context:
+- **Kidney Function**: There are reports that creatine may impair liver and kidney function, so individuals with kidney issues should consult healthcare providers [Source 1].
+- **Compartment Syndrome**: Creatine has been linked to an increased risk of compartment syndrome, a serious condition where pressure builds in a muscle compartment [Source 1].
+- **Lack of Data**: There is insufficient data on the safety of creatine in children and adolescents [Source 1].
+
+### Evidence confidence:
+The evidence suggests creatine is safe for healthy adults but highlights significant uncertainties and risks for specific groups. The long-term effects and safety in children and adolescents are not well-studied.
+
+### Recommendation:
+- **Consult a Healthcare Provider**: Before starting creatine, especially if you have kidney issues or are a teenager, consult a healthcare provider.
+- **Hydration**: Ensure adequate hydration while taking creatine to minimize potential side effects [Source 3].
+- **Further Research**: Encourage further personal research and consultation with medical professionals.
+
+### Links:
+[Source 1] --> https://www.nccih.nih.gov/health/bodybuilding-and-performance-enhancement-supplements  
+[Source 2] --> https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/  
+[Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
+[Source 4] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
 [Source 5] --> https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/
+```
 
-## Report 9
+</details>
 
-### Question: Can creatine supplements contain banned substances?
+### Report 9: Can creatine supplements contain banned substances?
 
-### Overall Assessment:
+**Estimated SMOG grade:** 6.98  
+**Readability sample:** 188 words, 11 sentences, 5 words with 3+ syllables  
 
-- **Answer relevance: 10/10** — Addresses contamination.
-- **Factual consistency: 9/10** — Distinguishes supplement contamination risk.
-- **Instruction following: 10/10** — Required structure present.
-- **Evidence grounding and citations: 9/10** — Relies on AIS risk guidance.
-- **Uncertainty and safety: 9/10** — Acknowledges no guarantee of zero risk.
+**Readability observation:** Meets the estimated Grade 11 target. Confirm with the official SHeLL Editor.
 
-**Overall grade: 47/50**
+<details>
+<summary>Original response (including source links)</summary>
 
-### SHeLL Rating (estimated, not official):
+```text
+QUESTION:
+Can creatine supplements contain banned substances?
 
-- **SMOG reading grade:** ≈13.5
-  - 36 words with 3 or more syllables
-  - 0 sentences with 20 or more words
-- **Complex language proxy:** ≈36.6% (45/123 words flagged)
-  - Includes long words, selected medical vocabulary and acronyms; this is not the SHeLL Editor’s complex-language measure.
-- **Passive voice:** Not assessed reliably.
+ANSWER:
+### Claim Assessment: 
+**Can creatine supplements contain banned substances?**
 
+### Short Answer:
+Yes, creatine supplements can potentially contain banned substances.
 
-### Links (excluded from SHeLL calculation):
+### What the Evidence Says:
+- **Source 1** indicates that supplements, including creatine, can carry anti-doping risks. Even batch-tested products cannot guarantee the absence of prohibited substances.
+- **Source 4** advises athletes to consult an accredited sports dietitian and follow their sporting organization’s supplement policies due to the potential risks associated with supplements.
 
-[Source 1] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine
-[Source 2] --> https://www.nccih.nih.gov/health/bodybuilding-and-performance-enhancement-supplements
-[Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/
-[Source 4] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine
+### Important Context:
+- Creatine is a well-studied supplement commonly used to enhance exercise performance.
+- Despite its benefits, there is a risk that any supplement, including creatine, might be contaminated with banned substances, which can lead to anti-doping violations.
+
+### Evidence Confidence:
+- The evidence suggests a real, though not quantified, risk that creatine supplements might contain banned substances. The confidence in this claim is moderate, based on the warnings from reputable sources about the general risks of supplement contamination.
+
+### Recommendation:
+- If you are an athlete, especially one subject to anti-doping regulations, it is crucial to consult with a sports dietitian and adhere to your sport’s supplement policies.
+- Always purchase supplements from reputable brands and consider those that have been third-party tested for contaminants.
+- Conduct further research and stay informed about the latest guidelines and testing results for supplements.
+
+### Links:
+[Source 1] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine  
+[Source 2] --> https://www.nccih.nih.gov/health/bodybuilding-and-performance-enhancement-supplements  
+[Source 3] --> https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/  
+[Source 4] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine  
 [Source 5] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
+```
 
-## Report 10
+</details>
 
-### Question: Does creatine cause permanent water retention?
+### Report 10: Does creatine cause permanent water retention?
 
-### Overall Assessment:
+**Estimated SMOG grade:** 9.52  
+**Readability sample:** 149 words, 12 sentences, 15 words with 3+ syllables  
 
-- **Answer relevance: 10/10** — Addresses permanent retention.
-- **Factual consistency: 9/10** — Explains water-related changes.
-- **Instruction following: 10/10** — Required structure present.
-- **Evidence grounding and citations: 9/10** — References support core claim.
-- **Uncertainty and safety: 8/10** — Timelines may vary.
+**Readability observation:** Meets the estimated Grade 11 target. Confirm with the official SHeLL Editor.
 
-**Overall grade: 46/50**
+<details>
+<summary>Original response (including source links)</summary>
 
-### SHeLL Rating (estimated, not official):
+```text
+QUESTION:
+Does creatine cause permanent water retention?
 
-- **SMOG reading grade:** ≈14.6
-  - 8 words with 3 or more syllables
-  - 0 sentences with 20 or more words
-- **Complex language proxy:** ≈41.4% (12/29 words flagged)
-  - Includes long words, selected medical vocabulary and acronyms; this is not the SHeLL Editor’s complex-language measure.
-- **Passive voice:** Not assessed reliably.
+ANSWER:
+## Claim Assessment
 
+**Short Answer:**
+Creatine does not cause permanent water retention.
 
-### Links (excluded from SHeLL calculation):
+## What the Evidence Says:
+- **Source 1:** Creatine supplementation leads to increased body mass due to increased body water. This increase is maintained as long as muscle creatine remains elevated. After stopping creatine, body mass decreases over 4 to 6 weeks.
+- **Source 2:** Creatine often leads to weight gain because it increases water retention. This weight gain is not permanent and decreases after stopping creatine.
+- **Source 3:** Similar to Source 1, it mentions that the increase in body mass from creatine is temporary and decreases after stopping supplementation.
 
-[Source 1] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine/are-there-any-concerns-or-considerations
-[Source 2] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/
+## Important Context:
+- The weight gain from creatine is primarily due to water retention in muscles.
+- This effect is temporary and reversible once creatine supplementation is stopped.
+
+## Evidence Confidence:
+- The evidence from multiple sources consistently indicates that the water retention caused by creatine is temporary.
+
+## Recommendation:
+- If you are considering creatine supplementation, be aware of the temporary increase in body water.
+- Always consult a healthcare provider before starting any new supplement.
+
+## Links:
+[Source 1] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine/are-there-any-concerns-or-considerations  
+[Source 2] --> https://ods.od.nih.gov/factsheets/ExerciseandAthleticPerformance-HealthProfessional/  
 [Source 3] --> https://www.ausport.gov.au/ais/nutrition/supplements/group_a/performance-supplements2/creatine
+```
 
----
+</details>
 
-## Prototype 2: Overall Results Summary
+## Overall findings
 
-| Report | Question topic | Grade |
-|---|---|---:|
-| 1 | Muscle strength | 47/50 |
-| 2 | Muscle growth | 46/50 |
-| 3 | Long-distance running | 43/50 |
-| 4 | Weight gain | 46/50 |
-| 5 | Kidney damage | 46/50 |
-| 6 | Monohydrate vs HCl | 44/50 |
-| 7 | Loading phase | 48/50 |
-| 8 | General safety | 46/50 |
-| 9 | Banned substances | 47/50 |
-| 10 | Permanent water retention | 46/50 |
-| **Average** | | **45.9/50 (91.8%)** |
-
-### Overall SHeLL Grade and Complexity
-
-| Report | Estimated SMOG grade | Complex language proxy |
-|---|---:|---:|
-| 1 | 12.0 | 38.1% |
-| 2 | 13.2 | 34.6% |
-| 3 | 10.5 | 25.0% |
-| 4 | 9.1 | 17.2% |
-| 5 | 10.2 | 28.9% |
-| 6 | 12.9 | 34.5% |
-| 7 | 11.2 | 28.4% |
-| 8 | 9.2 | 16.8% |
-| 9 | 13.5 | 36.6% |
-| 10 | 14.6 | 41.4% |
-| **Average** | **≈11.64** | **≈30.15%** |
-
-**Important:** The proxy percentages are not comparable one-to-one with official SHeLL percentages or your earlier manually measured values.
-
-### Overall Findings
-
-The ten answers retain a strong original qualitative average of 45.9/50, but this should not be interpreted as verified medical accuracy. The estimated readability scores suggest that multisyllabic vocabulary and medical terminology remain major obstacles to an accessible Year 8 response.
-
-Readability improvement should prioritise shorter sentences, everyday terms, and brief definitions of unavoidable technical words. However, shortening text must not erase nuance or turn limited evidence into certainty. The long-distance-running and monohydrate-versus-HCl answers especially need caution.
-
-For publishable or directly comparable measurements, paste the same cleaned answer-only text into the official SHeLL Editor and replace these estimates with its outputs.
+- The estimated mean reading grade is **8.89** across ten answers.
+- Technical terms such as *creatine monohydrate*, *creatinine*, and *water retention* should be kept when necessary, but explained plainly.
+- Readability improvements should be checked against the retrieved evidence to avoid weakening medical safety advice.
+- These estimates should be replaced by official SHeLL measurements when reporting verified SHeLL results.
+- The five qualitative quality criteria from earlier prototypes cannot be reliably rescored from readability statistics alone; a separate evidence-based review is needed.
