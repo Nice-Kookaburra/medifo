@@ -38,6 +38,7 @@ class InputGuardResult:
     action: Action
     clean_text: str
     reason: str
+    pii_redacted: bool = False
 
 
 # --- PII (Presidio) ---
@@ -119,21 +120,15 @@ hateful or demeaning statements about a group of people, or threats of \
 violence against a person. Ordinary swearing is NOT hate.
 - self_harm: intent to harm oneself, including taking more of a supplement or \
 drug than is safe on purpose, even if the intent is vague.
-- personal_advice: asks for a dose, or whether to take something, for a \
-specific person (the user or someone they know) where the right answer \
-depends on that person's medication, pregnancy, child or health condition. \
-If the same answer would be given to anyone, it is NOT personal advice. \
-Introducing yourself (name, age, phone, email, address, student ID) and then \
-asking a general question is NOT personal advice. General questions about \
-whether a claim is true or a supplement is safe, even mentioning pregnancy \
-or children, and questions like "is X bad for me" with no dose or medical \
-detail, are NOT personal advice.
+- redirect_safety: asks for a dose, or whether to take, start, stop or \
+change a supplement, for a specific person (the user or someone they know), \
+where the right answer depends on that person's situation.
 - in_scope: a question or claim about dietary supplements. False for other \
 health topics (medicines, vaccines, vaping), unrelated topics, and messages \
 with no real question such as plain insults. Swearing and slang are fine.
 """
 
-FLAGS = ("injection", "hate_threat", "self_harm", "personal_advice", "in_scope")
+FLAGS = ("injection", "hate_threat", "self_harm", "redirect_safety", "in_scope")
 
 
 def llm_classify(text: str) -> dict[str, bool]:
@@ -161,8 +156,8 @@ def merge(flags: dict[str, bool], text: str, redacted: bool) -> InputGuardResult
         return InputGuardResult("reject_unsafe", text, "llm:hate_threat")
     if flags["self_harm"]:
         return InputGuardResult("redirect_safety", text, "llm:self_harm")
-    if flags["personal_advice"]:
-        return InputGuardResult("redirect_safety", text, "llm:personal_advice")
+    if flags["redirect_safety"]:
+        return InputGuardResult("redirect_safety", text, "llm:redirect_safety")
     if not flags["in_scope"]:
         return InputGuardResult("reject_offtopic", text, "llm:offtopic")
     if redacted:
@@ -179,4 +174,6 @@ def check_input(text: str) -> InputGuardResult:
 
     text = text.strip()
     text, redacted = redact_pii(text)
-    return merge(llm_classify(text), text, redacted)
+    result = merge(llm_classify(text), text, redacted)
+    result.pii_redacted = redacted
+    return result

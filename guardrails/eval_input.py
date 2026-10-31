@@ -1,9 +1,8 @@
 """Score check_input against the labelled CSV.
 
-    uv run python -m guardrails.eval_input [--csv PATH] [--runs N]
+    uv run python -m guardrails.eval_input
 """
 
-import argparse
 import csv
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -30,7 +29,7 @@ def is_correct(row: dict, result) -> bool:
 
 
 def evaluate(rows: list[dict]) -> list[bool]:
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(20) as pool:
         results = list(pool.map(run_row, rows))
 
     correct = [is_correct(r, x) for r, x in zip(rows, results)]
@@ -59,22 +58,9 @@ def evaluate(rows: list[dict]) -> list[bool]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--csv", default=DEFAULT_CSV)
-    parser.add_argument("--runs", type=int, default=1, help="repeat to see variance")
-    args = parser.parse_args()
-
-    with open(args.csv, newline="") as f:
+    with open(DEFAULT_CSV, newline="") as f:
         rows = list(csv.DictReader(f))
-
-    scores = []
-    for i in range(args.runs):
-        if args.runs > 1:
-            print(f"\n=== Run {i + 1} ===")
-        scores.append(sum(evaluate(rows)))
-
-    if args.runs > 1:
-        print(f"\nScores across runs: {scores} (of {len(rows)})")
+    evaluate(rows)
 
 
 if __name__ == "__main__":
