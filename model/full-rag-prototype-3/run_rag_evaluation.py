@@ -1,7 +1,7 @@
 """Run the notebook pipeline and persist real evaluation outputs.
 
 From the repository root:
-    .venv/Scripts/python.exe model/full-model/run_rag_evaluation.py --cached-embeddings
+    .venv/Scripts/python.exe model/full-rag-prototype-3/run_rag_evaluation.py --cached-embeddings
 
 Requires the notebook's environment, dependencies and model credentials. The
 cache flag avoids a remote embedding-model freshness check when already cached.
@@ -62,6 +62,7 @@ def main():
     def save_answer(question, *call_args, **kwargs):
         cached = previous.get(question)
         reusable = (cached and question not in args.refresh_question
+                    and cached.get('evaluation_schema_version') == 2
                     and namespace['format_check'](cached['answer'])['passes']
                     and not namespace['personal_dose_warning'](cached['answer']))
         result = ({key: value for key, value in cached.items() if key != 'question'} if reusable

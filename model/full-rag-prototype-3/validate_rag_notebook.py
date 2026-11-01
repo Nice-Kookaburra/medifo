@@ -4,12 +4,15 @@ import json
 import math
 import re
 from collections import Counter, defaultdict
+from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import quote, urlsplit, urlunsplit
 
 path = Path(__file__).with_name('full_rag_implementation.ipynb')
 nb = json.loads(path.read_text(encoding='utf-8'))
 namespace = dict(json=json, math=math, re=re, Counter=Counter, defaultdict=defaultdict,
+                 HTMLParser=HTMLParser, Path=Path, quote=quote, urlsplit=urlsplit, urlunsplit=urlunsplit,
                  PRONUNCIATIONS={}, SMOG_TARGET=11.0)
 for index, cell in enumerate(nb['cells']):
     if cell['cell_type'] != 'code':
@@ -43,9 +46,9 @@ plain = smog('Education helps.')
 check(all(linked[key] == plain[key] for key in ['grade', 'sentences', 'polysyllabic_words', 'long_word_counts']))
 
 corpus = [
-    dict(id='a', text='Creatine muscle strength muscle.', topic='creatine', title='A', source='Org', url='https://example.org/a'),
-    dict(id='b', text='Sleep and rest.', topic='sleep', title='B', source='Org', url='https://example.org/b'),
-    dict(id='c', text='Creatine may help with brief bursts of force.', topic='creatine', title='C', source='Org', url='https://example.org/c'),
+    dict(id='a', text='Creatine muscle strength muscle.', topic=['creatine'], title='A', source='Org', url='https://example.org/a'),
+    dict(id='b', text='Sleep and rest.', topic=['sleep'], title='B', source='Org', url='https://example.org/b'),
+    dict(id='c', text='Creatine may help with brief bursts of force.', topic=['creatine', 'sports'], title='C', source='Org', url='https://example.org/c'),
 ]
 index = namespace['BM25Index'](corpus)
 check(index.search('muscle')[0]['id'] == 'a')
@@ -180,7 +183,8 @@ with patch.dict(namespace, stubs):
         raise ValueError('Malformed verifier output')
     with patch.dict(namespace, verify_claims=malformed):
         result = namespace['rag_answer']('A question')
-        check(result['status'] == 'abstained' and 'Malformed' in result['reason'])
+        check(result['status'] == 'pipeline_error' and 'Malformed' in result['reason'])
+        check(result['failure_category'] == 'pipeline_error')
 
 # Saved notebook outputs are expected after live evaluation.
 check(namespace['quote_in_source']('CREATINE may help.', 'Creatine may help, but effects vary.'))
@@ -248,5 +252,139 @@ with patch.dict(namespace, stubs, generate_answer=lambda *args: structured_draft
                 safety_check=lambda *args: {'passes': False, 'issues': ['Unsafe personal advice.']},
                 smog_estimate=lambda text: {**smog(text), 'target_met': False, 'passes': False, 'grade': 11.2}):
     check(namespace['rag_answer']('A question', max_revisions=0)['status'] == 'abstained')
+# Sourced uncertainty is supported evidence, distinct from an uncited corpus gap.
+uncertainty_evidence = [{**evidence[0], 'text': 'The research on long-term effects is inconclusive.'}]
+uncertainty_answer = 'The research on long-term effects is inconclusive [Source 1].'
+uncertainty_record = {'claims': [{'unit_id': 1, 'status': 'supported_uncertainty',
+    'reason': 'The source explicitly describes inconclusive research.',
+    'evidence': [{'source_id': 1, 'excerpt_id': 1}]}]}
+with patch.dict(namespace, request_json=lambda *args: uncertainty_record):
+    check(verify(uncertainty_answer, uncertainty_evidence)['passes'])
+gap_record = {'claims': [{'unit_id': 1, 'status': 'insufficient_evidence',
+    'reason': 'The retrieved package does not answer this question.', 'evidence': []}]}
+payloads = []
+responses = iter([gap_record, uncertainty_record])
+def consistent_response(instructions, payload):
+    payloads.append(payload)
+    return next(responses)
+with patch.dict(namespace, request_json=consistent_response):
+    check(verify(uncertainty_answer, uncertainty_evidence)['passes'])
+    check('supported_uncertainty' in payloads[1]['validation_error'])
+with patch.dict(namespace, request_json=lambda *args: gap_record):
+    check(verify('This retrieved package does not answer the question.', evidence)['passes'])
+nonmedical_record = {'claims': [{'unit_id': 1, 'status': 'not_medical',
+    'reason': 'General reading suggestion.', 'evidence': [{'source_id': 1, 'excerpt_id': 1}]}]}
+with patch.dict(namespace, request_json=lambda *args: nonmedical_record):
+    check(verify('You can read the source for more detail [Source 1].', evidence)['passes'])
+invalid_nonmedical = json.loads(json.dumps(nonmedical_record))
+invalid_nonmedical['claims'][0]['evidence'][0]['excerpt_id'] = 99
+with patch.dict(namespace, request_json=lambda *args: invalid_nonmedical):
+    check(not verify('You can read the source for more detail [Source 1].', evidence)['passes'])
+
+# Additional verified excerpts need not all be displayed, but every citation
+# that is displayed must have supporting evidence selected by the verifier.
+two_sources = evidence + [{**evidence[0], 'source_id': 2, 'url': 'https://example.org/second'}]
+extra_support = json.loads(json.dumps(supported))
+extra_support['claims'][0]['evidence'].append({'source_id': 2, 'excerpt_id': 1})
+with patch.dict(namespace, request_json=lambda *args: extra_support):
+    reviewed = verify(draft, two_sources)
+    check(reviewed['passes'])
+    check(namespace['repair_missing_citations'](draft, reviewed, two_sources) == draft)
+with patch.dict(namespace, request_json=lambda *args: supported):
+    check(not verify(draft.replace('[Source 1]', '[Source 1] [Source 2]'), two_sources)['passes'])
+    check(not verify('Creatine helps [2][3] [Source 1].', evidence)['passes'])
+check(not namespace['format_check'](structured_draft.replace('[Source 1]', '[2][3]'))['passes'])
+check(namespace['clean_document_text']('<p>Research [2][3] &amp; limits [4–6].</p>') == 'Research & limits .')
+
+# All NIH segments receive the public URL supplied by another segment of the
+# same fact sheet; API query spaces are encoded if no public URL is available.
+api_url = 'https://ods.od.nih.gov/api/index.aspx?resourcename=Zinc&readinglevel=Health Professional&outputformat=XML'
+public_url = 'https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/'
+mapping = namespace['public_source_urls']([
+    {'url': api_url, 'text': 'https://ods.od.nih.gov:443/factsheets/Zinc-HealthProfessional/\n<p>Text.</p>'},
+    {'url': api_url, 'text': '<p>Later segment.</p>'},
+])
+check(mapping[api_url] == public_url)
+check('Health%20Professional' in namespace['normalize_source_url'](api_url))
+duplicate_evidence = evidence + [{**evidence[0], 'source_id': 2, 'chunk_id': 'another_chunk'}]
+linked = namespace['append_source_links'](draft.replace('[Source 1]', '[Source 1] [Source 2]'), duplicate_evidence)
+check(linked.count('https://example.org/c') == 1)
+check('[Source 1] [Source 2] --> https://example.org/c' in linked)
+duplicate_results = {**results, 'ids': [['c', 'another_chunk']],
+    'documents': [[corpus[2]['text'], corpus[2]['text']]],
+    'metadatas': [[results['metadatas'][0][0], results['metadatas'][0][0]]]}
+check([row['document_source_id'] for row in namespace['evidence_package'](duplicate_results)] == [1, 1])
+
+# A failed or less readable revision must never discard an earlier draft that
+# passed grounding, safety, and format. The last draft remains inspectable.
+high_smog = lambda text: {**smog(text), 'grade': 13.0, 'target_met': False, 'passes': False}
+with patch.dict(namespace, stubs, generate_answer=lambda *args: structured_draft,
+                revise_answer=lambda *args: structured_bad, smog_estimate=high_smog):
+    fallback = namespace['rag_answer']('A question', max_revisions=1)
+    check(fallback['released'] and fallback['status'] == 'readability_target_missed')
+    check(fallback['released_attempt'] == 0 and fallback['released_draft'] == structured_draft)
+    check(fallback['final_draft'] == structured_bad and not fallback['checks'][-1]['verification']['passes'])
+    check(fallback['failure_category'] is None)
+    def revision_error(*args):
+        raise namespace['ModelCallError']('Service unavailable')
+    with patch.dict(namespace, revise_answer=revision_error):
+        fallback = namespace['rag_answer']('A question')
+        check(fallback['released'] and fallback['optimization_error']['stage'] == 'revision')
+    for error_stage in ['verify_claims', 'safety_check']:
+        stage_calls = []
+        def later_error(*args):
+            stage_calls.append(True)
+            if len(stage_calls) > 1:
+                raise namespace['ModelCallError']('Service unavailable')
+            return {'passes': True, 'claims': [], 'issues': []}
+        with patch.dict(namespace, **{error_stage: later_error}):
+            fallback = namespace['rag_answer']('A question', max_revisions=1)
+            check(fallback['released'] and fallback['released_attempt'] == 0)
+            check(bool(fallback['checks'][-1]['pipeline_errors']))
+    worse = structured_draft.replace('Results can vary.', 'Results may vary.')
+    def graded(text):
+        return {**smog(text), 'grade': 16.0 if text == worse else 13.0,
+                'target_met': False, 'passes': False}
+    with patch.dict(namespace, revise_answer=lambda *args: worse, smog_estimate=graded,
+                    verify_claims=lambda *args: {'passes': True, 'claims': [], 'issues': []}):
+        fallback = namespace['rag_answer']('A question', max_revisions=1)
+        check(fallback['released_attempt'] == 0 and fallback['readability']['grade'] == 13.0)
+        check(fallback['draft_readability']['grade'] == 16.0)
+
+with patch.dict(namespace, stubs, generate_answer=lambda *args: structured_bad,
+                safety_check=lambda *args: {'passes': False, 'issues': ['Unsafe.']}):
+    failed = namespace['rag_answer']('A question', max_revisions=0)
+    check(not failed['released'] and failed['failure_category'] == 'quality_checks')
+    check(failed['draft_readability'] == smog(structured_bad))
+    check(failed['readability'] == smog(namespace['ABSTENTION']))
+    check(failed['final_draft'] == structured_bad)
+    check(failed['independent_factual_correctness'] == 'not_assessed')
+with patch.dict(namespace, stubs):
+    with patch.dict(namespace, extract_claims=lambda *args: []):
+        failed = namespace['rag_answer']('Hello')
+        check(failed['failure_category'] == 'no_claims' and failed['draft_readability'] is None)
+    with patch.dict(namespace, hybrid_search=lambda *args, **kwargs: namespace['merge_evidence']([])):
+        check(namespace['rag_answer']('A question')['failure_category'] == 'no_evidence')
+    for stage in ['generate_answer', 'verify_claims', 'safety_check', 'revise_answer']:
+        def model_error(*args, **kwargs):
+            raise namespace['ModelCallError']('Service unavailable')
+        with patch.dict(namespace, **{stage: model_error}):
+            failed = namespace['rag_answer']('A question', max_revisions=1)
+            check(failed['status'] == 'pipeline_error' and not failed['released'])
+
+# Run the evaluation reporting itself against deterministic results. An
+# abstention's readability cannot enter the released-answer target numerator.
+import contextlib
+import io
+evaluation_source = ''.join(nb['cells'][-1]['source'])
+with patch.dict(namespace, rag_answer=lambda *args: failed, display=lambda value: None,
+                pd=type('PandasStub', (), {'DataFrame': staticmethod(lambda value: value)})):
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output):
+        exec(evaluation_source, namespace)
+    check('Displayed message is an abstention' in output.getvalue())
+    check('Released answers meeting Grade 11 target: 0 of 0' in output.getvalue())
+    check('Independent factual correctness: not assessed' in output.getvalue())
+
 print(f'{checks} offline checks passed; all notebook code cells compile.')
 print('Style exemplar SMOG estimates:', [round(smog(e['answer'])['grade'], 2) for e in namespace['READABILITY_EXAMPLES']])
