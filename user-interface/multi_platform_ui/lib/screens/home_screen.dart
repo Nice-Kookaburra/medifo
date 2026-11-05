@@ -1,6 +1,7 @@
-
 import 'package:flutter/material.dart';
 import '../widgets/claim_input.dart';
+import '../services/overlay_service.dart';
+
 
 class HomeScreen extends StatelessWidget {
   final ValueChanged<String> onCheck;
@@ -128,68 +129,42 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ),
+                    
+          Card(
+            color: Colors.white,
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: ListTile(
+                leading: Icon(
+                  Icons.smart_toy_outlined,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                title: const Text('Floating Medifo Assistant'),
+                subtitle: const Text(
+                  'Check health claims while using other apps.',
+                ),
+                trailing: const Icon(Icons.open_in_new),
+                onTap: () async {
+                  final started = await OverlayService.start();
+
+                  if (!context.mounted) return;
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        started
+                            ? 'Floating assistant activated'
+                            : 'Allow display over other apps, then try again.',
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+
         ],
       ),
     );
   }
-
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return ListView(
-//       padding: const EdgeInsets.all(24),
-//       children: [
-//         const SizedBox(height: 20),        
-//         const SizedBox(height: 48),
-//         const Text(
-//           'Understand health claims.',
-//           style: TextStyle(
-//             fontSize: 30,
-//             fontWeight: FontWeight.bold,
-//           ),
-//         ),
-//         const SizedBox(height: 12),
-//         const Text(
-//           'Check supplement claims using reliable '
-//           'scientific evidence, explained in simple language.',
-//           style: TextStyle(
-//             fontSize: 16,
-//             color: Colors.black54,
-//             height: 1.5,
-//           ),
-//         ),
-//         const SizedBox(height: 32),
-
-//         ClaimInput(onSubmit: onCheck),
-
-//         const SizedBox(height: 32),
-//         const Text(
-//           'Try an example',
-//           style: TextStyle(
-//             fontSize: 18,
-//             fontWeight: FontWeight.w600,
-//           ),
-//         ),
-//         const SizedBox(height: 12),
-//         ...[
-//           'Does creatine improve muscle growth?',
-//           'Does magnesium improve sleep?',
-//           'Can vitamin C prevent colds?',
-//         ].map(
-//           (example) => Card(
-//             color: Colors.white,
-//             elevation: 0,
-//             child: ListTile(
-//               title: Text(example),
-//               trailing: const Icon(
-//                 Icons.arrow_forward_ios,
-//                 size: 16,
-//               ),
-//               onTap: () => onCheck(example),
-//             ),
-//           ),
-//         ),
-//       ],
-//     );
-//   }
 }
