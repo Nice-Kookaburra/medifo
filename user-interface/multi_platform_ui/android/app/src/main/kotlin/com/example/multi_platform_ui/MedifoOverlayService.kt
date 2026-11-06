@@ -24,11 +24,17 @@ class MedifoOverlayService : Service() {
 
     private val teal = Color.rgb(8, 127, 140)
 
+    private var bubbleX = 0
+    private var bubbleY = 0
+
+    private var dimOverlay: View? = null
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
+        loadBubblePosition()
         showBubble()
     }
 
@@ -43,10 +49,12 @@ class MedifoOverlayService : Service() {
         cornerRadius = dp(radius).toFloat()
     }
 
+        
     private fun layoutParams(
         width: Int,
         height: Int,
-        focusable: Boolean = false
+        focusable: Boolean = false,
+        centered: Boolean = false
     ) = WindowManager.LayoutParams(
         width,
         height,
@@ -58,22 +66,42 @@ class MedifoOverlayService : Service() {
         },
         PixelFormat.TRANSLUCENT
     ).apply {
-        gravity = Gravity.TOP or Gravity.START
-        x = dp(20)
-        y = dp(180)
+        gravity = if (centered) {
+            Gravity.CENTER
+        } else {
+            Gravity.TOP or Gravity.START
+        }
+        
+
+        x = if (centered) 0 else bubbleX
+        y = if (centered) 0 else bubbleY
+
         softInputMode =
             WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
     }
 
+
+        
     private fun display(
         view: View,
         width: Int,
         height: Int,
-        focusable: Boolean = false
+        focusable: Boolean = false,
+        dimBackground: Boolean = false,
+        centered: Boolean = false
     ) {
         removeOverlay()
-        val lp = layoutParams(width, height, focusable)
+
+        if (dimBackground) {
+            showDimBackground()
+        } else {
+            removeDimBackground()
+        }
+
+        val lp = layoutParams(width, height, focusable, centered)
+
         windowManager.addView(view, lp)
+
         overlay = view
         params = lp
     }
@@ -150,14 +178,30 @@ class MedifoOverlayService : Service() {
                         moved = true
                     }
 
-                    lp.x = (startX + dx).toInt()
-                    lp.y = (startY + dy).toInt()
+
+                    val screenWidth = resources.displayMetrics.widthPixels
+                    val screenHeight = resources.displayMetrics.heightPixels
+
+                    lp.x = (startX + dx).toInt().coerceIn(
+                        0,
+                        (screenWidth - dp(60)).coerceAtLeast(0)
+                    )
+
+                    lp.y = (startY + dy).toInt().coerceIn(
+                        0,
+                        (screenHeight - dp(60)).coerceAtLeast(0)
+                    )
+
                     windowManager.updateViewLayout(bubble, lp)
                     true
                 }
 
                 MotionEvent.ACTION_UP -> {
-                    if (!moved) showMenu()
+                    if (!moved) {
+                        showMenu()
+                    } else {
+                        saveBubblePosition(lp.x, lp.y)
+                    }
                     true
                 }
 
@@ -166,39 +210,105 @@ class MedifoOverlayService : Service() {
         }
     }
 
+    
     private fun showMenu() {
-        val content = panel("Medifo Assistant")
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(14), dp(18), dp(18))
+            background = background(Color.WHITE, 22)
+            elevation = dp(16).toFloat()
+        }
 
-        content.addView(button("⌨  Type a claim") {
-            showTyping()
-        })
+        content.addView(menuHeader())
 
-        content.addView(button("◎  Circle a claim (Coming soon)") {
-            Toast.makeText(
-                this,
-                "Circle-to-Search will be added later.",
-                Toast.LENGTH_SHORT
-            ).show()
-        })
+        content.addView(
+            Space(this).apply {
+                minimumHeight = dp(12)
+            }
+        )
 
-        content.addView(button("Close menu") {
-            showBubble()
-        })
+        content.addView(
+            menuOption("⌨", "Type a claim") {
+                showTyping()
+            }
+        )
 
-        content.addView(button("Turn off assistant") {
-            stopSelf()
-        })
+        content.addView(
+            Space(this).apply {
+                minimumHeight = dp(10)
+            }
+        )
+
+        content.addView(
+            menuOption(
+                "◌",
+                "Circle a claim",
+                enabled = false
+            ) {
+                // Coming later
+            }
+        )
 
         display(
             content,
-            dp(300),
-            WindowManager.LayoutParams.WRAP_CONTENT
+            dp(330),
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            dimBackground = true,
+            centered = true
         )
     }
 
-    private fun showTyping() {
-        val content = panel("Check a health claim")
 
+        
+    private fun showTyping() {
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(16), dp(20), dp(20))
+            background = background(Color.WHITE, 22)
+            elevation = dp(12).toFloat()
+        }
+
+        // Header: title and close button
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+
+        val title = TextView(this).apply {
+            text = "Check a health claim"
+            textSize = 21f
+            setTextColor(Color.BLACK)
+            setTypeface(null, Typeface.BOLD)
+        }
+
+        header.addView(
+            title,
+            LinearLayout.LayoutParams(
+                0,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                1f
+            )
+        )
+
+        val closeButton = TextView(this).apply {
+            text = "×"
+            textSize = 30f
+            gravity = Gravity.CENTER
+            setTextColor(Color.DKGRAY)
+            contentDescription = "Close typing panel"
+            setOnClickListener {
+                showBubble()
+            }
+        }
+
+        header.addView(
+            closeButton,
+            LinearLayout.LayoutParams(dp(40), dp(40))
+        )
+
+        content.addView(header)
+
+        // Claim input
         val input = EditText(this).apply {
             hint = "Enter a supplement claim..."
             minLines = 2
@@ -208,71 +318,382 @@ class MedifoOverlayService : Service() {
                 android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
         }
 
-        content.addView(input)
-
-        content.addView(button("Check claim") {
-            val claim = input.text.toString().trim()
-
-            if (claim.isEmpty()) {
-                input.error = "Please enter a claim"
-            } else {
-                val keyboard = getSystemService(
-                    Context.INPUT_METHOD_SERVICE
-                ) as InputMethodManager
-                keyboard.hideSoftInputFromWindow(
-                    input.windowToken, 0
-                )
-                showResult(claim)
+        content.addView(
+            input,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = dp(16)
+                bottomMargin = dp(16)
             }
-        })
+        )
 
-        content.addView(button("Back") {
-            showMenu()
-        })
+        // Check claim button
+        content.addView(
+            button("Check claim") {
+                val claim = input.text.toString().trim()
+
+                if (claim.isEmpty()) {
+                    input.error = "Please enter a claim"
+                } else {
+                    val keyboard = getSystemService(
+                        Context.INPUT_METHOD_SERVICE
+                    ) as InputMethodManager
+
+                    keyboard.hideSoftInputFromWindow(
+                        input.windowToken,
+                        0
+                    )
+
+                    showResult(claim)
+                }
+            },
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                dp(52)
+            )
+        )
+
+        // Back button, separated by 12dp
+        content.addView(
+            Button(this).apply {
+                text = "Back"
+                isAllCaps = false
+                setTextColor(teal)
+
+                background = GradientDrawable().apply {
+                    setColor(Color.WHITE)
+                    cornerRadius = dp(14).toFloat()
+                    setStroke(dp(1), teal)
+                }
+
+                setOnClickListener {
+                    showMenu()
+                }
+            },
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                dp(52)
+            ).apply {
+                topMargin = dp(12)
+            }
+        )
 
         display(
             content,
             dp(330),
             WindowManager.LayoutParams.WRAP_CONTENT,
-            focusable = true
+            focusable = true,
+            dimBackground = true,
+            centered = true
         )
     }
 
-    private fun showResult(claim: String) {
-        val content = panel("Medifo Evidence Results")
 
-        content.addView(TextView(this).apply {
-            text = "\nClaim:\n$claim"
+
+    private fun showResult(claim: String) {
+
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(16), dp(20), dp(20))
+            background = background(Color.WHITE, 22)
+            elevation = dp(12).toFloat()
+        }
+
+        // FIXED HEADER
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+
+        val title = TextView(this).apply {
+            text = "Medifo Evidence Results"
+            textSize = 20f
+            setTextColor(Color.BLACK)
+            setTypeface(null, Typeface.BOLD)
+        }
+
+        header.addView(
+            title,
+            LinearLayout.LayoutParams(
+                0,
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                1f
+            )
+        )
+
+        val closeButton = TextView(this).apply {
+            text = "×"
+            textSize = 30f
+            gravity = Gravity.CENTER
+            setTextColor(Color.DKGRAY)
+            contentDescription = "Minimise results"
+            setOnClickListener {
+                showBubble()
+            }
+        }
+
+        header.addView(
+            closeButton,
+            LinearLayout.LayoutParams(dp(40), dp(40))
+        )
+
+        content.addView(header)
+
+        // SCROLLABLE RESULTS
+        // Maximum height for the scrollable area
+        val maxScrollHeight = (
+            resources.displayMetrics.heightPixels * 0.50f
+        ).toInt()
+
+        // Custom ScrollView that cannot grow beyond maxScrollHeight
+        val scrollView = object : ScrollView(this) {
+
+            override fun onMeasure(
+                widthMeasureSpec: Int,
+                heightMeasureSpec: Int
+            ) {
+                val limitedHeightSpec =
+                    View.MeasureSpec.makeMeasureSpec(
+                        maxScrollHeight,
+                        View.MeasureSpec.AT_MOST
+                    )
+
+                super.onMeasure(
+                    widthMeasureSpec,
+                    limitedHeightSpec
+                )
+            }
+
+        }.apply {
+            isFillViewport = false
+            isVerticalScrollBarEnabled = true
+            overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
+        }
+
+        val resultsBody = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(12), 0, dp(12))
+        }
+
+        resultsBody.addView(TextView(this).apply {
+            text = "Claim:\n$claim"
             textSize = 16f
             setTextColor(Color.DKGRAY)
+            setLineSpacing(dp(3).toFloat(), 1f)
         })
 
-        content.addView(TextView(this).apply {
+        resultsBody.addView(TextView(this).apply {
             text = "\nDemo result\n\n" +
                 "Your claim has been received. " +
                 "Scientific evidence and citations will appear " +
                 "here once the RAG backend is connected."
             textSize = 15f
             setTextColor(Color.DKGRAY)
+            setLineSpacing(dp(3).toFloat(), 1f)
         })
 
-        content.addView(button("Check another claim") {
-            showTyping()
-        })
+        scrollView.addView(resultsBody)
 
-        content.addView(button("Minimise") {
-            showBubble()
-        })
+        // Maximum scrollable area height
+        content.addView(
+            scrollView,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = dp(12)
+                bottomMargin = dp(12)
+            }
+        )
 
+
+        // FIXED FOOTER
+        content.addView(
+            button("Check another claim") {
+                showTyping()
+            },
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                dp(52)
+            )
+        )
+
+        // DISPLAY PANEL
         display(
             content,
             dp(330),
-            WindowManager.LayoutParams.WRAP_CONTENT
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            dimBackground = true,
+            centered = true
         )
     }
 
+
     override fun onDestroy() {
         removeOverlay()
+        removeDimBackground()
         super.onDestroy()
     }
+
+        
+    private fun saveBubblePosition(x: Int, y: Int) {
+        bubbleX = x
+        bubbleY = y
+
+        getSharedPreferences("medifo_overlay", MODE_PRIVATE)
+            .edit()
+            .putInt("bubble_x", x)
+            .putInt("bubble_y", y)
+            .apply()
+    }
+
+    private fun loadBubblePosition() {
+        val prefs = getSharedPreferences(
+            "medifo_overlay",
+            MODE_PRIVATE
+        )
+
+        bubbleX = prefs.getInt("bubble_x", dp(20))
+        bubbleY = prefs.getInt("bubble_y", dp(180))
+    }
+
+        
+    private fun showDimBackground() {
+        if (dimOverlay != null) return
+
+        val dimView = View(this).apply {
+            setBackgroundColor(Color.argb(90, 0, 0, 0))
+            setOnClickListener {
+                showBubble()
+            }
+        }
+
+        val dimParams = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            PixelFormat.TRANSLUCENT
+        )
+
+        dimParams.gravity = Gravity.TOP or Gravity.START
+
+        windowManager.addView(dimView, dimParams)
+        dimOverlay = dimView
+    }       
+
+    private fun removeDimBackground() {
+        dimOverlay?.let {
+            windowManager.removeView(it)
+        }
+        dimOverlay = null
+    }
+
+    
+    private fun menuHeader(): LinearLayout {
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+
+        val title = TextView(this).apply {
+            text = "Medifo Assistant"
+            textSize = 21f
+            setTextColor(Color.BLACK)
+            setTypeface(null, Typeface.BOLD)
+        }
+
+        header.addView(
+            title,
+            LinearLayout.LayoutParams(
+                0,
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                1f
+            )
+        )
+
+        val powerButton = ImageButton(this).apply {
+            setImageResource(
+                android.R.drawable.ic_lock_power_off
+            )
+            setBackgroundColor(Color.TRANSPARENT)
+            contentDescription = "Turn off assistant"
+            setOnClickListener {
+                stopSelf()
+            }
+        }
+
+        header.addView(
+            powerButton,
+            LinearLayout.LayoutParams(dp(40), dp(40))
+        )
+
+        val closeButton = TextView(this).apply {
+            text = "×"
+            textSize = 30f
+            gravity = Gravity.CENTER
+            setTextColor(Color.DKGRAY)
+            contentDescription = "Close menu"
+            setOnClickListener {
+                showBubble()
+            }
+        }
+
+        header.addView(
+            closeButton,
+            LinearLayout.LayoutParams(dp(40), dp(40))
+        )
+
+        return header
+    }
+
+        
+    private fun menuOption(
+        symbol: String,
+        label: String,
+        enabled: Boolean = true,
+        action: () -> Unit
+    ): LinearLayout {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            background = background(
+                if (enabled) teal else Color.rgb(170, 190, 193),
+                14
+            )
+            isClickable = enabled
+            isFocusable = enabled
+            setOnClickListener {
+                if (enabled) action()
+            }
+        }
+
+        val icon = TextView(this).apply {
+            text = symbol
+            textSize = 24f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+        }
+
+        row.addView(
+            icon,
+            LinearLayout.LayoutParams(dp(36), dp(36))
+        )
+
+        val textView = TextView(this).apply {
+            text = label
+            textSize = 16f
+            setTextColor(Color.WHITE)
+        }
+
+        row.addView(textView)
+
+        return row
+    }
+
+
 }
