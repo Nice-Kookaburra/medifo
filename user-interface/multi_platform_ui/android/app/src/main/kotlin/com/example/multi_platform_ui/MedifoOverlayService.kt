@@ -15,6 +15,10 @@ import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.content.Context
 import android.widget.*
+import android.content.ComponentName
+import android.os.Build
+import android.service.quicksettings.TileService
+
 
 class MedifoOverlayService : Service() {
 
@@ -29,6 +33,12 @@ class MedifoOverlayService : Service() {
 
     private var dimOverlay: View? = null
 
+    companion object {
+        @Volatile
+        var isRunning = false
+            private set
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
@@ -36,6 +46,9 @@ class MedifoOverlayService : Service() {
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         loadBubblePosition()
         showBubble()
+
+        isRunning = true
+        refreshQuickSettingsTile()
     }
 
     private fun dp(value: Int): Int =
@@ -532,8 +545,10 @@ class MedifoOverlayService : Service() {
 
 
     override fun onDestroy() {
+        isRunning = false
         removeOverlay()
         removeDimBackground()
+        refreshQuickSettingsTile()
         super.onDestroy()
     }
 
@@ -695,5 +710,18 @@ class MedifoOverlayService : Service() {
         return row
     }
 
+    private fun refreshQuickSettingsTile() {
+        if (android.os.Build.VERSION.SDK_INT >=
+            android.os.Build.VERSION_CODES.N) {
 
+            android.service.quicksettings.TileService
+                .requestListeningState(
+                    this,
+                    android.content.ComponentName(
+                        this,
+                        MedifoTileService::class.java
+                    )
+                )
+        }
+    }
 }

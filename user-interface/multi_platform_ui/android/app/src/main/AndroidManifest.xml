@@ -5,6 +5,23 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <service android:name=".MedifoOverlayService" android:exported="false" />
+
+
+        <service
+            android:name=".MedifoTileService"
+            android:exported="true"
+            android:label="Medifo"
+            android:icon="@mipmap/ic_launcher"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+
+            <intent-filter>
+                <action
+                    android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+
+        </service>
+
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
