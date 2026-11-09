@@ -1,0 +1,104 @@
+"""Answer structure, citation helpers and source rendering (no LLM calls)."""
+import re
+from urllib.parse import quote, urlsplit, urlunsplit
+
+ANSWER_SECTIONS = (
+    ("short_answer", "Short answer"),
+    ("evidence", "What the evidence shows"),
+    ("meaning", "What this means for you"),
+)
+
+ABSTENTION = (
+    "Short answer:\nI could not produce a supported answer that passed the checks.\n\n"
+    "What the evidence shows:\nThe draft needs further review before it can be used.\n\n"
+    "What this means for you:\nDo not use this draft to make choices about your care. "
+    "If this affects your health or care, ask a doctor.\n\nSources:\nNo sources cited."
+)
+
+
+def render_sections(data):
+    sections = data.get("sections")
+    if not isinstance(sections, dict) or set(sections) != {k for k, _ in ANSWER_SECTIONS}:
+        raise ValueError("Return sections with exactly short_answer, evidence, and meaning.")
+    for key, value in sections.items():
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Section {key} must contain non-empty text.")
+        if re.search(r"https?://|(?im:^\s*(?:#{1,6}\s*)?(?:Sources|Links)\s*:)", value):
+            raise ValueError("Section prose must not include source lists or URLs.")
+        if any(re.search(rf"(?im)^\s*{re.escape(title)}\s*:", value) for _, title in ANSWER_SECTIONS):
+            raise ValueError("Return prose only; code writes the headings.")
+    return "\n\n".join(f"{title}:\n{sections[key].strip()}" for key, title in ANSWER_SECTIONS)
+
+
+def answer_body(text):
+    if not isinstance(text, str):
+        raise ValueError("Expected answer text.")
+    text = re.split(r"(?im)^\s*(?:#{1,6}\s*)?(?:Sources|Links)\s*:\s*", text)[0].strip()
+
+    def canonical(match):
+        value = match.group(1)
+        if re.sub(r"Sources?|and|\d+|[,;\s&]+", "", value, flags=re.I):
+            return match.group(0)
+        return " ".join(f"[Source {i}]" for i in re.findall(r"\d+", value))
+    text = re.sub(r"\[Sources?\s*([^\]\n]+)\]", canonical, text, flags=re.I)
+    return re.sub(r"([.!?])[ \t]*(\[Source \d+\](?:[ \t]*\[Source \d+\])*)", r" \2\1", text)
+
+
+def format_check(answer):
+    text = answer_body(answer)
+    headings = re.findall(r"(?m)^([^\n]+):\s*$", text)
+    expected = [title for _, title in ANSWER_SECTIONS]
+    issues = []
+    if headings != expected:
+        issues.append("Use exactly the three body headings in the required order.")
+    else:
+        parts = re.split(r"(?m)^(?:" + "|".join(re.escape(x) for x in expected) + r"):\s*\n", text)
+        if parts[0].strip() or len(parts) != 4 or any(not p.strip() for p in parts[1:]):
+            issues.append("Each section needs prose, with no preamble.")
+    return {"passes": not issues, "issues": issues}
+
+
+def citation_ids(text):
+    return {int(v) for v in re.findall(r"\[Source (\d+)\]", text)}
+
+
+def normalize_numeric_citations(answer, evidence):
+    """Convert only unambiguous existing numeric IDs ([1], [1, 2]); never invent citations."""
+    known = {int(item["source_id"]) for item in evidence}
+
+    def replace(match):
+        numbers = [int(x) for x in re.findall(r"\d+", match.group(0))]
+        if not numbers or not set(numbers) <= known:
+            return match.group(0)
+        return " ".join(f"[Source {i}]" for i in dict.fromkeys(numbers))
+    return re.sub(r"\[\s*\d+(?:\s*[,;]\s*\d+)*\s*\]", replace, answer)
+
+
+def normalize_source_url(url):
+    parts = urlsplit(url.strip())
+    return urlunsplit((parts.scheme, parts.netloc, quote(parts.path, safe="/%:@"),
+                       quote(parts.query, safe="=&%/:@+"), parts.fragment))
+
+
+def append_source_links(answer, evidence):
+    """After all checks, renumber citations sequentially per document/URL and append links."""
+    body = answer_body(answer)
+    by_id = {item["source_id"]: item for item in evidence}
+    if citation_ids(body) - set(by_id):
+        raise ValueError("Cannot append an unknown source.")
+    seen, links, mapping = {}, [], {}
+    for match in re.finditer(r"\[Source (\d+)\]", body):
+        old = int(match.group(1))
+        item = by_id[old]
+        url = normalize_source_url(item.get("url", ""))
+        key = url or str(item.get("document_id") or item.get("chunk_id") or old)
+        if key not in seen:
+            seen[key] = len(seen) + 1
+            links.append(f"[Source {seen[key]}] --> {url}")
+        mapping[old] = seen[key]
+
+    def replace_group(match):
+        ids = [mapping[int(v)] for v in re.findall(r"\[Source (\d+)\]", match.group())]
+        return " ".join(f"[Source {n}]" for n in dict.fromkeys(ids))
+    body = re.sub(r"\[Source \d+\](?:[ \t]+\[Source \d+\])*", replace_group, body)
+    return body + "\n\nSources:\n" + ("\n".join(links) if links else "No sources cited.")
