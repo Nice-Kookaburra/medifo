@@ -1,4 +1,5 @@
 """Stages 2-4: claim extraction, query rewriting, hybrid retrieval, evidence rerank."""
+import hashlib
 import json
 import math
 import re
@@ -54,35 +55,49 @@ def chunk_metadata(chunk):
 
 
 class BM25Index:
-    """Okapi BM25 with positive IDF."""
+    """Keyword search (Okapi BM25).
+
+    A chunk scores higher when it contains the words of the query, and rare words
+    count for more than common ones.
+
+    The index is "inverted": it maps each word to the chunks that contain it.
+    A search then only visits chunks that share a word with the query,
+    instead of scanning every chunk.
+    """
+
     def __init__(self, items, k1=1.5, b=0.75):
         self.items = list(items)
         self.k1, self.b = k1, b
-        self.counts = [Counter(search_tokens(i["text"])) for i in self.items]
-        self.lengths = [sum(c.values()) for c in self.counts]
+        self.lengths = []                  # number of words in each chunk
+        self.topics = []                   # topic labels of each chunk, lower case
+        self.postings = defaultdict(list)  # word -> [(chunk number, times the word appears)]
+        for number, item in enumerate(self.items):
+            counts = Counter(search_tokens(item["text"]))
+            self.lengths.append(sum(counts.values()))
+            self.topics.append({label.strip().casefold() for label in item["topic"]})
+            for word, count in counts.items():
+                self.postings[word].append((number, count))
         self.avg_length = sum(self.lengths) / max(1, len(self.items))
-        self.df = Counter(term for c in self.counts for term in c)
 
     def search(self, query, top_k=5, topic=None):
         if top_k < 1:
             raise ValueError("top_k must be positive.")
-        scores = []
-        for item, counts, length in zip(self.items, self.counts, self.lengths):
-            if topic is not None and not any(
-                label.strip().casefold() == topic.strip().casefold() for label in item["topic"]
-            ):
+        wanted_topic = None if topic is None else topic.strip().casefold()
+        scores = defaultdict(float)
+        for word in set(search_tokens(query)):
+            matches = self.postings.get(word, [])
+            if not matches:
                 continue
-            score = 0.0
-            for term in set(search_tokens(query)):
-                frequency = counts[term]
-                if not frequency:
+            # Inverse document frequency: a word found in few chunks is worth more.
+            idf = math.log(1 + (len(self.items) - len(matches) + 0.5) / (len(matches) + 0.5))
+            for number, count in matches:
+                if wanted_topic is not None and wanted_topic not in self.topics[number]:
                     continue
-                idf = math.log(1 + (len(self.items) - self.df[term] + 0.5) / (self.df[term] + 0.5))
-                denominator = frequency + self.k1 * (1 - self.b + self.b * length / (self.avg_length or 1))
-                score += idf * frequency * (self.k1 + 1) / denominator
-            if score > 0:
-                scores.append({**item, "bm25_score": score})
-        return sorted(scores, key=lambda row: (-row["bm25_score"], row["id"]))[:top_k]
+                # Longer chunks need more matches to reach the same score.
+                length_factor = 1 - self.b + self.b * self.lengths[number] / (self.avg_length or 1)
+                scores[number] += idf * count * (self.k1 + 1) / (count + self.k1 * length_factor)
+        best = sorted(scores, key=lambda number: (-scores[number], self.items[number]["id"]))[:top_k]
+        return [{**self.items[number], "bm25_score": scores[number]} for number in best]
 
 
 class Retriever:
@@ -106,6 +121,17 @@ class Retriever:
     def embed(self, text):
         return self.embedder.encode(text).tolist()
 
+    def _index_fingerprint(self):
+        """A code that changes whenever the embedding model or any chunk changes.
+
+        It is saved with the vector index. If it no longer matches, the saved
+        vectors were made from a different model or different data.
+        """
+        digest = hashlib.sha256(config.EMBEDDING_MODEL.encode())
+        for chunk in self.chunks:
+            digest.update(json.dumps(chunk, sort_keys=True).encode())
+        return digest.hexdigest()
+
     def _open_collection(self, persist, rebuild):
         import chromadb
         if persist:
@@ -114,12 +140,16 @@ class Retriever:
         else:
             client = chromadb.Client()
         name = config.COLLECTION_NAME
+        fingerprint = self._index_fingerprint()
         if name in [c.name for c in client.list_collections()]:
             existing = client.get_collection(name)
-            if not rebuild and existing.count() == len(self.chunks):
+            saved_fingerprint = (existing.metadata or {}).get("fingerprint")
+            is_complete = existing.count() == len(self.chunks)
+            if not rebuild and is_complete and saved_fingerprint == fingerprint:
                 return existing
+            # The saved index is out of date (different model or data), so build a new one.
             client.delete_collection(name)
-        collection = client.get_or_create_collection(name=name)
+        collection = client.get_or_create_collection(name=name, metadata={"fingerprint": fingerprint})
         size = config.EMBEDDING_BATCH_SIZE
         for start in range(0, len(self.chunks), size):
             batch = self.chunks[start:start + size]
@@ -143,23 +173,33 @@ class Retriever:
         return self._collection.query(**args)
 
     def hybrid_search(self, queries, topic=None, top_k=5, candidate_k=20, rrf_k=60, max_per_document=2):
-        """Reciprocal rank fusion of dense and BM25 rankings."""
+        """Combine vector search and keyword search (reciprocal rank fusion).
+
+        Each search gives a ranked list of chunks. A chunk earns 1 / (rrf_k + rank)
+        points from every list it appears in, so a chunk that both searches rank
+        highly gets the best total. Ranks are used because the two searches score
+        on different scales that cannot be added directly.
+        """
         if top_k < 1 or candidate_k < 1 or rrf_k < 1:
             raise ValueError("Retrieval limits and rrf_k must be positive.")
         if isinstance(queries, str):
             queries = [queries]
+        candidates = max(top_k, candidate_k)
+
         scores, methods = defaultdict(float), defaultdict(set)
         for query in dict.fromkeys(queries):
-            k = max(top_k, candidate_k)
-            dense_ids = self.vector_search(query, topic=topic, top_k=k)["ids"][0]
-            sparse_ids = [r["id"] for r in self.bm25.search(query, topic=topic, top_k=k)]
-            for method, ranked_ids in (("dense", dense_ids), ("bm25", sparse_ids)):
+            vector_ids = self.vector_search(query, topic=topic, top_k=candidates)["ids"][0]
+            keyword_ids = [row["id"] for row in self.bm25.search(query, topic=topic, top_k=candidates)]
+            for method, ranked_ids in (("dense", vector_ids), ("bm25", keyword_ids)):
                 for rank, chunk_id in enumerate(ranked_ids, start=1):
                     if chunk_id in self.chunk_lookup:
                         scores[chunk_id] += 1 / (rrf_k + rank)
                         methods[chunk_id].add(method)
+
+        # Take the best chunks, but at most max_per_document from one document,
+        # so a single long fact sheet cannot fill every slot.
         ranked, per_document = [], Counter()
-        for key in sorted(scores, key=lambda k: (-scores[k], k)):
+        for key in sorted(scores, key=lambda chunk_id: (-scores[chunk_id], chunk_id)):
             doc_id = self.chunk_lookup[key]["document_id"]
             if per_document[doc_id] >= max_per_document:
                 continue
