@@ -18,6 +18,14 @@ import android.widget.*
 import android.content.ComponentName
 import android.os.Build
 import android.service.quicksettings.TileService
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.CancellationException
+
 
 
 class MedifoOverlayService : Service() {
@@ -32,6 +40,9 @@ class MedifoOverlayService : Service() {
     private var bubbleY = 0
 
     private var dimOverlay: View? = null
+
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var requestJob: Job? = null
 
     companion object {
         @Volatile
@@ -153,6 +164,7 @@ class MedifoOverlayService : Service() {
     }
 
     private fun showBubble() {
+        requestJob?.cancel()
         val bubble = TextView(this).apply {
             text = "✚"
             textSize = 30f
@@ -225,6 +237,7 @@ class MedifoOverlayService : Service() {
 
     
     private fun showMenu() {
+        requestJob?.cancel()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(14), dp(18), dp(18))
@@ -274,6 +287,7 @@ class MedifoOverlayService : Service() {
 
         
     private fun showTyping() {
+        requestJob?.cancel()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(16), dp(20), dp(20))
@@ -359,7 +373,7 @@ class MedifoOverlayService : Service() {
                         0
                     )
 
-                    showResult(claim)
+                    checkClaim(claim)
                 }
             },
             LinearLayout.LayoutParams(
@@ -405,7 +419,31 @@ class MedifoOverlayService : Service() {
 
 
 
-    private fun showResult(claim: String) {
+    private fun checkClaim(claim: String) {
+        requestJob?.cancel()
+        val resultText = showResult(claim)
+        resultText.text = "Checking evidence..."
+
+        requestJob = serviceScope.launch {
+            try {
+                val answer = MedifoApiClient.checkClaim(claim)
+                resultText.text = answer
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+
+                android.util.Log.e(
+                    "MedifoOverlay",
+                    "Failed to check claim",
+                    e
+                )
+                resultText.text =
+                    "Could not check this claim. Please try again."
+            }
+        }
+    }
+
+    private fun showResult(claim: String): TextView {
 
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -497,15 +535,13 @@ class MedifoOverlayService : Service() {
             setLineSpacing(dp(3).toFloat(), 1f)
         })
 
-        resultsBody.addView(TextView(this).apply {
-            text = "\nDemo result\n\n" +
-                "Your claim has been received. " +
-                "Scientific evidence and citations will appear " +
-                "here once the RAG backend is connected."
+        val answerText = TextView(this).apply {
+            text = "Checking evidence..."
             textSize = 15f
             setTextColor(Color.DKGRAY)
             setLineSpacing(dp(3).toFloat(), 1f)
-        })
+        }
+        resultsBody.addView(answerText)
 
         scrollView.addView(resultsBody)
 
@@ -541,10 +577,13 @@ class MedifoOverlayService : Service() {
             dimBackground = true,
             centered = true
         )
+        return answerText
     }
 
 
     override fun onDestroy() {
+        requestJob?.cancel()
+        serviceScope.cancel()
         isRunning = false
         removeOverlay()
         removeDimBackground()

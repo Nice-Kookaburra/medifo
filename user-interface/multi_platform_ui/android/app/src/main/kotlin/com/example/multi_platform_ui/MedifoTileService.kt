@@ -1,12 +1,13 @@
 
 package com.example.multi_platform_ui
 
-import android.content.ComponentName
+import android.app.PendingIntent
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import android.net.Uri
 
 class MedifoTileService : TileService() {
 
@@ -29,17 +30,7 @@ class MedifoTileService : TileService() {
         } else {
             // Check overlay permission
             if (!Settings.canDrawOverlays(this)) {
-                val intent = Intent(
-                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION
-                ).apply {
-                    data = android.net.Uri.parse(
-                        "package:$packageName"
-                    )
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-
-                @Suppress("DEPRECATION")
-                startActivityAndCollapse(intent)
+                openOverlayPermissionSettings()
                 return
             }
 
@@ -49,6 +40,33 @@ class MedifoTileService : TileService() {
             )
 
             updateTileState(true)
+        }
+    }
+
+    private fun openOverlayPermissionSettings() {
+        val intent = Intent(
+            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+            Uri.parse("package:$packageName")
+        ).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            // Android 14+ requires a PendingIntent
+            val pendingIntent = PendingIntent.getActivity(
+                this,
+                0,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or
+                    PendingIntent.FLAG_IMMUTABLE
+            )
+
+            startActivityAndCollapse(pendingIntent)
+
+        } else {
+            // Android 13 and below
+            @Suppress("DEPRECATION")
+            startActivityAndCollapse(intent)
         }
     }
 
