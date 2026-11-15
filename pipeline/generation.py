@@ -146,11 +146,10 @@ MEDICAL SAFETY:
 - Do not diagnose, prescribe, or recommend personal supplement doses.
 - Do not tell users to start, stop, or change medical treatment.
 - Preserve important risks, side effects, interactions, and warnings.
-- Recommend a doctor or pharmacist when relevant to personal health decisions,
-  existing conditions, pregnancy, children, or medication interactions.
-- Direct urgent medical dangers to urgent professional help.
+- Do not write your own advice to see a doctor. Code adds a fixed note
+  to every answer. Report a doctor warning only if a source gives it, and
+  cite it: "The source says to ask a doctor if you are pregnant [Source 2]."
 - Do not imply that consulting a professional guarantees safety.
-- Avoid unnecessary medical referrals for low-risk general questions.
 
 READING LEVEL (STRICT, CHECKED BY A PROGRAM):
 The answer must score SMOG grade 8 or lower. The score depends on two things
@@ -210,14 +209,14 @@ Return only valid JSON in this exact structure:
         "evidence": ["Health fact [Source 1].", "Health fact [Source 1].", "Health fact [Source 3].",
                      "Health fact [Source 2].", "Health fact [Source 2].", "A limit of the studies [Source 3].",
                      "What the sources do not show."],
-        "meaning": ["Health fact [Source 1].", "Health fact [Source 3].", "Plain advice."]
+        "meaning": ["Health fact [Source 1].", "Health fact [Source 3].", "A risk the sources name [Source 2]."]
     }
 }
 
 - Each section is a list of sentences. Each item is ONE sentence of at most 12 words.
 - A sentence that states a health fact ends with its [Source N] before the full stop.
 - Do not cite a sentence that only says the sources do not answer something,
-  or that only gives plain advice such as asking a doctor.
+  or that only says what the sources do not cover.
 - Each section needs at least one sentence.
 - Do not include headings inside the JSON values.
 - Do not include URLs or a Sources section.
@@ -445,7 +444,7 @@ Return only valid JSON in this structure:
 
 Each section is a list of sentences. Each item is ONE sentence of at most 12 words.
 A sentence that states a health fact ends with its [Source N]. Do not cite a
-sentence that only says the sources do not answer something, or plain advice.
+sentence that only says the sources do not answer something.
 Do not include headings, URLs, or a Sources section inside the values.
 Code will render the headings and append source links.
 

@@ -8,6 +8,9 @@ ANSWER_SECTIONS = (
     ("meaning", "What this means for you"),
 )
 
+DISCLAIMER = ("This sums up studies. It is not medical advice. "
+              "For your own health, ask a doctor.")
+
 ABSTENTION = (
     "Short answer:\nI could not produce a supported answer that passed the checks.\n\n"
     "What the evidence shows:\nThe draft needs further review before it can be used.\n\n"
@@ -81,7 +84,10 @@ def normalize_source_url(url):
 
 
 def append_source_links(answer, evidence):
-    """After all checks, renumber citations sequentially per document/URL and append links."""
+    """After all checks, renumber citations per document/URL, show them as [1], [2] and append links.
+
+    Inside the pipeline citations stay [Source N] so they can never be mistaken for other numbers.
+    """
     body = answer_body(answer)
     by_id = {item["source_id"]: item for item in evidence}
     if citation_ids(body) - set(by_id):
@@ -94,11 +100,11 @@ def append_source_links(answer, evidence):
         key = url or str(item.get("document_id") or item.get("chunk_id") or old)
         if key not in seen:
             seen[key] = len(seen) + 1
-            links.append(f"[Source {seen[key]}] --> {url}")
+            links.append(f"[{seen[key]}] --> {url}")
         mapping[old] = seen[key]
 
     def replace_group(match):
         ids = [mapping[int(v)] for v in re.findall(r"\[Source (\d+)\]", match.group())]
-        return " ".join(f"[Source {n}]" for n in dict.fromkeys(ids))
+        return " ".join(f"[{n}]" for n in dict.fromkeys(ids))
     body = re.sub(r"\[Source \d+\](?:[ \t]+\[Source \d+\])*", replace_group, body)
-    return body + "\n\nSources:\n" + ("\n".join(links) if links else "No sources cited.")
+    return body + "\n\n" + DISCLAIMER + "\n\nSources:\n" + ("\n".join(links) if links else "No sources cited.")
