@@ -12,7 +12,7 @@ of problems). A draft is released only when every check passes.
 """
 import re
 
-from .formatting import citation_ids
+from .formatting import citation_ids, format_check, remove_sentences
 from .llm import checked_json, string_list
 from .readability import prose_units
 
@@ -31,6 +31,7 @@ from .readability import prose_units
 STATUSES = {"supported", "overstated", "unsupported", "contradicted",
             "not_medical", "insufficient_evidence"}
 BAD_STATUSES = {"overstated", "unsupported", "contradicted"}  # these block release
+MIN_KEPT_SENTENCES = 5  # dropping sentences must leave at least this many
 
 VERIFY_INSTRUCTIONS = (
     # What to check
@@ -159,30 +160,61 @@ def assess_claim_records(answer, evidence, records):
     return {"passes": not issues, "claims": records, "issues": issues}
 
 
-def repair_missing_citations(answer, verification, evidence):
-    """Give each supported sentence the citations the verifier found for it.
+def with_citations(unit, source_ids):
+    """Rewrite one sentence so it ends with exactly these citations (none if the list is empty)."""
+    ending = unit[-1] if unit[-1] in ".!?" else ""
+    text = re.sub(r"\s*\[Source \d+\]", "", unit[:-1] if ending else unit).strip()
+    citations = " ".join(f"[Source {i}]" for i in sorted(set(source_ids)))
+    return f"{text} {citations}{ending}" if citations else text + ending
 
-    This fixes a sentence that is true but has no [Source N], and saves a
-    whole revision round. Only excerpts that really exist are used.
+
+def repair_missing_citations(answer, verification, evidence):
+    """Fix citation mistakes that do not change what a sentence says.
+
+    1. A supported sentence gets the citations the verifier found for it.
+       This fixes a true sentence with no [Source N] and saves a revision round.
+    2. A sentence that only says "the sources do not show X" has no excerpt to
+       back it, so a citation on it is removed instead of failing the draft.
     """
     units = prose_units(answer)
     for record in verification.get("claims", []):
-        if record.get("status") not in {"supported", "insufficient_evidence"}:
-            continue
-        supports = record.get("evidence", [])
-        number = record.get("unit_id")
-        if not supports or not all(s.get("quote") for s in supports):
+        status, number = record.get("status"), record.get("unit_id")
+        if status not in {"supported", "insufficient_evidence"}:
             continue
         if type(number) is not int or not 1 <= number <= len(units):
             continue
+        unit, supports = units[number - 1], record.get("evidence", [])
 
-        unit = units[number - 1]
-        ending = unit[-1] if unit[-1] in ".!?" else ""
-        text = unit[:-1] if ending else unit
-        text = re.sub(r"\s*\[Source \d+\]", "", text).strip()
-        citations = " ".join(f"[Source {i}]" for i in sorted({s["source_id"] for s in supports}))
-        answer = answer.replace(unit, f"{text} {citations}{ending}", 1)
+        if not supports:
+            if status == "insufficient_evidence" and citation_ids(unit):
+                answer = answer.replace(unit, with_citations(unit, []), 1)
+        elif all(support.get("quote") for support in supports):
+            answer = answer.replace(unit, with_citations(unit, [s["source_id"] for s in supports]), 1)
     return answer
+
+
+def drop_unsupported_sentences(answer, verification):
+    """Remove the sentences the verifier rejected, so the rest can be released.
+
+    This is cheaper than asking the LLM to rewrite the answer, and it can only
+    take claims away, never add one. It returns None when dropping is not safe:
+      - something else is wrong too (a bookkeeping issue), so dropping won't fix it
+      - sentence 1 was rejected (it names the supplement, so the answer needs a rewrite)
+      - too few sentences would be left, or a section would become empty
+    """
+    units = prose_units(answer)
+    rejected = {record["unit_id"] for record in verification.get("claims", [])
+                if record["status"] in BAD_STATUSES}
+    rejection_issue = re.compile(r"Unit \d+: (?:%s):" % "|".join(BAD_STATUSES))
+    other_issues = [issue for issue in verification["issues"] if not rejection_issue.match(issue)]
+
+    if not rejected or other_issues or 1 in rejected:
+        return None
+    if len(units) - len(rejected) < MIN_KEPT_SENTENCES:
+        return None
+
+    answer = remove_sentences(answer, [units[number - 1] for number in sorted(rejected)])
+    return answer if format_check(answer)["passes"] else None
 
 
 # ---------------------------------------------------------------------------

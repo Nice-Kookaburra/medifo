@@ -11,12 +11,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .formatting import (ABSTENTION, answer_body, append_source_links, format_check,
                          normalize_numeric_citations)
-from .generation import build_style_context, generate_answer, revise_answer
+from .generation import build_style_context, generate_answer, make_readable, revise_answer
 from .readability import readability_quality, readability_revision_delta, smog_estimate
 from .retrieval import (Retriever, evidence_instruction, evidence_mode_from_review, evidence_package,
                         extract_claims, format_context, merge_evidence, rerank_evidence, rewrite_queries)
-from .verification import (assess_claim_records, citation_audit, repair_missing_citations,
-                           safety_check, verify_claims)
+from .verification import (assess_claim_records, citation_audit, drop_unsupported_sentences,
+                           repair_missing_citations, safety_check, verify_claims)
 
 MAX_PARALLEL_LLM_CALLS = 8
 
@@ -215,7 +215,19 @@ def is_more_readable(check, best):
 
 
 def revise_draft(question, check, evidence):
-    """Ask the LLM to rewrite the draft, using the failed checks as feedback."""
+    """Make a better draft from one that failed.
+
+    First try the cheap fix: if only a few sentences were rejected, drop them.
+    Otherwise ask the LLM to rewrite the draft, using the failed checks as feedback.
+    """
+    if check["safety"]["passes"] and check["citation_audit"]["passes"]:
+        trimmed = drop_unsupported_sentences(check["draft"], check["verification"])
+        if trimmed:
+            # Fewer sentences makes the SMOG score worse, so only keep the trimmed draft if it still passes.
+            trimmed = answer_body(make_readable(trimmed))
+            if smog_estimate(trimmed)["target_met"]:
+                return trimmed
+
     verification = check["verification"]
     citations = check["citation_audit"]
     if not citations["passes"]:
