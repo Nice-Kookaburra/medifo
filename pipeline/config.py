@@ -9,7 +9,7 @@ DATASET_PATHS = (
 )
 CACHE_DIR = Path(os.environ.get("MEDIFO_CACHE", PROJECT_ROOT / ".cache"))
 CHROMA_DIR = CACHE_DIR / "chroma"
-OUTPUT_DIR = PROJECT_ROOT / "outputs"
+OUTPUT_DIR = PROJECT_ROOT / "eval" / "runs"
 
 LLM_MODEL = os.environ.get("MEDIFO_LLM_MODEL", "aws-nova-pro-v1")
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
