@@ -194,7 +194,7 @@ def make_check_record(attempt, draft, evidence, verification, safety):
         "readability_quality": readability_quality(draft),
         "safety": safety,
         "formatting": format_check(draft),
-        "citation_audit": citation_audit(draft, evidence, verification),
+        "citation_audit": citation_audit(draft, evidence),
     }
 
 
