@@ -12,9 +12,58 @@ class MainActivity : FlutterActivity() {
 
     private val channel = "medifo/overlay"
 
+    private val SHARE_CHANNEL = "medifo/share"
+
+    private var pendingSharedText: String? = null
+
+    private var shareChannel: MethodChannel? = null
+
+    private fun handleSharedIntent(intent: Intent?) {
+        if (intent?.action != Intent.ACTION_SEND) return
+
+        if (intent.type != "text/plain") return
+
+        val sharedText = intent.getStringExtra(
+            Intent.EXTRA_TEXT
+        ) ?: return
+
+        pendingSharedText = sharedText
+
+        shareChannel?.invokeMethod(
+            "onSharedText",
+            sharedText
+        )
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleSharedIntent(intent)
+    }
+
+
     override fun configureFlutterEngine(
         flutterEngine: FlutterEngine
     ) {
+
+        shareChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            SHARE_CHANNEL
+        )
+
+        shareChannel?.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getInitialSharedText" -> {
+                    result.success(pendingSharedText)
+                    pendingSharedText = null
+                }
+
+                else -> result.notImplemented()
+            }
+        }
+
+        handleSharedIntent(intent)
+
         super.configureFlutterEngine(flutterEngine)
 
         MethodChannel(

@@ -25,4 +25,32 @@ class ApiService {
       '${response.body}',
     );
   }
+
+  static Future<Map<String, dynamic>> transcribeReel(
+    String url,
+  ) async {
+    final response = await http.post(
+      Uri.parse('$baseUrl/reel/transcribe'),
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: jsonEncode({
+        'url': url,
+      }),
+    ).timeout(const Duration(minutes: 5));
+
+    final data = jsonDecode(response.body)
+        as Map<String, dynamic>;
+
+    if (response.statusCode != 200 ||
+        data['ok'] != true) {
+      throw Exception(
+        data['detail'] ??
+            'Unable to transcribe Reel.',
+      );
+    }
+
+    return data;
+  }
+
 }
