@@ -9,6 +9,7 @@
 """
 from concurrent.futures import ThreadPoolExecutor
 
+from . import config
 from .formatting import (ABSTENTION, answer_body, append_source_links, format_check,
                          normalize_numeric_citations)
 from .generation import build_style_context, generate_answer, make_readable, revise_answer
@@ -223,9 +224,11 @@ def revise_draft(question, check, evidence):
     if check["safety"]["passes"] and check["citation_audit"]["passes"]:
         trimmed = drop_unsupported_sentences(check["draft"], check["verification"])
         if trimmed:
-            # Fewer sentences makes the SMOG score worse, so only keep the trimmed draft if it still passes.
+            # Fewer sentences makes the SMOG score worse. Keep the trimmed draft unless it got too hard.
+            # It is checked again next round, and release() labels it if it misses the target.
             trimmed = answer_body(make_readable(trimmed))
-            if smog_estimate(trimmed)["target_met"]:
+            grade = smog_estimate(trimmed)["grade"]
+            if grade is not None and grade <= config.SMOG_CEILING:
                 return trimmed
 
     verification = check["verification"]

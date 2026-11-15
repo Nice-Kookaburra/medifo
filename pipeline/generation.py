@@ -340,9 +340,6 @@ def count_word_it(text):
     return len(re.findall(r"\bit\b", text.lower()))
 
 
-DOUBT_WORDS = {"may", "might", "could", "some", "few", "not", "no", "mixed", "small"}
-
-
 def doubt_words_in(text):
     return DOUBT_WORDS & set(re.findall(r"[a-z]+", text.lower()))
 
@@ -416,8 +413,9 @@ def simplify_until_readable(draft):
         for row in hard_sentences:
             new_sentence = rewrites.get(row["unit_id"])
             if new_sentence and is_safe_rewrite(row["text"], new_sentence):
-                draft = draft.replace(row["text"], new_sentence, 1)
-                changed = True
+                updated = draft.replace(row["text"], new_sentence, 1)
+                changed = changed or updated != draft  # the sentence may not be found verbatim
+                draft = updated
         if not changed:
             break  # asking again with the same draft would give the same reply
     return draft
@@ -481,24 +479,21 @@ Never give up accuracy or safety for the reading level.
 
 
 def revise_answer(question, answer, evidence, verification, readability, safety, formatting=None):
-    """Ask the LLM to fix a failed draft. The feedback depends on which check failed first."""
+    """Ask the LLM to fix a failed draft. revision_focus names the check to fix first."""
     if not verification["passes"]:
-        focus, feedback = "Fix evidence grounding and unsupported claims first.", {
-            "verification_issues": verification["issues"]}
+        focus = "Fix evidence grounding and unsupported claims first."
     elif not safety["passes"]:
-        focus, feedback = "Fix medical safety issues first.", {"safety_issues": safety["issues"]}
+        focus = "Fix medical safety issues first."
     elif formatting is not None and not formatting["passes"]:
-        focus, feedback = "Fix the required response structure.", {"formatting_issues": formatting["issues"]}
+        focus = "Fix the required response structure."
     else:
-        focus, feedback = "Improve readability while preserving verified claims.", {
-            "readability_feedback": readability_feedback(readability),
-            "nlp_targets": nlp_revision_targets(readability)}
+        focus = "Improve readability while preserving verified claims."
     revised = checked_json(
         REVISION_INSTRUCTIONS,
         {"question": question, "draft": answer, "evidence": evidence,
-         "verification_issues": verification["issues"], "safety": safety,
-         "formatting": formatting, "readability_feedback": readability_feedback(readability),
-         "revision_focus": focus, "nlp_targets": nlp_revision_targets(readability),
-         **feedback},
+         "revision_focus": focus, "safety": safety, "formatting": formatting,
+         "verification_issues": verification["issues"],
+         "readability_feedback": readability_feedback(readability),
+         "nlp_targets": nlp_revision_targets(readability)},
         render_sentence_sections)
     return make_readable(revised)

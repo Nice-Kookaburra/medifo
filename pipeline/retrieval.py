@@ -14,6 +14,13 @@ log = logging.getLogger(__name__)
 
 
 # ---------- claims & queries ----------
+def keep_first(data, key, limit):
+    """If the LLM returned too many items, keep the first few instead of failing."""
+    if isinstance(data.get(key), list):
+        data = {**data, key: data[key][:limit]}
+    return data
+
+
 def extract_claims(user_input):
     data = request_json(
         'Extract independent factual medical claims or medical questions for evidence search. '
@@ -23,7 +30,7 @@ def extract_claims(user_input):
         'Return {"claims": ["..."]}, at most 8 items.',
         {"user_input": user_input},
     )
-    return string_list(data, "claims", 8)
+    return string_list(keep_first(data, "claims", 8), "claims", 8)
 
 
 def rewrite_queries(claim):
@@ -35,7 +42,7 @@ def rewrite_queries(claim):
         'Return {"queries": ["..."]}.',
         {"claim": claim},
     )
-    return string_list(data, "queries", 3) or [claim]
+    return string_list(keep_first(data, "queries", 3), "queries", 3) or [claim]
 
 
 # ---------- index ----------
@@ -329,7 +336,8 @@ def choose_excerpts(ranked, claims_of, decisions, max_excerpts):
     """Choose which chunks to keep. `ranked` is sorted best first.
 
     First, every claim keeps its best chunk (unless the LLM called it unrelated),
-    so no claim is left without evidence. The other places go to the best scores.
+    so no claim is left without evidence. The other places go to the best scores,
+    but a chunk the LLM called unrelated is never kept just to fill a place.
     """
     keep = set()
     covered_claims = set()
@@ -340,8 +348,11 @@ def choose_excerpts(ranked, claims_of, decisions, max_excerpts):
             keep.add(row["source_id"])
             covered_claims.update(new_claims)
     for row in ranked:
-        if len(keep) < max_excerpts:
+        label = decisions.get(row["source_id"], {}).get("label")
+        if len(keep) < max_excerpts and label != "unrelated":
             keep.add(row["source_id"])
+    if not keep:  # everything was called unrelated: keep the best chunk so there is some evidence
+        keep.add(ranked[0]["source_id"])
     return [row for row in ranked if row["source_id"] in keep]
 
 
@@ -379,9 +390,10 @@ def rerank_evidence(question, results, max_excerpts=8, use_llm=True):
     }
     review = {
         "status": "llm" if decisions else "metadata_fallback",
-        "decisions": [{"source_id": row["source_id"],
+        # source_id is the NEW number (1, 2, ...) that the answer's [Source N] uses.
+        "decisions": [{"source_id": new_id,
                        **decisions.get(row["source_id"], {"label": "unassessed"})}
-                      for row in chosen],
+                      for new_id, row in enumerate(chosen, start=1)],
     }
     return reranked_results, review
 

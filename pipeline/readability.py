@@ -16,8 +16,6 @@ except ImportError:
 def prose_units(text):
     units = []
     headings = {title.lower() + ":" for _, title in ANSWER_SECTIONS}
-    headings.update({"claim assessment:", "what the evidence says:", "important context:",
-                     "evidence confidence:", "recommendation:"})
     for line in answer_body(text).splitlines():
         line = re.sub(r"^\s*(?:#{1,6}\s+|[-*]\s+|\d+[.)]\s+)", "", line).strip().replace("**", "")
         if not line or line.lower() in headings:
