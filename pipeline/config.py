@@ -16,6 +16,7 @@ EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 COLLECTION_NAME = "medical_evidence"
 
 SMOG_TARGET = 8.0
+SMOG_CEILING = 9.0  # a verified draft above the target but at or below this is still released
 CHUNK_SIZE = 200
 CHUNK_OVERLAP = 30
 EMBEDDING_BATCH_SIZE = 128

@@ -9,6 +9,8 @@ import threading
 log = logging.getLogger(__name__)
 
 
+MAX_INPUT_CHARS = 1000  # the same limit as MAX_CHARS in guardrails/input_guardrail.py
+
 _pipeline = None
 _lock = threading.Lock()
 
@@ -64,12 +66,13 @@ def answer_user(text):
     if not isinstance(text, str) or not text.strip():
         return _user_result("empty", message=MESSAGES["empty"])
 
+    if len(text) > MAX_INPUT_CHARS:
+        return _user_result("too_long", message=MESSAGES["too_long"])
+
     try:
         guard = _check_input(text)
-    except ValueError:  # check_input raises this for over-length input
-        return _user_result("too_long", message=MESSAGES["too_long"])
     except Exception:
-        log.exception("input guardrail failed")  # fail closed: do not run the pipeline
+        log.exception("input guardrail failed")  # fail closed: bad classifier reply, network error, ...; do not run the pipeline
         return _user_result("error", message=MESSAGES["error"])
 
     if guard.action == "reject_offtopic":
