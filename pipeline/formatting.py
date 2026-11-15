@@ -61,6 +61,14 @@ def format_check(answer):
     return {"passes": not issues, "issues": issues}
 
 
+def remove_sentences(answer, sentences):
+    """Delete each sentence from the answer and tidy the spaces it leaves behind."""
+    for sentence in sentences:
+        answer = answer.replace(sentence, "", 1)
+    answer = re.sub(r"[ \t]{2,}", " ", answer)
+    return re.sub(r"(?m)^[ \t]+|[ \t]+$", "", answer)
+
+
 def citation_ids(text):
     return {int(v) for v in re.findall(r"\[Source (\d+)\]", text)}
 
