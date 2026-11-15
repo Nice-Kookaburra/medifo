@@ -13,7 +13,6 @@ OUTPUT_DIR = PROJECT_ROOT / "outputs"
 
 LLM_MODEL = os.environ.get("MEDIFO_LLM_MODEL", "aws-nova-pro-v1")
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-MEDCLEAR_MODEL = "DTanzillo/medclear-v2-base"
 COLLECTION_NAME = "medical_evidence"
 
 SMOG_TARGET = 8.0
