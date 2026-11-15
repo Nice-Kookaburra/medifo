@@ -133,6 +133,15 @@ def normalize_source_url(url):
                        quote(parts.query, safe="=&%/:@+"), parts.fragment))
 
 
+def insert_note(answer, note):
+    """Put a note block just before the disclaimer, or before "Sources:" when there is no disclaimer."""
+    if not note:
+        return answer
+    marker = DISCLAIMER if DISCLAIMER in answer else "Sources:"
+    head, found, tail = answer.partition(marker)
+    return head.rstrip() + "\n\n" + note + "\n\n" + found + tail
+
+
 def append_source_links(answer, evidence):
     """After all checks, renumber citations per document/URL, show them as [1], [2] and append links.
 

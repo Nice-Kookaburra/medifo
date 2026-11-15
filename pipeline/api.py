@@ -1,10 +1,13 @@
 """Entry points for callers of the pipeline.
 
     answer_user(text)  -> small, safe payload for the UI. Guardrail always on.
+                          "marketing" lists the selling tricks found in the user's words.
     answer_dev(text)   -> full internal record for debugging and evaluation.
 """
 import logging
 import threading
+
+from .marketing import render_marketing
 
 log = logging.getLogger(__name__)
 
@@ -51,9 +54,10 @@ MESSAGES = {
 }
 
 
-def _user_result(status, answer=None, message=None, hard_to_read=False):
+def _user_result(status, answer=None, message=None, hard_to_read=False, marketing=None):
     return {"ok": answer is not None, "status": status, "answer": answer,
-            "message": message, "hard_to_read": hard_to_read}
+            "message": message, "hard_to_read": hard_to_read,
+            "marketing": marketing or []}  # selling tricks found in the user's words
 
 
 # ---------- user entry point ----------
@@ -97,11 +101,15 @@ def answer_user(text):
         # Hide internal reasons; an infrastructure failure also lands here, so log it.
         if result.get("exception_type"):
             log.error("pipeline abstained after %s: %s", result.get("failure_stage"), result.get("reason"))
-        return _user_result("no_answer", message=MESSAGES["abstained"])
+        found = result.get("marketing", [])
+        note = render_marketing(found)
+        message = MESSAGES["abstained"] + ("\n\n" + note if note else "")
+        return _user_result("no_answer", message=message, marketing=found)
 
     missed = result["status"] == "readability_target_missed"
     return _user_result("answered_hard_to_read" if missed else "answered",
-                        answer=result["answer"], hard_to_read=missed)
+                        answer=result["answer"], hard_to_read=missed,
+                        marketing=result.get("marketing", []))
 
 
 # ---------- developer entry point ----------

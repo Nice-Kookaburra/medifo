@@ -6,14 +6,18 @@
     4. check the draft  - verification, safety, readability, format and citations
     5. revise           - if a check fails, or the draft is hard to read, rewrite and re-check
     6. release          - return the most readable draft that passed every check
+
+Around these steps, Pipeline.answer also scans the user's words for selling tricks
+(marketing.py) and adds a "How this claim is sold" block when it finds any.
 """
 from concurrent.futures import ThreadPoolExecutor
 
 from . import config
-from .formatting import (ABSTENTION, answer_body, append_source_links, format_check,
+from .formatting import (ABSTENTION, answer_body, append_source_links, format_check, insert_note,
                          normalize_numeric_citations)
 from .generation import build_style_context, generate_answer, make_readable, revise_answer
 from .readability import readability_quality, readability_revision_delta, smog_estimate
+from .marketing import find_tactics, render_marketing
 from .retrieval import (Retriever, evidence_instruction, evidence_mode_from_review, evidence_package,
                         extract_claims, format_context, merge_evidence, rerank_evidence, rewrite_queries)
 from .verification import (assess_claim_records, citation_audit, drop_unsupported_sentences,
@@ -28,13 +32,24 @@ class Pipeline:
         self.style_context = build_style_context()
         self.thread_pool = ThreadPoolExecutor(max_workers=MAX_PARALLEL_LLM_CALLS)
 
-    def answer(self, user_input, top_k=6, topic=None, max_revisions=1,
-               evidence_rerank=True, rerank_llm=True):
+    def answer(self, user_input, **options):
         """Answer one question and return a result dict.
 
-        If a step crashes, the result says which step failed.
+        Two things happen here, around the steps in run_steps:
+          - the user's own words are scanned for selling tricks (code only, instant)
+          - if any are found, a "How this claim is sold" block goes into the answer,
+            including when no answer could be released
         """
-        check_options(user_input, top_k, max_revisions)
+        check_options(user_input, options.get("top_k", 6), options.get("max_revisions", 1))
+        found = find_tactics(user_input)
+        result = self.run_steps(user_input, **options)
+        result["marketing"] = found
+        result["answer"] = insert_note(result["answer"], render_marketing(found))
+        return result
+
+    def run_steps(self, user_input, top_k=6, topic=None, max_revisions=1,
+                  evidence_rerank=True, rerank_llm=True):
+        """Steps 1 to 6 of the module docstring. If a step crashes, the result says which."""
         result = new_result()
         stage = "claim_extraction"
         try:
@@ -151,6 +166,7 @@ def new_result():
         "evidence_review": None,
         "readability": smog_estimate(ABSTENTION),
         "draft_readability": None,
+        "marketing": [],
         "results": merge_evidence([]),
     }
 
