@@ -69,6 +69,53 @@ def remove_sentences(answer, sentences):
     return re.sub(r"(?m)^[ \t]+|[ \t]+$", "", answer)
 
 
+# Phrases that give a verdict instead of reporting what a study found.
+VERDICT_PHRASES = ("is safe", "are safe", "likely safe", "is unsafe", "is dangerous",
+                   "is effective", "does not cause", "you should", "you must")
+
+# Phrases that say what the sources do NOT cover. No source can back such a sentence.
+GAP_PHRASES = ("do not cover", "does not cover", "no studies", "not enough evidence")
+
+
+def edit_sentences(answer, edit):
+    """Call edit(sentence, is_opening) on every sentence; return None from it to delete one.
+
+    is_opening is True for the first sentence of the whole answer, which names the supplement.
+    """
+    pieces = re.split(r"((?<=[.!?])\s+)", answer)
+    out, opening_done = [], False
+    for i in range(0, len(pieces), 2):
+        chunk, gap = pieces[i], pieces[i + 1] if i + 1 < len(pieces) else ""
+        heading, sentence = re.match(r"((?:[^\n]+:\n)?)(.*)", chunk, re.S).groups()
+        new = edit(sentence, not opening_done)
+        opening_done = True
+        if new is None:
+            out.append(heading)  # keep the section heading, drop only the sentence
+        else:
+            out.append(heading + new + gap)
+    text = "".join(out)
+    return re.sub(r"\n{3,}", "\n\n", re.sub(r"[ \t]+\n", "\n", text)).strip()
+
+
+def drop_verdict_sentences(answer):
+    """Delete sentences that give a verdict. Keeps the answer unchanged if the result is not valid."""
+    def edit(sentence, is_opening):
+        if not is_opening and any(p in sentence.lower() for p in VERDICT_PHRASES):
+            return None
+        return sentence
+    shorter = edit_sentences(answer, edit)
+    return shorter if format_check(shorter)["passes"] else answer
+
+
+def strip_gap_citations(answer):
+    """A sentence saying what the sources do not cover cannot cite a source, so remove its [Source N]."""
+    def edit(sentence, is_opening):
+        if any(p in sentence.lower() for p in GAP_PHRASES):
+            return re.sub(r"\s*\[Source \d+\]", "", sentence)
+        return sentence
+    return edit_sentences(answer, edit)
+
+
 def citation_ids(text):
     return {int(v) for v in re.findall(r"\[Source (\d+)\]", text)}
 
@@ -96,7 +143,7 @@ def append_source_links(answer, evidence):
 
     Inside the pipeline citations stay [Source N] so they can never be mistaken for other numbers.
     """
-    body = answer_body(answer)
+    body = strip_gap_citations(answer_body(answer))
     by_id = {item["source_id"]: item for item in evidence}
     if citation_ids(body) - set(by_id):
         raise ValueError("Cannot append an unknown source.")

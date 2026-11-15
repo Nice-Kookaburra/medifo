@@ -23,7 +23,8 @@ The parts that the writer and the reviser share are written once (Part 1).
 import json
 import re
 
-from .formatting import answer_body, citation_ids, format_check, remove_sentences, render_sections
+from .formatting import (answer_body, citation_ids, drop_verdict_sentences, format_check,
+                         remove_sentences, render_sections)
 from .llm import checked_json
 from .readability import nlp_revision_targets, readability_feedback, smog_estimate
 
@@ -450,6 +451,7 @@ def trim_until_readable(draft):
 def make_readable(draft):
     """Reword the hard sentences first. Delete sentences only if rewording failed."""
     draft = answer_body(draft)  # tidy citations first, so sentences can be found in the text
+    draft = drop_verdict_sentences(draft)  # a verdict is never a finding, so delete it
     return trim_until_readable(simplify_until_readable(draft))
 
 
