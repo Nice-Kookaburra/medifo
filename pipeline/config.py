@@ -9,14 +9,14 @@ DATASET_PATHS = (
 )
 CACHE_DIR = Path(os.environ.get("MEDIFO_CACHE", PROJECT_ROOT / ".cache"))
 CHROMA_DIR = CACHE_DIR / "chroma"
-OUTPUT_DIR = PROJECT_ROOT / "outputs"
+OUTPUT_DIR = PROJECT_ROOT / "eval" / "runs"
 
 LLM_MODEL = os.environ.get("MEDIFO_LLM_MODEL", "aws-nova-pro-v1")
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-MEDCLEAR_MODEL = "DTanzillo/medclear-v2-base"
 COLLECTION_NAME = "medical_evidence"
 
 SMOG_TARGET = 8.0
+SMOG_CEILING = 9.0  # a verified draft above the target but at or below this is still released
 CHUNK_SIZE = 200
 CHUNK_OVERLAP = 30
 EMBEDDING_BATCH_SIZE = 128

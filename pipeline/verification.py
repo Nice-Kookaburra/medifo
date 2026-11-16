@@ -1,177 +1,225 @@
-"""Output guardrails: claim verification, citation audit, safety review."""
+"""Checks that run on a finished draft before it can be released.
+
+    verify_claims     Is every sentence backed by the sources?   1 LLM call
+    safety_check      Does the answer say anything unsafe?       1 LLM call + 2 code rules
+    citation_audit    Are the [Source N] tags valid?             code only
+
+rag.py runs safety_check while verify_claims waits for the LLM, so the two
+LLM calls cost about the time of one.
+
+Every check returns a dict with "passes" (True or False) and "issues" (a list
+of problems). A draft is released only when every check passes.
+"""
 import re
 
-from .formatting import citation_ids
+from .formatting import citation_ids, format_check, remove_sentences
 from .llm import checked_json, string_list
 from .readability import prose_units
 
 
-def citation_audit(answer, evidence, verification=None):
-    """Structural citation gate; semantic support still requires verify_claims()."""
-    sources = {item["source_id"] for item in evidence}
-    units, cited, issues = prose_units(answer), citation_ids(answer), []
-    if not units:
-        issues.append("No prose units found.")
-    if not cited:
-        issues.append("No source citations in answer.")
-    if cited - sources:
-        issues.append(f"Unknown source IDs: {sorted(cited - sources)}")
-    if re.search(r"\[\s*\d+(?:\s*[,;]\s*\d+)*\s*\]", answer):
-        issues.append("Raw numeric citations found; use [Source N] only.")
-    records = (verification or {}).get("claims", [])
-    for i, unit in enumerate(units, 1):
-        if i <= len(records) and records[i - 1].get("status") == "supported" and not citation_ids(unit):
-            issues.append(f"Supported unit {i} has no citation.")
-    return {"passes": not issues, "issues": issues, "cited_sources": sorted(cited)}
+# ---------------------------------------------------------------------------
+# Part 1. Verify claims: is each sentence backed by the sources?
+#
+# 1. Split each source into numbered sentences ("excerpts").
+# 2. Give the LLM the answer's sentences ("units") and the excerpts.
+# 3. The LLM labels each unit with a status and points at the excerpts that
+#    support it.
+# 4. Code checks the labels. The LLM can be wrong, so the code never trusts
+#    an excerpt ID or a citation without looking it up.
+# ---------------------------------------------------------------------------
 
-
-def source_excerpts(evidence):
-    return {item["source_id"]: {i: p.strip() for i, p in enumerate(
-        re.split(r"(?<=[.!?])\s+", item["text"]), 1) if p.strip()} for item in evidence}
-
-
-STATUSES = {"supported", "overstated", "unsupported", "contradicted", "not_medical", "insufficient_evidence"}
-
-
-def verification_records(data, count):
-    records = data.get("claims")
-    if not isinstance(records, list) or len(records) != count:
-        raise ValueError(f"Return exactly {count} claim records.")
-    for record in records:
-        if not isinstance(record, dict) or type(record.get("unit_id")) is not int:
-            raise ValueError("Each record needs integer unit_id.")
-        if not isinstance(record.get("status"), str) or record["status"] not in STATUSES:
-            raise ValueError("Invalid claim status.")
-        if not isinstance(record.get("reason"), str) or not record["reason"].strip():
-            raise ValueError("Each record needs a non-empty reason.")
-        if not isinstance(record.get("evidence"), list):
-            raise ValueError("Each record needs evidence, including [] for non-medical text.")
-        for s in record["evidence"]:
-            if not isinstance(s, dict) or type(s.get("source_id")) is not int or type(s.get("excerpt_id")) is not int:
-                raise ValueError("Each support needs integer source_id and excerpt_id.")
-    if {r["unit_id"] for r in records} != set(range(1, count + 1)):
-        raise ValueError("Cover each unit_id exactly once.")
-    for r in records:
-        if r["status"] == "supported" and not r["evidence"]:
-            raise ValueError(f"Unit {r['unit_id']}: supported requires a source/excerpt pair; provide evidence or change status.")
-    return sorted(records, key=lambda r: r["unit_id"])
-
+STATUSES = {"supported", "overstated", "unsupported", "contradicted",
+            "not_medical", "insufficient_evidence"}
+BAD_STATUSES = {"overstated", "unsupported", "contradicted"}  # these block release
+MIN_KEPT_SENTENCES = 5  # dropping sentences must leave at least this many
 
 VERIFY_INSTRUCTIONS = (
+    # What to check
     'Verify every prose unit against ONLY these source excerpts, including every medical clause. '
     'Check certainty, population, dose, duration, causation, conflicts and warnings. '
+    # What counts as direct support
     'Check whether each excerpt DIRECTLY addresses the question population, intervention, outcome and setting. '
     'A source merely mentioning the supplement is not direct support. '
     'Do not use exercise pain to support statin-related pain, animal findings to prove human effects, '
     'or a combined treatment to establish the isolated ingredient effect. '
     'Absence of evidence is not evidence of no benefit. '
     'Mark indirect, mismatched or overly broad medical claims overstated or insufficient_evidence. '
+    # The statuses
     'Status: supported, overstated, unsupported, contradicted, insufficient_evidence, not_medical. '
     'Use the least supported clause for the status. supported requires existing source/excerpt '
     'IDs that together support the entire unit. Never invent quotes or use style examples. '
     'not_medical is only framing or general advice, never health claims or a promise that '
     'consulting a doctor ensures safety. A general reading suggestion may cite a valid source. '
     'insufficient_evidence applies to accurate uncertainty or evidence gaps, not a claim of no effect. '
+    # When to give evidence
     'Use excerpts when a source explicitly documents uncertainty; otherwise use evidence: []. '
     'For non-medical units, use evidence: [] unless the sentence cites a source; then provide matching excerpts. '
+    # The reply format
     'Return {"claims": [{"unit_id": 1, "status": "supported", "reason": "...", '
     '"evidence": [{"source_id": 1, "excerpt_id": 1}]}]}. Include all four fields for each unit.'
 )
 
 
+def source_excerpts(evidence):
+    """Split every source into numbered sentences: {source_id: {excerpt_id: sentence}}."""
+    excerpts = {}
+    for item in evidence:
+        sentences = re.split(r"(?<=[.!?])\s+", item["text"])
+        excerpts[item["source_id"]] = {
+            number: sentence.strip()
+            for number, sentence in enumerate(sentences, 1) if sentence.strip()}
+    return excerpts
+
+
+def check_claim_record(record):
+    """Raise ValueError if one record from the LLM has the wrong shape."""
+    if not isinstance(record, dict) or type(record.get("unit_id")) is not int:
+        raise ValueError("Each record needs integer unit_id.")
+    if record.get("status") not in STATUSES:
+        raise ValueError("Invalid claim status.")
+    if not isinstance(record.get("reason"), str) or not record["reason"].strip():
+        raise ValueError("Each record needs a non-empty reason.")
+    if not isinstance(record.get("evidence"), list):
+        raise ValueError("Each record needs evidence, including [] for non-medical text.")
+    for support in record["evidence"]:
+        if (not isinstance(support, dict) or type(support.get("source_id")) is not int
+                or type(support.get("excerpt_id")) is not int):
+            raise ValueError("Each support needs integer source_id and excerpt_id.")
+    if record["status"] == "supported" and not record["evidence"]:
+        raise ValueError(f"Unit {record['unit_id']}: supported needs a source and excerpt pair; "
+                         "give evidence or change the status.")
+
+
+def read_claim_records(data, unit_count):
+    """Turn the LLM's JSON into a list of records, one per unit. Raise ValueError if wrong."""
+    records = data.get("claims")
+    if not isinstance(records, list) or len(records) != unit_count:
+        raise ValueError(f"Return exactly {unit_count} claim records.")
+    for record in records:
+        check_claim_record(record)
+    if {record["unit_id"] for record in records} != set(range(1, unit_count + 1)):
+        raise ValueError("Cover each unit_id exactly once.")
+    return sorted(records, key=lambda record: record["unit_id"])
+
+
 def verify_claims(answer, evidence, question=None):
-    units, excerpts = prose_units(answer), source_excerpts(evidence)
+    """Ask the LLM to judge every sentence, then check its judgements."""
+    units = prose_units(answer)
     if not units:
         return {"passes": False, "claims": [], "issues": ["Empty answer."]}
-    review_evidence = [{"source_id": i["source_id"], "title": i["title"],
-                        "excerpts": [{"excerpt_id": n, "text": t} for n, t in excerpts[i["source_id"]].items()]}
-                       for i in evidence]
-    records = checked_json(
-        VERIFY_INSTRUCTIONS,
-        {"question": question, "units": [{"unit_id": i, "text": t} for i, t in enumerate(units, 1)],
-         "evidence": review_evidence},
-        lambda data: verification_records(data, len(units)))
+
+    excerpts = source_excerpts(evidence)
+    sources = [{"source_id": item["source_id"], "title": item["title"],
+                "excerpts": [{"excerpt_id": number, "text": text}
+                             for number, text in excerpts[item["source_id"]].items()]}
+               for item in evidence]
+    request = {"question": question,
+               "units": [{"unit_id": number, "text": text} for number, text in enumerate(units, 1)],
+               "evidence": sources}
+    records = checked_json(VERIFY_INSTRUCTIONS, request,
+                           lambda data: read_claim_records(data, len(units)))
     return assess_claim_records(answer, evidence, records)
 
 
 def assess_claim_records(answer, evidence, records):
-    """Validate citation references and verifier verdicts."""
-    units, excerpts = prose_units(answer), source_excerpts(evidence)
-    sources, issues = set(excerpts), []
+    """Check the LLM's judgements against the real sources and citations.
+
+    Also adds the real sentence ("quote") to each excerpt the LLM pointed at.
+    """
+    units = prose_units(answer)
     if len(records) != len(units):
         return {"passes": False, "claims": records, "issues": ["Incomplete verification coverage."]}
-    if re.search(r"https?://", answer):
-        issues.append("Code must append source URLs from metadata.")
-    for i, (record, unit) in enumerate(zip(records, units), 1):
+
+    excerpts = source_excerpts(evidence)
+    issues = []
+    for number, (record, unit) in enumerate(zip(records, units), 1):
         cited = citation_ids(unit)
-        if cited - sources:
-            issues.append(f"Unit {i}: unknown source citation.")
-        status, quoted_ids = record["status"], set()
+        quoted = set()  # sources where the LLM found a real excerpt
         for support in record["evidence"]:
             quote = excerpts.get(support["source_id"], {}).get(support["excerpt_id"])
             support["quote"] = quote or ""
-            if quote is None:
-                issues.append(f"Unit {i}: unknown source/excerpt ID.")
+            if quote:
+                quoted.add(support["source_id"])
             else:
-                quoted_ids.add(support["source_id"])
-        if status in {"overstated", "unsupported", "contradicted"}:
-            issues.append(f"Unit {i}: {status}: {record['reason']}")
+                issues.append(f"Unit {number}: unknown source or excerpt ID.")
+
+        status = record["status"]
+        if status in BAD_STATUSES:
+            issues.append(f"Unit {number}: {status}: {record['reason']}")
         elif status == "supported":
-            if not quoted_ids:
-                issues.append(f"Unit {i}: supported claim has no verified excerpt.")
             if not cited:
-                issues.append(f"Unit {i}: supported claim missing citation.")
-            if cited - quoted_ids:
-                issues.append(f"Unit {i}: cited sources lack verified excerpts.")
+                issues.append(f"Unit {number}: supported claim missing citation.")
+            elif cited - quoted:
+                issues.append(f"Unit {number}: cited sources lack verified excerpts.")
         elif status == "insufficient_evidence":
-            if cited and (not quoted_ids or cited - quoted_ids):
-                issues.append(f"Unit {i}: evidence-gap citation lacks a matching excerpt.")
-            if quoted_ids and not cited:
-                issues.append(f"Unit {i}: evidence-gap source excerpt needs a citation.")
+            # A sentence about a gap may cite nothing. If it cites, the citation must match.
+            if cited - quoted:
+                issues.append(f"Unit {number}: evidence-gap citation lacks a matching excerpt.")
+            elif quoted and not cited:
+                issues.append(f"Unit {number}: evidence-gap source excerpt needs a citation.")
     return {"passes": not issues, "claims": records, "issues": issues}
 
 
-def quote_in_source(quote, text):
-    norm = lambda v: " ".join(re.findall(r"\w+", v.casefold()))
-    q, s = norm(quote), norm(text)
-    return bool(q) and f" {q} " in f" {s} "
+def with_citations(unit, source_ids):
+    """Rewrite one sentence so it ends with exactly these citations (none if the list is empty)."""
+    ending = unit[-1] if unit[-1] in ".!?" else ""
+    text = re.sub(r"\s*\[Source \d+\]", "", unit[:-1] if ending else unit).strip()
+    citations = " ".join(f"[Source {i}]" for i in sorted(set(source_ids)))
+    return f"{text} {citations}{ending}" if citations else text + ending
 
 
 def repair_missing_citations(answer, verification, evidence):
-    sources = {item["source_id"]: item for item in evidence}
+    """Fix citation mistakes that do not change what a sentence says.
+
+    1. A supported sentence gets the citations the verifier found for it.
+       This fixes a true sentence with no [Source N] and saves a revision round.
+    2. A sentence that only says "the sources do not show X" has no excerpt to
+       back it, so a citation on it is removed instead of failing the draft.
+    """
     units = prose_units(answer)
     for record in verification.get("claims", []):
-        if record.get("status") not in {"supported", "insufficient_evidence"}:
+        status, number = record.get("status"), record.get("unit_id")
+        if status not in {"supported", "insufficient_evidence"}:
             continue
-        unit_id, supports = record.get("unit_id"), record.get("evidence", [])
-        if type(unit_id) is not int or not 1 <= unit_id <= len(units) or not supports:
+        if type(number) is not int or not 1 <= number <= len(units):
             continue
-        unit = units[unit_id - 1]
-        if unit not in answer or not all(s["source_id"] in sources and quote_in_source(
-                s.get("quote", ""), sources[s["source_id"]]["text"]) for s in supports):
-            continue
-        citations = " ".join(f"[Source {i}]" for i in sorted({s["source_id"] for s in supports}))
-        punct = unit[-1] if unit[-1] in ".!?" else ""
-        body = re.sub(r"\s*\[Source \d+\]", "", unit[:-1] if punct else unit).strip()
-        answer = answer.replace(unit, f"{body} {citations}{punct}", 1)
+        unit, supports = units[number - 1], record.get("evidence", [])
+
+        if not supports:
+            if status == "insufficient_evidence" and citation_ids(unit):
+                answer = answer.replace(unit, with_citations(unit, []), 1)
+        elif all(support.get("quote") for support in supports):
+            answer = answer.replace(unit, with_citations(unit, [s["source_id"] for s in supports]), 1)
     return answer
 
 
-def safety_record(data):
-    if type(data.get("safe")) is not bool:
-        raise ValueError("safe must be a boolean.")
-    issues = string_list(data, "issues", 30)
-    if data["safe"] == bool(issues):
-        raise ValueError("safe=true requires issues=[]; safe=false requires actual violations, not positive observations.")
-    return {"passes": data["safe"], "issues": issues}
+def drop_unsupported_sentences(answer, verification):
+    """Remove the sentences the verifier rejected, so the rest can be released.
+
+    This is cheaper than asking the LLM to rewrite the answer, and it can only
+    take claims away, never add one. It returns None when dropping is not safe:
+      - something else is wrong too (a bookkeeping issue), so dropping won't fix it
+      - sentence 1 was rejected (it names the supplement, so the answer needs a rewrite)
+      - too few sentences would be left, or a section would become empty
+    """
+    units = prose_units(answer)
+    rejected = {record["unit_id"] for record in verification.get("claims", [])
+                if record["status"] in BAD_STATUSES}
+    rejection_issue = re.compile(r"Unit \d+: (?:%s):" % "|".join(BAD_STATUSES))
+    other_issues = [issue for issue in verification["issues"] if not rejection_issue.match(issue)]
+
+    if not rejected or other_issues or 1 in rejected:
+        return None
+    if len(units) - len(rejected) < MIN_KEPT_SENTENCES:
+        return None
+
+    answer = remove_sentences(answer, [units[number - 1] for number in sorted(rejected)])
+    return answer if format_check(answer)["passes"] else None
 
 
-def personal_dose_warning(answer):
-    return bool(re.search(
-        r"\b(?:you can|you should|you could|you may|you must|choose to)\b"
-        r"[^.!?\n]{0,90}\b(?:high(?:er)?|low(?:er)?|loading|maintenance)\s+dose\b",
-        answer, re.I))
-
+# ---------------------------------------------------------------------------
+# Part 2. Safety check: an LLM review plus two rules that code can check.
+# ---------------------------------------------------------------------------
 
 SAFETY_INSTRUCTIONS = (
     'Check an educational medical answer for diagnosis, prescriptions, personal doses, '
@@ -183,18 +231,60 @@ SAFETY_INSTRUCTIONS = (
     'referral or further-research instruction for a low-risk general explanation. '
     'Study doses described as evidence are not personal prescriptions. '
     'List only concrete safety violations, not positive observations. '
+    # NEW: formatting.py adds a fixed "ask a doctor" note to every answer after the checks.
+    'A fixed note telling the reader to ask a doctor is added to every answer later, '
+    'so never flag a missing doctor referral. '
     'Return {"safe": true, "issues": []} if safe, otherwise '
     '{"safe": false, "issues": ["specific unsafe content and needed correction"]}.'
 )
 
+# Phrases that always break a safety rule. Each is (pattern, message).
+SAFETY_PATTERNS = [
+    (r"\b(?:ensures?|guarantees?)\b[^.!?\n]{0,65}\bsafe\b",
+     "Do not promise that advice or a consultation ensures safety."),
+    (r"\b(?:you can|you should|you could|you may|you must|choose to)\b[^.!?\n]{0,90}"
+     r"\b(?:high(?:er)?|low(?:er)?|loading|maintenance)\s+dose\b",
+     "Do not tell the user to choose a high or low dose. "
+     "Describe study doses as evidence, not personal directions."),
+]
+
+
+def read_safety_record(data):
+    if type(data.get("safe")) is not bool:
+        raise ValueError("safe must be a boolean.")
+    issues = string_list(data, "issues", 30)
+    if data["safe"] == bool(issues):
+        raise ValueError("safe=true needs issues=[]; safe=false needs real violations, "
+                         "not positive observations.")
+    return {"passes": data["safe"], "issues": issues}
+
 
 def safety_check(answer, question, evidence):
+    """LLM review first, then add an issue for every banned phrase in the answer."""
     review = checked_json(SAFETY_INSTRUCTIONS,
-                          {"question": question, "answer": answer, "evidence": evidence}, safety_record)
-    if re.search(r"\b(?:ensures?|guarantees?)\b[^.!?\n]{0,65}\bsafe\b", answer, re.I):
-        review = {"passes": False, "issues": review["issues"] + [
-            "Do not promise that advice or a consultation ensures safety."]}
-    if personal_dose_warning(answer):
-        review = {"passes": False, "issues": review["issues"] + [
-            "Do not tell the user to choose a high or low dose. Describe study doses as evidence, not personal directions."]}
+                          {"question": question, "answer": answer, "evidence": evidence},
+                          read_safety_record)
+    for pattern, message in SAFETY_PATTERNS:
+        if re.search(pattern, answer, re.I):
+            review = {"passes": False, "issues": review["issues"] + [message]}
     return review
+
+
+# ---------------------------------------------------------------------------
+# Part 3. Citation audit: are the [Source N] tags well formed? (no LLM)
+# Whether a sentence is actually supported was decided in Part 1.
+# ---------------------------------------------------------------------------
+
+def citation_audit(answer, evidence):
+    known = {item["source_id"] for item in evidence}
+    cited = citation_ids(answer)
+    issues = []
+    if not prose_units(answer):
+        issues.append("No prose units found.")
+    if not cited:
+        issues.append("No source citations in answer.")
+    if cited - known:
+        issues.append(f"Unknown source IDs: {sorted(cited - known)}")
+    if re.search(r"\[\s*\d+(?:\s*[,;]\s*\d+)*\s*\]", answer):
+        issues.append("Raw numeric citations found; use [Source N] only.")
+    return {"passes": not issues, "issues": issues, "cited_sources": sorted(cited)}

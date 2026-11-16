@@ -8,6 +8,9 @@ ANSWER_SECTIONS = (
     ("meaning", "What this means for you"),
 )
 
+DISCLAIMER = ("This sums up studies. It is not medical advice. "
+              "For your own health, ask a doctor.")
+
 ABSTENTION = (
     "Short answer:\nI could not produce a supported answer that passed the checks.\n\n"
     "What the evidence shows:\nThe draft needs further review before it can be used.\n\n"
@@ -58,6 +61,56 @@ def format_check(answer):
     return {"passes": not issues, "issues": issues}
 
 
+def remove_sentences(answer, sentences):
+    """Delete each sentence from the answer and tidy the spaces it leaves behind."""
+    for sentence in sentences:
+        answer = answer.replace(sentence, "", 1)
+    answer = re.sub(r"[ \t]{2,}", " ", answer)
+    return re.sub(r"(?m)^[ \t]+|[ \t]+$", "", answer)
+
+
+# Phrases that give a verdict instead of reporting what a study found.
+VERDICT_PHRASES = ("is safe", "are safe", "likely safe", "is unsafe", "is dangerous",
+                   "is effective", "does not cause")
+
+# A sentence that doubts or asks ("not known if it is safe") is not a verdict, so it is kept.
+DOUBT_MARKERS = ("if ", "whether", "not known", "unclear", "not clear", "unknown")
+
+
+def edit_sentences(answer, edit):
+    """Call edit(sentence, is_opening) on every sentence; return None from it to delete one.
+
+    is_opening is True for the first sentence of the whole answer, which names the supplement.
+    """
+    pieces = re.split(r"((?<=[.!?])\s+)", answer)
+    out, opening_done = [], False
+    for i in range(0, len(pieces), 2):
+        chunk, gap = pieces[i], pieces[i + 1] if i + 1 < len(pieces) else ""
+        heading, sentence = re.match(r"((?:[^\n]+:\n)?)(.*)", chunk, re.S).groups()
+        new = edit(sentence, not opening_done)
+        opening_done = True
+        if new is None:
+            # Drop only the sentence. Keep its heading, and keep the line break that
+            # followed it, so the next heading does not join onto the previous line.
+            out.append(heading + (gap if "\n" in gap else ""))
+        else:
+            out.append(heading + new + gap)
+    text = "".join(out)
+    return re.sub(r"\n{3,}", "\n\n", re.sub(r"[ \t]+\n", "\n", text)).strip()
+
+
+def drop_verdict_sentences(answer):
+    """Delete sentences that give a verdict. Keeps the answer unchanged if the result is not valid."""
+    def edit(sentence, is_opening):
+        text = sentence.lower()
+        if (not is_opening and any(p in text for p in VERDICT_PHRASES)
+                and not any(m in text for m in DOUBT_MARKERS)):
+            return None
+        return sentence
+    shorter = edit_sentences(answer, edit)
+    return shorter if format_check(shorter)["passes"] else answer
+
+
 def citation_ids(text):
     return {int(v) for v in re.findall(r"\[Source (\d+)\]", text)}
 
@@ -80,8 +133,20 @@ def normalize_source_url(url):
                        quote(parts.query, safe="=&%/:@+"), parts.fragment))
 
 
+def insert_note(answer, note):
+    """Put a note block just before the disclaimer, or before "Sources:" when there is no disclaimer."""
+    if not note:
+        return answer
+    marker = DISCLAIMER if DISCLAIMER in answer else "Sources:"
+    head, found, tail = answer.partition(marker)
+    return head.rstrip() + "\n\n" + note + "\n\n" + found + tail
+
+
 def append_source_links(answer, evidence):
-    """After all checks, renumber citations sequentially per document/URL and append links."""
+    """After all checks, renumber citations per document/URL, show them as [1], [2] and append links.
+
+    Inside the pipeline citations stay [Source N] so they can never be mistaken for other numbers.
+    """
     body = answer_body(answer)
     by_id = {item["source_id"]: item for item in evidence}
     if citation_ids(body) - set(by_id):
@@ -94,11 +159,11 @@ def append_source_links(answer, evidence):
         key = url or str(item.get("document_id") or item.get("chunk_id") or old)
         if key not in seen:
             seen[key] = len(seen) + 1
-            links.append(f"[Source {seen[key]}] --> {url}")
+            links.append(f"[{seen[key]}] --> {url}")
         mapping[old] = seen[key]
 
     def replace_group(match):
         ids = [mapping[int(v)] for v in re.findall(r"\[Source (\d+)\]", match.group())]
-        return " ".join(f"[Source {n}]" for n in dict.fromkeys(ids))
+        return " ".join(f"[{n}]" for n in dict.fromkeys(ids))
     body = re.sub(r"\[Source \d+\](?:[ \t]+\[Source \d+\])*", replace_group, body)
-    return body + "\n\nSources:\n" + ("\n".join(links) if links else "No sources cited.")
+    return body + "\n\n" + DISCLAIMER + "\n\nSources:\n" + ("\n".join(links) if links else "No sources cited.")

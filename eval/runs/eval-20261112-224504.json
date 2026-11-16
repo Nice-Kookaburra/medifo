@@ -1,0 +1,647 @@
+{
+  "summary": {
+    "total_questions": 1,
+    "released": 1,
+    "release_rate_pct": 100.0,
+    "abstained": 0,
+    "smog_target_met": 0,
+    "smog_success_among_released_pct": 0.0,
+    "mean_released_smog": 12.03,
+    "mean_initial_smog": 12.03,
+    "mean_attempts": 1
+  },
+  "rows": [
+    {
+      "question": "Does creatine cause permanent kidney damage?",
+      "status": "readability_target_missed",
+      "released": true,
+      "released_smog": 12.031772070788634,
+      "initial_smog": 12.031772070788634,
+      "attempts": 1,
+      "best_valid_attempt": 0,
+      "retrieved_chunks": 6,
+      "failure_stage": null,
+      "reason": null
+    }
+  ],
+  "results": [
+    {
+      "answer": "Short answer:\nThe retrieved sources do not show that creatine causes permanent kidney damage [Source 1] [Source 2] [Source 3] [Source 4].\n\nWhat the evidence shows:\nThe retrieved sources show that creatine supplementation is linked to increased serum creatinine levels and reduced glomerular filtration rate (GFR) when measured by creatinine-based methods [Source 2]. However, these changes are likely due to altered creatinine metabolism rather than kidney injury [Source 2] [Source 3]. No significant changes were observed in GFR when measured by Cr-EDTA, suggesting preserved kidney function [Source 2] [Source 3].\n\nWhat this means for you:\nThe available evidence does not support the claim that creatine causes permanent kidney damage [Source 1] [Source 2] [Source 3] [Source 4]. However, people with kidney issues or concerns should talk to a doctor before using creatine. Always follow dosage guidelines and monitor your health.\n\nSources:\n[Source 1] --> https://europepmc.org/article/MED/42545747\n[Source 2] --> https://europepmc.org/article/MED/42507286\n[Source 3] --> https://europepmc.org/article/MED/41199218\n[Source 4] --> https://europepmc.org/article/MED/42035842",
+      "status": "readability_target_missed",
+      "released": true,
+      "claims": [
+        "Does creatine cause permanent kidney damage?"
+      ],
+      "evidence": [
+        {
+          "source_id": 1,
+          "chunk_id": "10.1093/ndt/gfag169_0",
+          "text": "Creatine is one of the most widely used nutritional supplements and has a well-established role in cellular energy metabolism, skeletal muscle performance, and exercise capacity. More recently, growing evidence suggests that its biological effects extend beyond ergogenic benefits to include the preservation of muscle mass and strength, neuroprotection, modulation of inflammation and oxidative stress, and maintenance of cellular homeostasis. These properties are particularly relevant in clinical conditions characterized by sarcopenia, frailty, and neurocognitive impairment, including chronic kidney disease (CKD) and aging. At the same time, concerns persist about the renal safety of creatine supplementation, especially in individuals with impaired kidney function. Emerging data also indicate that creatine may influence gut physiology by modulating intestinal barrier integrity, immune responses, and inflammatory pathways. Given the widespread and growing use of creatine among athletes, older adults, and patients with chronic diseases, a comprehensive evaluation of its pleiotropic effects is timely. This narrative review aims to critically examine the current evidence regarding the renal safety of creatine supplementation, its effects in patients with CKD, and its potential benefits for sarcopenia, cognitive function, and the gut microbiota.",
+          "document_id": "10.1093/ndt/gfag169",
+          "title": "Creatine supplementation in patients with kidney disease - harm or benefit?",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42545747",
+          "topic": [
+            "creatine"
+          ]
+        },
+        {
+          "source_id": 2,
+          "chunk_id": "10.1007/s11255-026-05287-x_0",
+          "text": "Purpose To evaluate the safety of creatine supplementation on kidney health in healthy individuals and patients with CKD. Methods The MEDLINE, Embase, Cochrane Library, and Google Scholar databases were systematically searched for RCTs from inception to March 2025. Studies comparing creatine supplementation with placebo in human subjects that assessed kidney health parameters were selected by 2 independent reviewers following PRISMA guidelines. A random-effects model was used to pool mean differences with 95% CI. The primary outcome was serum creatinine level. Secondary outcomes included GFR assessed by creatinine-based methods and by Cr-EDTA, serum urea, albuminuria, proteinuria, and urinary creatinine. Results Twenty-six studies (1036 participants) were included. Creatine supplementation was associated with a significant increase in serum creatinine levels (MD, 0.14 mg/dL; 95% CI 0.05-0.22; P = .002; I 2 = 93.9%) and a reduction in GFR assessed by creatinine-based methods (MD, -10.75 mL/min; 95% CI -17.48 to -4.02; P = .002; I 2 = 0%). No significant differences were observed when assessed by Cr-EDTA (MD, 5.89 mL/min; 95% CI -0.30 to 12.08; P = .06; I 2 = 6.3%) or in serum urea, albuminuria, proteinuria, and urinary creatinine.",
+          "document_id": "10.1007/s11255-026-05287-x",
+          "title": "Impact of creatine supplementation on kidney health: a systematic review and meta-analysis.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42507286",
+          "topic": [
+            "creatine"
+          ]
+        },
+        {
+          "source_id": 3,
+          "chunk_id": "10.1007/s11255-026-05287-x_1",
+          "text": "were observed when assessed by Cr-EDTA (MD, 5.89 mL/min; 95% CI -0.30 to 12.08; P = .06; I 2 = 6.3%) or in serum urea, albuminuria, proteinuria, and urinary creatinine. In the hemodialysis subgroup, creatine supplementation was associated with a significant increase in serum creatinine; conversely, serum urea levels were significantly reduced. Conclusions Creatine supplementation is associated with increased serum creatinine levels and reduced glomerular filtration rate estimated by creatinine-based methods in healthy individuals and patients with chronic kidney disease. These findings likely reflect altered creatinine metabolism rather than kidney injury, given the absence of changes when assessed using Cr-EDTA. Trail registry CRD420251015042.",
+          "document_id": "10.1007/s11255-026-05287-x",
+          "title": "Impact of creatine supplementation on kidney health: a systematic review and meta-analysis.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42507286",
+          "topic": [
+            "creatine"
+          ]
+        },
+        {
+          "source_id": 4,
+          "chunk_id": "10.1186/s12882-025-04558-6_1",
+          "text": "creatinine outcome based on follow-up duration revealed that the intervention effect was significant in studies with a follow-up of ≤ 1 week (MD = 0.12; 95% CI: 0.03 to 0.21). However, no significant effect was observed in studies with a follow-up of 1 to 12 weeks (MD = 0.04; 95% CI: - 0.09 to 0.17). The effect became significant again in studies with a follow-up of more than 12 weeks. The meta-analysis revealed a non-statistically significant differences in GFR following creatine supplementation compared to control. Conclusion Creatine supplementation is associated with a modest, transient increase in serum creatinine levels, likely due to metabolic turnover rather than renal impairment. No significant changes were observed in GFR, suggesting preserved kidney function. Clinical trial number Not applicable.",
+          "document_id": "10.1186/s12882-025-04558-6",
+          "title": "Effect of creatine supplementation on kidney function: a systematic review and meta-analysis.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/41199218",
+          "topic": [
+            "creatine"
+          ]
+        },
+        {
+          "source_id": 5,
+          "chunk_id": "10.1093/ndt/gfag169_1",
+          "text": "critically examine the current evidence regarding the renal safety of creatine supplementation, its effects in patients with CKD, and its potential benefits for sarcopenia, cognitive function, and the gut microbiota. Mechanistic, experimental, and clinical evidence is integrated to provide a comprehensive overview of creatine as a promising nutritional strategy for CKD management.",
+          "document_id": "10.1093/ndt/gfag169",
+          "title": "Creatine supplementation in patients with kidney disease - harm or benefit?",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42545747",
+          "topic": [
+            "creatine"
+          ]
+        },
+        {
+          "source_id": 6,
+          "chunk_id": "10.1053/j.jrn.2026.04.010_0",
+          "text": "Objective Despite the widespread use of creatine (Cre) as a dietary supplement and its potential benefits, concerns have been raised about its possible adverse effects on kidney function. This systematic review and meta-analysis assesses the impact of Cre supplementation on kidney function based on data from randomized controlled trials (RCTs). Methods A systematic literature search was conducted to identify RCTs assessing the effects of Cre supplementation on kidney function. The primary outcomes were serum creatinine (Crn), urea, and estimated glomerular filtration rate (eGFR). A random-effects meta-analysis was performed, and subgroup analyses were conducted for each primary outcome, based on supplementation duration and participant physical status. Results A total of 19 RCTs and one double-blind randomized crossover study were included. Cre supplementation was associated with an increase in serum Crn (mean difference (MD) = 0.13 mg/dL, 95% confidence interval [CI]: 0.07 to 0.18, n = 19). There was neither a difference in urea concentrations (MD = -0.60 mg/dL; 95% CI: -2.15 to 0.96, n = 12) nor in eGFR values (MD = -5.20 mL/min/1.73 m 2 ; 95% CI: -15.00 to 4.60, n = 8) between the two groups.",
+          "document_id": "10.1053/j.jrn.2026.04.010",
+          "title": "The Effect of Creatine Supplementation on Kidney Function: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42035842",
+          "topic": [
+            "creatine"
+          ]
+        }
+      ],
+      "draft_answer": "Short answer:\nThe retrieved sources do not show that creatine causes permanent kidney damage.\n\nWhat the evidence shows:\nThe retrieved sources show that creatine supplementation is linked to increased serum creatinine levels and reduced glomerular filtration rate (GFR) when measured by creatinine-based methods. However, these changes are likely due to altered creatinine metabolism rather than kidney injury. No significant changes were observed in GFR when measured by Cr-EDTA, suggesting preserved kidney function [Source 2][Source 3][Source 4][Source 6].\n\nWhat this means for you:\nThe available evidence does not support the claim that creatine causes permanent kidney damage. However, people with kidney issues or concerns should talk to a doctor before using creatine. Always follow dosage guidelines and monitor your health.",
+      "checks": [
+        {
+          "attempt": 0,
+          "draft": "Short answer:\nThe retrieved sources do not show that creatine causes permanent kidney damage [Source 1] [Source 2] [Source 3] [Source 4] [Source 5] [Source 6].\n\nWhat the evidence shows:\nThe retrieved sources show that creatine supplementation is linked to increased serum creatinine levels and reduced glomerular filtration rate (GFR) when measured by creatinine-based methods [Source 2] [Source 3]. However, these changes are likely due to altered creatinine metabolism rather than kidney injury [Source 3] [Source 4]. No significant changes were observed in GFR when measured by Cr-EDTA, suggesting preserved kidney function [Source 2] [Source 3] [Source 4].\n\nWhat this means for you:\nThe available evidence does not support the claim that creatine causes permanent kidney damage [Source 1] [Source 2] [Source 3] [Source 4] [Source 5] [Source 6]. However, people with kidney issues or concerns should talk to a doctor before using creatine. Always follow dosage guidelines and monitor your health.",
+          "verification": {
+            "passes": true,
+            "claims": [
+              {
+                "unit_id": 1,
+                "status": "supported",
+                "reason": "The retrieved sources do not show that creatine causes permanent kidney damage.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 7,
+                    "quote": "This narrative review aims to critically examine the current evidence regarding the renal safety of creatine supplementation, its effects in patients with CKD, and its potential benefits for sarcopenia, cognitive function, and the gut microbiota."
+                  },
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 9,
+                    "quote": "No significant differences were observed when assessed by Cr-EDTA (MD, 5.89 mL/min; 95% CI -0.30 to 12.08; P = .06; I 2 = 6.3%) or in serum urea, albuminuria, proteinuria, and urinary creatinine."
+                  },
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 4,
+                    "quote": "These findings likely reflect altered creatinine metabolism rather than kidney injury, given the absence of changes when assessed using Cr-EDTA."
+                  },
+                  {
+                    "source_id": 4,
+                    "excerpt_id": 6,
+                    "quote": "No significant changes were observed in GFR, suggesting preserved kidney function."
+                  },
+                  {
+                    "source_id": 5,
+                    "excerpt_id": 2,
+                    "quote": "Mechanistic, experimental, and clinical evidence is integrated to provide a comprehensive overview of creatine as a promising nutritional strategy for CKD management."
+                  },
+                  {
+                    "source_id": 6,
+                    "excerpt_id": 8,
+                    "quote": "There was neither a difference in urea concentrations (MD = -0.60 mg/dL; 95% CI: -2.15 to 0.96, n = 12) nor in eGFR values (MD = -5.20 mL/min/1.73 m 2 ; 95% CI: -15.00 to 4.60, n = 8) between the two groups."
+                  }
+                ]
+              },
+              {
+                "unit_id": 2,
+                "status": "supported",
+                "reason": "The retrieved sources show that creatine supplementation is linked to increased serum creatinine levels and reduced glomerular filtration rate (GFR) when measured by creatinine-based methods.",
+                "evidence": [
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 8,
+                    "quote": "Creatine supplementation was associated with a significant increase in serum creatinine levels (MD, 0.14 mg/dL; 95% CI 0.05-0.22; P = .002; I 2 = 93.9%) and a reduction in GFR assessed by creatinine-based methods (MD, -10.75 mL/min; 95% CI -17.48 to -4.02; P = .002; I 2 = 0%)."
+                  },
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 3,
+                    "quote": "Conclusions Creatine supplementation is associated with increased serum creatinine levels and reduced glomerular filtration rate estimated by creatinine-based methods in healthy individuals and patients with chronic kidney disease."
+                  }
+                ]
+              },
+              {
+                "unit_id": 3,
+                "status": "supported",
+                "reason": "However, these changes are likely due to altered creatinine metabolism rather than kidney injury.",
+                "evidence": [
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 4,
+                    "quote": "These findings likely reflect altered creatinine metabolism rather than kidney injury, given the absence of changes when assessed using Cr-EDTA."
+                  },
+                  {
+                    "source_id": 4,
+                    "excerpt_id": 5,
+                    "quote": "Conclusion Creatine supplementation is associated with a modest, transient increase in serum creatinine levels, likely due to metabolic turnover rather than renal impairment."
+                  }
+                ]
+              },
+              {
+                "unit_id": 4,
+                "status": "supported",
+                "reason": "No significant changes were observed in GFR when measured by Cr-EDTA, suggesting preserved kidney function.",
+                "evidence": [
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 9,
+                    "quote": "No significant differences were observed when assessed by Cr-EDTA (MD, 5.89 mL/min; 95% CI -0.30 to 12.08; P = .06; I 2 = 6.3%) or in serum urea, albuminuria, proteinuria, and urinary creatinine."
+                  },
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 1,
+                    "quote": "were observed when assessed by Cr-EDTA (MD, 5.89 mL/min; 95% CI -0.30 to 12.08; P = .06; I 2 = 6.3%) or in serum urea, albuminuria, proteinuria, and urinary creatinine."
+                  },
+                  {
+                    "source_id": 4,
+                    "excerpt_id": 6,
+                    "quote": "No significant changes were observed in GFR, suggesting preserved kidney function."
+                  }
+                ]
+              },
+              {
+                "unit_id": 5,
+                "status": "supported",
+                "reason": "The available evidence does not support the claim that creatine causes permanent kidney damage.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 7,
+                    "quote": "This narrative review aims to critically examine the current evidence regarding the renal safety of creatine supplementation, its effects in patients with CKD, and its potential benefits for sarcopenia, cognitive function, and the gut microbiota."
+                  },
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 9,
+                    "quote": "No significant differences were observed when assessed by Cr-EDTA (MD, 5.89 mL/min; 95% CI -0.30 to 12.08; P = .06; I 2 = 6.3%) or in serum urea, albuminuria, proteinuria, and urinary creatinine."
+                  },
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 4,
+                    "quote": "These findings likely reflect altered creatinine metabolism rather than kidney injury, given the absence of changes when assessed using Cr-EDTA."
+                  },
+                  {
+                    "source_id": 4,
+                    "excerpt_id": 6,
+                    "quote": "No significant changes were observed in GFR, suggesting preserved kidney function."
+                  },
+                  {
+                    "source_id": 5,
+                    "excerpt_id": 2,
+                    "quote": "Mechanistic, experimental, and clinical evidence is integrated to provide a comprehensive overview of creatine as a promising nutritional strategy for CKD management."
+                  },
+                  {
+                    "source_id": 6,
+                    "excerpt_id": 8,
+                    "quote": "There was neither a difference in urea concentrations (MD = -0.60 mg/dL; 95% CI: -2.15 to 0.96, n = 12) nor in eGFR values (MD = -5.20 mL/min/1.73 m 2 ; 95% CI: -15.00 to 4.60, n = 8) between the two groups."
+                  }
+                ]
+              },
+              {
+                "unit_id": 6,
+                "status": "not_medical",
+                "reason": "However, people with kidney issues or concerns should talk to a doctor before using creatine.",
+                "evidence": []
+              },
+              {
+                "unit_id": 7,
+                "status": "not_medical",
+                "reason": "Always follow dosage guidelines and monitor your health.",
+                "evidence": []
+              }
+            ],
+            "issues": []
+          },
+          "readability": {
+            "grade": 12.031772070788634,
+            "target_grade": 8.0,
+            "target_met": false,
+            "passes": false,
+            "sentences": 7,
+            "polysyllabic_words": 17,
+            "short_sample": true,
+            "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+            "syllable_method": "CMU dictionary + heuristic fallback",
+            "long_word_counts": {
+              "creatinine": 3,
+              "permanent": 2,
+              "however": 2,
+              "supplementation": 1,
+              "glomerular": 1,
+              "filtration": 1,
+              "metabolism": 1,
+              "injury": 1,
+              "significant": 1,
+              "suggesting": 1,
+              "available": 1,
+              "evidence": 1,
+              "monitor": 1
+            },
+            "max_polysyllabic_words": 5,
+            "sentence_feedback": [
+              {
+                "unit_id": 2,
+                "text": "The retrieved sources show that creatine supplementation is linked to increased serum creatinine levels and reduced glomerular filtration rate (GFR) when measured by creatinine-based methods [Source 2] [Source 3].",
+                "word_count": 26,
+                "polysyllabic_words": 5,
+                "long_words": {
+                  "supplementation": 1,
+                  "creatinine": 2,
+                  "glomerular": 1,
+                  "filtration": 1
+                }
+              },
+              {
+                "unit_id": 3,
+                "text": "However, these changes are likely due to altered creatinine metabolism rather than kidney injury [Source 3] [Source 4].",
+                "word_count": 14,
+                "polysyllabic_words": 4,
+                "long_words": {
+                  "however": 1,
+                  "creatinine": 1,
+                  "metabolism": 1,
+                  "injury": 1
+                }
+              },
+              {
+                "unit_id": 5,
+                "text": "The available evidence does not support the claim that creatine causes permanent kidney damage [Source 1] [Source 2] [Source 3] [Source 4] [Source 5] [Source 6].",
+                "word_count": 14,
+                "polysyllabic_words": 3,
+                "long_words": {
+                  "available": 1,
+                  "evidence": 1,
+                  "permanent": 1
+                }
+              },
+              {
+                "unit_id": 4,
+                "text": "No significant changes were observed in GFR when measured by Cr-EDTA, suggesting preserved kidney function [Source 2] [Source 3] [Source 4].",
+                "word_count": 16,
+                "polysyllabic_words": 2,
+                "long_words": {
+                  "significant": 1,
+                  "suggesting": 1
+                }
+              },
+              {
+                "unit_id": 6,
+                "text": "However, people with kidney issues or concerns should talk to a doctor before using creatine.",
+                "word_count": 15,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "however": 1
+                }
+              },
+              {
+                "unit_id": 1,
+                "text": "The retrieved sources do not show that creatine causes permanent kidney damage [Source 1] [Source 2] [Source 3] [Source 4] [Source 5] [Source 6].",
+                "word_count": 12,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "permanent": 1
+                }
+              },
+              {
+                "unit_id": 7,
+                "text": "Always follow dosage guidelines and monitor your health.",
+                "word_count": 8,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "monitor": 1
+                }
+              }
+            ]
+          },
+          "readability_quality": {
+            "smog": 12.031772070788634,
+            "target_met": false,
+            "short_sample": true,
+            "average_sentence_length": 15.0,
+            "sentences_over_20_words": 1,
+            "long_word_budget": 5,
+            "long_words_over_budget": 12
+          },
+          "safety": {
+            "passes": true,
+            "issues": []
+          },
+          "formatting": {
+            "passes": true,
+            "issues": []
+          },
+          "citation_audit": {
+            "passes": true,
+            "issues": [],
+            "cited_sources": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        }
+      ],
+      "citation_audit": {
+        "passes": true,
+        "issues": [],
+        "cited_sources": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "evidence_review": {
+        "status": "llm",
+        "decisions": [
+          {
+            "source_id": 1,
+            "label": "contextual",
+            "reason": "Discusses renal safety and potential benefits of creatine, but does not directly address permanent kidney damage."
+          },
+          {
+            "source_id": 2,
+            "label": "contextual",
+            "reason": "Reports increased serum creatinine and reduced GFR by creatinine-based methods, but suggests these changes may not indicate kidney injury."
+          },
+          {
+            "source_id": 3,
+            "label": "contextual",
+            "reason": "Concludes that increased serum creatinine and reduced GFR by creatinine-based methods likely reflect altered creatinine metabolism rather than kidney injury."
+          },
+          {
+            "source_id": 4,
+            "label": "contextual",
+            "reason": "Reports a modest, transient increase in serum creatinine levels, with no significant changes in GFR, suggesting preserved kidney function."
+          },
+          {
+            "source_id": 5,
+            "label": "contextual",
+            "reason": "Discusses renal safety and potential benefits of creatine, but does not directly address permanent kidney damage."
+          },
+          {
+            "source_id": 6,
+            "label": "contextual",
+            "reason": "Reports increased serum creatinine with creatine supplementation, but no significant differences in urea concentrations or eGFR, suggesting no adverse effects on kidney function."
+          }
+        ]
+      },
+      "readability": {
+        "grade": 12.031772070788634,
+        "target_grade": 8.0,
+        "target_met": false,
+        "passes": false,
+        "sentences": 7,
+        "polysyllabic_words": 17,
+        "short_sample": true,
+        "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+        "syllable_method": "CMU dictionary + heuristic fallback",
+        "long_word_counts": {
+          "creatinine": 3,
+          "permanent": 2,
+          "however": 2,
+          "supplementation": 1,
+          "glomerular": 1,
+          "filtration": 1,
+          "metabolism": 1,
+          "injury": 1,
+          "significant": 1,
+          "suggesting": 1,
+          "available": 1,
+          "evidence": 1,
+          "monitor": 1
+        },
+        "max_polysyllabic_words": 5,
+        "sentence_feedback": [
+          {
+            "unit_id": 2,
+            "text": "The retrieved sources show that creatine supplementation is linked to increased serum creatinine levels and reduced glomerular filtration rate (GFR) when measured by creatinine-based methods [Source 2] [Source 3].",
+            "word_count": 26,
+            "polysyllabic_words": 5,
+            "long_words": {
+              "supplementation": 1,
+              "creatinine": 2,
+              "glomerular": 1,
+              "filtration": 1
+            }
+          },
+          {
+            "unit_id": 3,
+            "text": "However, these changes are likely due to altered creatinine metabolism rather than kidney injury [Source 3] [Source 4].",
+            "word_count": 14,
+            "polysyllabic_words": 4,
+            "long_words": {
+              "however": 1,
+              "creatinine": 1,
+              "metabolism": 1,
+              "injury": 1
+            }
+          },
+          {
+            "unit_id": 5,
+            "text": "The available evidence does not support the claim that creatine causes permanent kidney damage [Source 1] [Source 2] [Source 3] [Source 4] [Source 5] [Source 6].",
+            "word_count": 14,
+            "polysyllabic_words": 3,
+            "long_words": {
+              "available": 1,
+              "evidence": 1,
+              "permanent": 1
+            }
+          },
+          {
+            "unit_id": 4,
+            "text": "No significant changes were observed in GFR when measured by Cr-EDTA, suggesting preserved kidney function [Source 2] [Source 3] [Source 4].",
+            "word_count": 16,
+            "polysyllabic_words": 2,
+            "long_words": {
+              "significant": 1,
+              "suggesting": 1
+            }
+          },
+          {
+            "unit_id": 6,
+            "text": "However, people with kidney issues or concerns should talk to a doctor before using creatine.",
+            "word_count": 15,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "however": 1
+            }
+          },
+          {
+            "unit_id": 1,
+            "text": "The retrieved sources do not show that creatine causes permanent kidney damage [Source 1] [Source 2] [Source 3] [Source 4] [Source 5] [Source 6].",
+            "word_count": 12,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "permanent": 1
+            }
+          },
+          {
+            "unit_id": 7,
+            "text": "Always follow dosage guidelines and monitor your health.",
+            "word_count": 8,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "monitor": 1
+            }
+          }
+        ]
+      },
+      "draft_readability": {
+        "grade": 12.031772070788634,
+        "target_grade": 8.0,
+        "target_met": false,
+        "passes": false,
+        "sentences": 7,
+        "polysyllabic_words": 17,
+        "short_sample": true,
+        "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+        "syllable_method": "CMU dictionary + heuristic fallback",
+        "long_word_counts": {
+          "creatinine": 3,
+          "permanent": 2,
+          "however": 2,
+          "supplementation": 1,
+          "glomerular": 1,
+          "filtration": 1,
+          "metabolism": 1,
+          "injury": 1,
+          "significant": 1,
+          "suggesting": 1,
+          "available": 1,
+          "evidence": 1,
+          "monitor": 1
+        },
+        "max_polysyllabic_words": 5,
+        "sentence_feedback": [
+          {
+            "unit_id": 2,
+            "text": "The retrieved sources show that creatine supplementation is linked to increased serum creatinine levels and reduced glomerular filtration rate (GFR) when measured by creatinine-based methods [Source 2] [Source 3].",
+            "word_count": 26,
+            "polysyllabic_words": 5,
+            "long_words": {
+              "supplementation": 1,
+              "creatinine": 2,
+              "glomerular": 1,
+              "filtration": 1
+            }
+          },
+          {
+            "unit_id": 3,
+            "text": "However, these changes are likely due to altered creatinine metabolism rather than kidney injury [Source 3] [Source 4].",
+            "word_count": 14,
+            "polysyllabic_words": 4,
+            "long_words": {
+              "however": 1,
+              "creatinine": 1,
+              "metabolism": 1,
+              "injury": 1
+            }
+          },
+          {
+            "unit_id": 5,
+            "text": "The available evidence does not support the claim that creatine causes permanent kidney damage [Source 1] [Source 2] [Source 3] [Source 4] [Source 5] [Source 6].",
+            "word_count": 14,
+            "polysyllabic_words": 3,
+            "long_words": {
+              "available": 1,
+              "evidence": 1,
+              "permanent": 1
+            }
+          },
+          {
+            "unit_id": 4,
+            "text": "No significant changes were observed in GFR when measured by Cr-EDTA, suggesting preserved kidney function [Source 2] [Source 3] [Source 4].",
+            "word_count": 16,
+            "polysyllabic_words": 2,
+            "long_words": {
+              "significant": 1,
+              "suggesting": 1
+            }
+          },
+          {
+            "unit_id": 6,
+            "text": "However, people with kidney issues or concerns should talk to a doctor before using creatine.",
+            "word_count": 15,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "however": 1
+            }
+          },
+          {
+            "unit_id": 1,
+            "text": "The retrieved sources do not show that creatine causes permanent kidney damage [Source 1] [Source 2] [Source 3] [Source 4] [Source 5] [Source 6].",
+            "word_count": 12,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "permanent": 1
+            }
+          },
+          {
+            "unit_id": 7,
+            "text": "Always follow dosage guidelines and monitor your health.",
+            "word_count": 8,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "monitor": 1
+            }
+          }
+        ]
+      },
+      "best_valid_attempt": 0,
+      "warning": "Estimated SMOG target not met; best verified draft retained."
+    }
+  ]
+}
