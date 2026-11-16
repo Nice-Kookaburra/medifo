@@ -8,6 +8,7 @@ import re
 from dataclasses import dataclass
 
 from pipeline.formatting import DISCLAIMER
+from pipeline.marketing import HEADING
 from pipeline.readability import smog_estimate
 
 
@@ -28,7 +29,7 @@ GAP_PHRASES = ["do not cover", "does not cover", "no studies", "not enough evide
 
 def body_of(record):
     """The answer text without the disclaimer and the Sources list."""
-    return record["answer"].split(DISCLAIMER)[0].strip()
+    return record["answer"].split(HEADING)[0].split(DISCLAIMER)[0].strip()
 
 
 def sentences_of(text):
