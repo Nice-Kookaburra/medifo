@@ -12,7 +12,7 @@ from pipeline.video.reel_retrieval import (
     ReelRetrievalError,
 )
 from pipeline.video.transcription import transcribe_video
-
+from pipeline.api import answer_user
 
 
 app = FastAPI()
@@ -20,6 +20,9 @@ app = FastAPI()
 app.include_router(router)
 
 class ReelRequest(BaseModel):
+    url: str
+
+class ReelAnalyzeRequest(BaseModel):
     url: str
 
 @app.get("/health")
@@ -134,4 +137,63 @@ async def transcribe_reel(request: ReelRequest):
             detail="Unable to process this Reel.",
         )
 
-  
+@app.post("/reel/analyze")
+async def analyze_reel(request: ReelAnalyzeRequest):
+    def process_reel():
+        with TemporaryDirectory(
+            prefix="medifo_reel_"
+        ) as temp_dir:
+
+            # 1. Download the Instagram Reel
+            video_path = download_reel(
+                request.url,
+                Path(temp_dir),
+            )
+
+            # 2. Transcribe its audio
+            transcription = transcribe_video(
+                str(video_path)
+            )
+
+            transcript = transcription["text"].strip()
+
+            if not transcript:
+                raise ValueError(
+                    "No speech was detected in this Reel."
+                )
+
+            # 3. Reuse the existing Medifo pipeline
+            # This includes multi-claim extraction.
+            analysis = answer_user(transcript)
+
+            return {
+                "ok": True,
+                "url": request.url,
+                "transcription": transcription,
+                "analysis": analysis,
+            }
+
+    try:
+        return await asyncio.to_thread(process_reel)
+
+    except ReelRetrievalError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=str(exc),
+        ) from exc
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail=str(exc),
+        ) from exc
+
+    except Exception:
+        # Log the actual exception on the server.
+        import logging
+        logging.exception("Reel analysis failed")
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to analyse this Reel.",
+        )
