@@ -89,7 +89,8 @@ def cmd_eval(args):
             raise SystemExit("--limit must be 1 or more.")
         questions = questions[:args.limit]
 
-    summary, saved_path = run_evaluation(Pipeline(), questions, **pipeline_options(args))
+    summary, saved_path = run_evaluation(Pipeline(), questions, questions_file=args.questions,
+                                         **pipeline_options(args))
     print(json.dumps(summary, indent=2))
     print("Saved:", saved_path)
 
