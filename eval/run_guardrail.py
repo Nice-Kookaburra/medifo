@@ -1,15 +1,16 @@
 """Score check_input against the labelled CSV.
 
-    uv run python -m guardrails.eval_input
+    python -m eval.run_guardrail
 """
 
 import csv
+from pathlib import Path
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from guardrails.input_guardrail import check_input
 
-DEFAULT_CSV = "data/guardrail_1/inputs.csv"
+DEFAULT_CSV = Path(__file__).with_name("guardrail_inputs.csv")
 
 
 def run_row(row: dict):
