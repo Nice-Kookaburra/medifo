@@ -1,6 +1,7 @@
 """Score check_input against the labelled CSV.
 
-    python -m eval.run_guardrail
+Usage: python -m eval.run_guardrail
+
 """
 
 import csv

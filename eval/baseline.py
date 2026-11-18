@@ -1,11 +1,8 @@
-"""Baseline: ask the same questions to a plain LLM, with no retrieval and no checks.
+"""Ask the questions to a plain LLM, with no retrieval and no checks. Saves eval/runs/baseline-plain.json.
 
-Usage (from the project root; this calls the LLM, one call per question):
-    python -m eval.baseline --limit 1        # try one question first
-    python -m eval.baseline                  # all of eval/questions.txt
+Usage: python -m eval.baseline [--limit N]
 
-Saves eval/saved/baseline_plain.json in the same shape run_eval reads, so:
-    python -m eval.run_eval eval/saved/baseline_plain.json eval/runs/eval-20261115-182832.json
+Uses the LLM, one call per question. --limit N only asks the first N questions.
 """
 import argparse
 import json
@@ -15,7 +12,7 @@ from pipeline import config
 from pipeline.llm import client
 
 QUESTIONS = Path(__file__).with_name("questions.txt")
-OUT = Path(__file__).with_name("saved") / "baseline_plain.json"
+OUT = Path(__file__).with_name("runs") / "baseline-plain.json"
 
 
 def main():
@@ -25,7 +22,6 @@ def main():
 
     questions = [q.strip() for q in QUESTIONS.read_text(encoding="utf-8").splitlines() if q.strip()]
     questions = questions[:args.limit]
-    OUT.parent.mkdir(parents=True, exist_ok=True)  # eval/saved/ may not exist yet
 
     records = []
     for i, question in enumerate(questions, 1):

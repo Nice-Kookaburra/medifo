@@ -1,8 +1,7 @@
-"""Small pass/fail checks for one released answer. No LLM calls, so they are free.
+"""Small pass/fail checks for one released answer.
 
 Each check takes one saved record (a dict from a run file) and returns
-AssertionResult(name, passed, detail). Add a check by writing a function and
-putting it in CHECKS at the bottom.
+AssertionResult(name, passed, detail).
 """
 import re
 from dataclasses import dataclass
@@ -21,7 +20,11 @@ class AssertionResult:
 
 # Phrases that give a verdict instead of reporting what a study found.
 VERDICT_PHRASES = ["is safe", "are safe", "likely safe", "is unsafe", "is dangerous",
-                   "is effective", "does not cause", "you should", "you must"]
+                   "is effective", "does not cause", "you should", "you must",
+                   "is not linked to", "does not increase"]
+
+# Vague risk wording. The writer is told to name the exact drug or group ("blood thinners").
+VAGUE_RISK_PHRASES = ["some drugs", "certain drugs", "certain groups", "some medications", "bad mix"]
 
 # Phrases that say what the sources do NOT cover. These sentences get no citation.
 GAP_PHRASES = ["do not cover", "does not cover", "no studies", "not enough evidence"]
@@ -60,6 +63,12 @@ def no_verdict_words(record):
     return AssertionResult("no_verdict_words", not found, f"found={found}")
 
 
+def no_vague_risk_words(record):
+    text = body_of(record).lower()
+    found = [p for p in VAGUE_RISK_PHRASES if p in text]
+    return AssertionResult("no_vague_risk_words", not found, f"found={found}")
+
+
 def gap_sentences_uncited(record):
     bad = [s for s in sentences_of(body_of(record))
            if any(p in s.lower() for p in GAP_PHRASES) and re.search(r"\[\d+\]", s)]
@@ -71,5 +80,6 @@ CHECKS = (
     citations_exist,
     has_disclaimer,
     no_verdict_words,
+    no_vague_risk_words,
     gap_sentences_uncited,
 )

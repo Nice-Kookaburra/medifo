@@ -1,7 +1,6 @@
-"""Check the marketing scan on labelled ad texts, and on the real questions (which must find nothing).
+"""Check the marketing scan on labelled ad texts, and on the real questions.
 
-Usage (from the project root):
-    python -m eval.run_marketing
+Usage: python -m eval.run_marketing
 """
 import json
 from pathlib import Path
