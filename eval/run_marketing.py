@@ -10,7 +10,7 @@ from pipeline.marketing import find_tactics, render_marketing
 from pipeline.formatting import VERDICT_PHRASES
 
 CASES = Path(__file__).with_name("marketing_cases.jsonl")
-QUESTIONS = Path(__file__).parent.parent / "pipeline" / "questions.txt"
+QUESTIONS = Path(__file__).with_name("questions.txt")
 
 
 def main():

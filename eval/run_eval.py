@@ -1,8 +1,8 @@
 """Run the checks over saved runs and print one table.
 
 Usage (from the project root):
-    python -m eval.run_eval eval/saved/diag_base.json eval/saved/diag_v3_0.json
-    python -m eval.run_eval eval/saved/diag_v3_0.json --details
+    python -m eval.run_eval eval/runs/eval-20261114-144358.json eval/runs/eval-20261115-182832.json
+    python -m eval.run_eval eval/runs/eval-20261115-182832.json --details
 
 Give one file to score it, or several to compare them side by side.
 Checks run on released answers only. Abstained answers just count in "released".
