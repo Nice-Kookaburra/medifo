@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 
 from . import config
 from .data import build_chunks, load_documents
-from .llm import request_json, string_list
+from .llm import checked_json, request_json, string_list
 
 log = logging.getLogger(__name__)
 
@@ -22,15 +22,16 @@ def keep_first(data, key, limit):
 
 
 def extract_claims(user_input):
-    data = request_json(
+    claims = checked_json(
         'Extract independent factual medical claims or medical questions for evidence search. '
         'Preserve negation, dose, age, duration, and conditions supplied by the user. '
         'Do not assert that a question is true or invent personal details. '
         'For a question, keep it as a question. For greetings or non-medical text, return []. '
         'Return {"claims": ["..."]}, at most 8 items.',
         {"user_input": user_input},
+        lambda data: string_list(keep_first(data, "claims", 8), "claims", 8),
     )
-    return string_list(keep_first(data, "claims", 8), "claims", 8)
+    return claims
 
 
 def rewrite_queries(claim):
