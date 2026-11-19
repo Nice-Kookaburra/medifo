@@ -59,13 +59,14 @@ class Pipeline:
             if not claims:
                 result["reason"] = "No medical claim or question was found."
                 return result
+            claims_text = "\n".join(f"{i}. {c}" for i, c in enumerate(claims, 1))
 
             # Step 2: find evidence
             stage = "query_rewriting_and_retrieval"
             result["retrieved_results"] = self.search_for_claims(claims, topic, top_k)
             results = merge_evidence(result["retrieved_results"])
             if evidence_rerank:
-                results, review = rerank_evidence(user_input, results, use_llm=rerank_llm)
+                results, review = rerank_evidence(claims_text, results, use_llm=rerank_llm)
             else:
                 review = {"status": "disabled", "decisions": []}
             evidence = evidence_package(results)
@@ -76,7 +77,7 @@ class Pipeline:
 
             # Step 3: write the first draft
             stage = "generation"
-            question = user_input + "\n\n" + evidence_instruction(evidence_mode_from_review(review))
+            question = claims_text + "\n\n" + evidence_instruction(evidence_mode_from_review(review))
             draft = answer_body(generate_answer(question, format_context(results), self.style_context))
             result["draft_answer"] = draft
 
@@ -86,8 +87,8 @@ class Pipeline:
                 stage = "claim_verification"
                 draft = normalize_numeric_citations(draft, evidence)
                 # The safety check runs in a background thread while we verify.
-                safety_job = self.thread_pool.submit(check_safety, draft, user_input, evidence)
-                draft, verification = verify_draft(draft, user_input, evidence)
+                safety_job = self.thread_pool.submit(check_safety, draft, claims_text, evidence)
+                draft, verification = verify_draft(draft, claims_text, evidence)
                 stage = "safety_review"
                 safety = safety_job.result()
 
