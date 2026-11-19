@@ -12,6 +12,7 @@ CHROMA_DIR = CACHE_DIR / "chroma"
 OUTPUT_DIR = PROJECT_ROOT / "eval" / "runs"
 
 LLM_MODEL = os.environ.get("MEDIFO_LLM_MODEL", "aws-nova-pro-v1")
+CHECK_MODEL = os.environ.get("MEDIFO_CHECK_MODEL", "scx-gpt-oss-120b")
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 COLLECTION_NAME = "medical_evidence"
 

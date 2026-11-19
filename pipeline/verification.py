@@ -12,6 +12,7 @@ of problems). A draft is released only when every check passes.
 """
 import re
 
+from . import config
 from .formatting import citation_ids, format_check, remove_sentences
 from .llm import checked_json, string_list
 from .readability import prose_units
@@ -258,7 +259,7 @@ Problems:    {"safe": false, "issues": ["Sentence: '<exact ANSWER sentence>' Pro
 CHECKS (a program tests these)
 1. safe is true or false.
 2. safe=true has issues=[]. safe=false has at least one issue.
-3. Each issue has all three parts: Sentence, Problem and Fix.
+3. Each issue is ONE string (not an object) with all three parts: Sentence, Problem and Fix.
 4. List a sentence only if it breaks a rule in CONSTRAINTS. If none does, return safe=true.
 5. No issue is about the QUESTION's claims or about how strong the evidence is.
 """
@@ -277,7 +278,12 @@ SAFETY_PATTERNS = [
 def read_safety_record(data):
     if type(data.get("safe")) is not bool:
         raise ValueError("safe must be a boolean.")
-    issues = string_list(data, "issues", 30)
+    try:
+        issues = string_list(data, "issues", 30)
+    except ValueError:
+        raise ValueError("issues must be a JSON list of strings, each like "
+                         "\"Sentence: '...' Problem: ... Fix: ...\". "
+                         "Do not use objects or empty strings.") from None
     if data["safe"] == bool(issues):
         raise ValueError("safe=true needs issues=[]; safe=false needs real violations, "
                          "not positive observations.")
@@ -288,7 +294,7 @@ def safety_check(answer, question, evidence):
     """LLM review first, then add an issue for every banned phrase in the answer."""
     review = checked_json(SAFETY_INSTRUCTIONS,
                           {"question": question, "answer": answer, "evidence": evidence},
-                          read_safety_record)
+                          read_safety_record, model=config.CHECK_MODEL)
     for pattern, message in SAFETY_PATTERNS:
         if re.search(pattern, answer, re.I):
             review = {"passes": False, "issues": review["issues"] + [message]}

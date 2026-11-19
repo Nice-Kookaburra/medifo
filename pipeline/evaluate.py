@@ -46,6 +46,7 @@ def run_settings(options, questions_file=None):
     return {
         "date": time.strftime("%Y-%m-%d %H:%M:%S"),
         "llm_model": config.LLM_MODEL,
+        "check_model": config.CHECK_MODEL,
         "embedding_model": config.EMBEDDING_MODEL,
         "smog_target": config.SMOG_TARGET,
         "smog_ceiling": config.SMOG_CEILING,
