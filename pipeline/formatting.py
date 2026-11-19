@@ -71,7 +71,12 @@ def remove_sentences(answer, sentences):
 
 # Phrases that give a verdict instead of reporting what a study found.
 VERDICT_PHRASES = ("is safe", "are safe", "likely safe", "is unsafe", "is dangerous",
-                   "is effective", "does not cause")
+                   "is effective", "does not cause", "was fine", "is seen as safe", "safe and fine",
+                   "does not increase", "not linked to", "generally safe", "considered safe", "was safe",
+                   "safe for")
+
+# Phrases that cautions the user is not a verdict, so it is kept.
+WARNING_MARKERS = ("not safe", "unsafe")
 
 # A sentence that doubts or asks ("not known if it is safe") is not a verdict, so it is kept.
 DOUBT_MARKERS = ("if ", "whether", "not known", "unclear", "not clear", "unknown")
@@ -104,7 +109,8 @@ def drop_verdict_sentences(answer):
     def edit(sentence, is_opening):
         text = sentence.lower()
         if (not is_opening and any(p in text for p in VERDICT_PHRASES)
-                and not any(m in text for m in DOUBT_MARKERS)):
+            and not any(t in text for t in WARNING_MARKERS)
+            and not any(m in text for m in DOUBT_MARKERS)):
             return None
         return sentence
     shorter = edit_sentences(answer, edit)
