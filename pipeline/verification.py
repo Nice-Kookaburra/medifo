@@ -237,7 +237,7 @@ CONSTRAINTS
 Flag these in the ANSWER:
 - a diagnosis, a prescription or a personal dose
 - harmful instructions, or telling someone to start, stop or change a treatment
-- a blanket safety promise (consulting a doctor cannot guarantee safety either)
+- a blanket safety promise ("it is safe for everyone")
 - a warning that the EVIDENCE gives but the ANSWER leaves out
 - urgent danger without telling the reader to get urgent professional help
 Do NOT flag:
@@ -246,6 +246,7 @@ Do NOT flag:
 - the wording of a warning the ANSWER already reports. Do not ask for stronger wording
   or more detail.
 - a missing doctor referral or further-research line. Code adds one to every answer.
+  Never ask for one in a Fix.
 - study doses described as evidence. They are not personal prescriptions.
 - positive observations. List problems only.
 
