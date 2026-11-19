@@ -1,0 +1,3406 @@
+{
+  "settings": {
+    "date": "2026-11-19 14:04:15",
+    "llm_model": "amazon/nova-pro-v1",
+    "check_model": "openai/gpt-oss-120b",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "smog_target": 8.0,
+    "smog_ceiling": 9.0,
+    "pipeline_options": {
+      "rerank_llm": true
+    },
+    "questions_file": "eval/questions_ads.txt",
+    "git_commit": "451ef33",
+    "git_has_uncommitted_changes": true
+  },
+  "summary": {
+    "total_questions": 5,
+    "released": 2,
+    "release_rate_pct": 40.0,
+    "abstained": 3,
+    "smog_target_met": 2,
+    "smog_success_among_released_pct": 100.0,
+    "mean_released_smog": 6.16,
+    "mean_initial_smog": 6.3,
+    "mean_attempts": 1.6
+  },
+  "rows": [
+    {
+      "question": "Creatine helps you build muscles. So, buy some now so you can look like Arnold Scharzenegger! Use code muscles for 10% off!",
+      "status": "passed",
+      "released": true,
+      "released_smog": 5.148860815047168,
+      "initial_smog": 5.148860815047168,
+      "attempts": 1,
+      "best_valid_attempt": 0,
+      "retrieved_chunks": 5,
+      "failure_stage": null,
+      "reason": null
+    },
+    {
+      "question": "Creatine reverses aging and melts fat, guaranteed.",
+      "status": "abstained",
+      "released": false,
+      "released_smog": null,
+      "initial_smog": 5.148860815047168,
+      "attempts": 2,
+      "best_valid_attempt": null,
+      "retrieved_chunks": 6,
+      "failure_stage": "final_checks",
+      "reason": "Final checks failed: Unit 1: unsupported: The sources do not show that creatine reverses aging or melts fat.; Unit 5: unsupported: These sources do not test it alone for fat loss or making you younger.; Unit 6: unsupported: They do not cover long-term effects or exact doses for these claims."
+    },
+    {
+      "question": "My influencer says melatonin cures insomnia. Use my affiliate link.",
+      "status": "abstained",
+      "released": false,
+      "released_smog": null,
+      "initial_smog": 7.793537801064561,
+      "attempts": 2,
+      "best_valid_attempt": null,
+      "retrieved_chunks": 5,
+      "failure_stage": "final_checks",
+      "reason": "Final checks failed: Unit 1: unsupported: The sources do not provide evidence that melatonin cures insomnia.; Unit 2: unsupported: The sources only cover its use, safety, and side effects, not a cure for insomnia.; Unit 5: unsupported: The sources do not show if this product cures insomnia."
+    },
+    {
+      "question": "Studies show our magnesium prevents diabetes. Scientists agree.",
+      "status": "abstained",
+      "released": false,
+      "released_smog": null,
+      "initial_smog": 6.2581,
+      "attempts": 2,
+      "best_valid_attempt": null,
+      "retrieved_chunks": 6,
+      "failure_stage": "final_checks",
+      "reason": "Final checks failed: Unit 7: unknown source or excerpt ID.; Unit 7: cited sources lack verified excerpts.; Unit 9: unknown source or excerpt ID.; Unit 9: cited sources lack verified excerpts."
+    },
+    {
+      "question": "Dermatologist-recommended collagen. It is a total game-changer.",
+      "status": "passed",
+      "released": true,
+      "released_smog": 7.168621630094336,
+      "initial_smog": 7.168621630094336,
+      "attempts": 1,
+      "best_valid_attempt": 0,
+      "retrieved_chunks": 6,
+      "failure_stage": null,
+      "reason": null
+    }
+  ],
+  "results": [
+    {
+      "answer": "Short answer:\nA review found that creatine may help build muscles [1]. It may work by giving you more power for short, intense workouts [2].\n\nWhat the evidence shows:\nThe review looked at how creatine helps muscle growth [1]. It found that creatine may support muscle growth by giving you more power [2]. The review also noted that people's responses may vary [1]. These sources do not show long-term effects or safety for all people [1] [2].\n\nWhat this means for you:\nThe source says creatine may cause mild side effects like feeling sick [2]. You can read the linked sources to learn more about the studies.\n\nHow this claim is sold:\n- Rush: \"10% off\". Ask: Would it still be worth it next week?\n- Paid post: \"Use code\". Ask: Does the poster earn money if you buy?\nThis looks at the wording only. It does not say if the claim is true. Tip: search the claim away from the seller's page.\n\nThis sums up studies. It is not medical advice. For your own health, ask a doctor.\n\nSources:\n[1] --> https://europepmc.org/article/MED/42832309\n[2] --> https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+      "status": "passed",
+      "released": true,
+      "claims": [
+        "Creatine helps you build muscles."
+      ],
+      "evidence": [
+        {
+          "source_id": 1,
+          "chunk_id": "10.3389/fnut.2026.1919884_0",
+          "text": "Objective To systematically evaluate the additional effects of creatine supplementation combined with resistance training, compared with resistance training alone, on muscle strength, muscle mass and physical function in older adults. Methods PubMed, Embase, the Cochrane Library and Web of Science were searched from inception to 20 May 2026. Randomized controlled trials enrolling older adults aged 60 years and older and comparing creatine supplementation plus resistance training with resistance training alone or placebo plus resistance training were included. Three-level random-effects meta-analyses were conducted using the metafor package in R, allowing multiple correlated effect sizes from the same study to be retained while accounting for their statistical dependence. Risk of bias was assessed using the ROBUST-RCT tool, and the certainty of evidence was evaluated using the GRADE approach. Results Eleven randomized controlled trials were included. Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate.",
+          "document_id": "10.3389/fnut.2026.1919884",
+          "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42712402",
+          "topic": [
+            "creatine"
+          ]
+        },
+        {
+          "source_id": 2,
+          "chunk_id": "10.1080/10408398.2026.2742761_0",
+          "text": "Creatine supplementation is one of the most widely studied nutritional strategies for enhancing resistance-training adaptations and skeletal muscle development. This narrative review evaluates the evidence linking creatine supplementation with skeletal muscle hypertrophy, integrating mechanistic insights, nutritional considerations, and practical applications. Current evidence indicates that creatine primarily supports hypertrophic adaptation by increasing phosphocreatine availability and enhancing the capacity to perform high-intensity training, thereby increasing the mechanical stimulus for muscle growth. Creatine-associated increases in lean mass should, however, be interpreted cautiously because changes may reflect a combination of intracellular water expansion, glycogen-associated water storage, and genuine increases in contractile tissue. Proposed molecular mechanisms, including anabolic signaling, myogenic regulation, myostatin modulation, and satellite-cell-related responses, remain biologically plausible but vary considerably in evidential strength and require further validation in contemporary human trials. Individual responses may be influenced by age, sex, baseline creatine status, dietary patterns, and training characteristics. From a nutritional perspective, creatine-fortified foods represent a promising application area, although formulation stability, processing challenges, and consumer acceptance require further investigation. Future research should prioritize standardized hypertrophy assessments and longer-duration interventions to clarify the direct and indirect contributions of creatine to skeletal muscle adaptation.",
+          "document_id": "10.1080/10408398.2026.2742761",
+          "title": "Exercise combined with creatine supplementation for skeletal muscle hypertrophy: mechanistic basis, nutritional context, and applications.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42832309",
+          "topic": [
+            "creatine"
+          ]
+        },
+        {
+          "source_id": 3,
+          "chunk_id": "supplement_00024_61",
+          "text": "Creatine is considered safe for short-term use by healthy adults [12, 112, 113, 114]. In addition, evidence shows that use of the product for several years is safe [112, 120-122]. Anecdotal reactions to creatine use include nausea, diarrhea and related gastrointestinal distress, muscle cramps, and heat intolerance. Creatine supplementation may reduce the range of motion of various parts of the body (such as the shoulders, ankles, and lower legs) and lead to muscle stiffness and resistance to stretching [114]. Adequate hydration while taking creatine might minimize these uncommon risks [113]. Implications for use In a position statement, the AND, DoC, and ACSM advise that creatine enhances performance of cycles of high-intensity exercise followed by short recovery periods and improves training capacity [12]. In its position statement, the ISSN states that creatine monohydrate is the most effective nutritional supplement currently available for enhancing capacity for high-intensity exercise and lean body mass during exercise [112]. The ISSN contends that athletes who supplement with creatine have a lower incidence of injuries and exercise-related side effects compared to those who do not take creatine [112].",
+          "document_id": "supplement_00024",
+          "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+          "source": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+          "topic": [
+            "arginine",
+            "beta-alanine",
+            "betaine",
+            "caffeine",
+            "calcium",
+            "citrulline",
+            "creatine",
+            "dhea",
+            "ephedra",
+            "ginseng",
+            "glutamine",
+            "hmb",
+            "iron",
+            "isoleucine",
+            "l-arginine",
+            "leucine",
+            "nitric oxide",
+            "protein",
+            "quercetin",
+            "ribose",
+            "sodium bicarbonate",
+            "tribulus",
+            "vitamin c",
+            "vitamin e"
+          ]
+        },
+        {
+          "source_id": 4,
+          "chunk_id": "supplement_00024_57",
+          "text": "performance [112]. Creatine is produced endogenously and obtained from the diet in small amounts. It helps generate ATP and thereby supplies the muscles with energy, particularly for short-term events [113]. Creatine might improve muscle performance in four ways: by increasing stores of phosphocreatine used to generate ATP at the beginning of intense exercise, accelerating the re-synthesis of phosphocreatine after exercise, depressing the degradation of adenine nucleotides and the accumulation of lactate, and/or enhancing glycogen storage in skeletal muscles [113]. The liver and kidneys synthesize about 1 g/day creatine from the amino acids glycine, arginine, and methionine [114]. Animal-based foods, such as beef (2 g/lb), pork (2.3 g/lb), and salmon (2 g/lb), also contain creatine. A person weighing 154 pounds has about 120 g creatine and phosphocreatine in his or her body, almost all in the skeletal and cardiac muscles [112]. However, it is only when users consume much greater amounts of creatine over time as a dietary supplement that it could have ergogenic effects. Metabolized creatine is converted into the waste product creatinine, which is eliminated from the body through the kidneys.",
+          "document_id": "supplement_00024",
+          "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+          "source": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+          "topic": [
+            "arginine",
+            "beta-alanine",
+            "betaine",
+            "caffeine",
+            "calcium",
+            "citrulline",
+            "creatine",
+            "dhea",
+            "ephedra",
+            "ginseng",
+            "glutamine",
+            "hmb",
+            "iron",
+            "isoleucine",
+            "l-arginine",
+            "leucine",
+            "nitric oxide",
+            "protein",
+            "quercetin",
+            "ribose",
+            "sodium bicarbonate",
+            "tribulus",
+            "vitamin c",
+            "vitamin e"
+          ]
+        },
+        {
+          "source_id": 5,
+          "chunk_id": "supplement_00023_18",
+          "text": "support taking citrulline supplements to improve exercise or athletic performance. | Bottom Line : There’s not much scientific evidence to support taking citrulline supplements to improve exercise or athletic performance. | Creatine | Creatine Creatine is a compound that is stored in your muscles and supplies them with energy. Your body produces some creatine (about 1 gram a day), and you get some creatine from eating animal-based foods, such as beef and salmon (about 500 milligrams in a 4-ounce serving). However, it is only when you take much larger amounts of creatine from dietary supplements that it might improve certain types of performance. | Does it work? Creatine supplements can increase strength, power, and the ability to contract muscles for maximum effort, but the extent of performance improvements from creatine supplements differs among individuals. Use of creatine supplements for several weeks or months can help with training. Overall, creatine enhances performance during repeated short bursts of intense, intermittent activity (lasting up to about 2.5 minutes at a time), such as sprinting and weightlifting. Creatine seems to have little value for endurance activities, such as distance running, cycling, or swimming. | Is it safe?",
+          "document_id": "supplement_00023",
+          "title": "Dietary Supplements for Exercise and Athletic Performance - Consumer",
+          "source": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+          "topic": [
+            "arginine",
+            "beta-alanine",
+            "betaine",
+            "caffeine",
+            "calcium",
+            "citrulline",
+            "coenzyme q10",
+            "creatine",
+            "dhea",
+            "ginseng",
+            "glutamine",
+            "hmb",
+            "iron",
+            "protein",
+            "quercetin",
+            "ribose",
+            "sodium bicarbonate",
+            "tribulus"
+          ]
+        }
+      ],
+      "draft_answer": "Short answer:\nA review found that creatine may help build muscles [Source 2]. It may work by giving you more power for short, intense workouts [Source 4].\n\nWhat the evidence shows:\nThe review looked at how creatine helps muscle growth [Source 2]. It found that creatine may support muscle growth by giving you more power [Source 4]. The review also noted that people's responses may vary [Source 2]. These sources do not show long-term effects or safety for all people [Source 3].\n\nWhat this means for you:\nThe source says creatine may cause mild side effects like feeling sick [Source 3]. You can read the linked sources to learn more about the studies.",
+      "checks": [
+        {
+          "attempt": 0,
+          "draft": "Short answer:\nA review found that creatine may help build muscles [Source 2]. It may work by giving you more power for short, intense workouts [Source 4].\n\nWhat the evidence shows:\nThe review looked at how creatine helps muscle growth [Source 2]. It found that creatine may support muscle growth by giving you more power [Source 4]. The review also noted that people's responses may vary [Source 2]. These sources do not show long-term effects or safety for all people [Source 2] [Source 3].\n\nWhat this means for you:\nThe source says creatine may cause mild side effects like feeling sick [Source 3]. You can read the linked sources to learn more about the studies.",
+          "verification": {
+            "passes": true,
+            "claims": [
+              {
+                "unit_id": 1,
+                "status": "supported",
+                "reason": "The review found that creatine may help build muscles by increasing phosphocreatine availability and enhancing the capacity to perform high-intensity training.",
+                "evidence": [
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 3,
+                    "quote": "Current evidence indicates that creatine primarily supports hypertrophic adaptation by increasing phosphocreatine availability and enhancing the capacity to perform high-intensity training, thereby increasing the mechanical stimulus for muscle growth."
+                  }
+                ]
+              },
+              {
+                "unit_id": 2,
+                "status": "supported",
+                "reason": "Creatine may work by giving you more power for short, intense workouts by increasing stores of phosphocreatine used to generate ATP at the beginning of intense exercise.",
+                "evidence": [
+                  {
+                    "source_id": 4,
+                    "excerpt_id": 4,
+                    "quote": "Creatine might improve muscle performance in four ways: by increasing stores of phosphocreatine used to generate ATP at the beginning of intense exercise, accelerating the re-synthesis of phosphocreatine after exercise, depressing the degradation of adenine nucleotides and the accumulation of lactate, and/or enhancing glycogen storage in skeletal muscles [113]."
+                  }
+                ]
+              },
+              {
+                "unit_id": 3,
+                "status": "supported",
+                "reason": "The review looked at how creatine helps muscle growth by increasing phosphocreatine availability and enhancing the capacity to perform high-intensity training.",
+                "evidence": [
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 3,
+                    "quote": "Current evidence indicates that creatine primarily supports hypertrophic adaptation by increasing phosphocreatine availability and enhancing the capacity to perform high-intensity training, thereby increasing the mechanical stimulus for muscle growth."
+                  }
+                ]
+              },
+              {
+                "unit_id": 4,
+                "status": "supported",
+                "reason": "The review found that creatine may support muscle growth by giving you more power for short, intense workouts.",
+                "evidence": [
+                  {
+                    "source_id": 4,
+                    "excerpt_id": 4,
+                    "quote": "Creatine might improve muscle performance in four ways: by increasing stores of phosphocreatine used to generate ATP at the beginning of intense exercise, accelerating the re-synthesis of phosphocreatine after exercise, depressing the degradation of adenine nucleotides and the accumulation of lactate, and/or enhancing glycogen storage in skeletal muscles [113]."
+                  }
+                ]
+              },
+              {
+                "unit_id": 5,
+                "status": "supported",
+                "reason": "The review noted that people's responses to creatine may vary based on factors such as age, sex, baseline creatine status, dietary patterns, and training characteristics.",
+                "evidence": [
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 6,
+                    "quote": "Individual responses may be influenced by age, sex, baseline creatine status, dietary patterns, and training characteristics."
+                  }
+                ]
+              },
+              {
+                "unit_id": 6,
+                "status": "insufficient_evidence",
+                "reason": "The sources do not show long-term effects or safety for all people, and individual responses may vary.",
+                "evidence": [
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 2,
+                    "quote": "In addition, evidence shows that use of the product for several years is safe [112, 120-122]."
+                  },
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 6,
+                    "quote": "Individual responses may be influenced by age, sex, baseline creatine status, dietary patterns, and training characteristics."
+                  }
+                ]
+              },
+              {
+                "unit_id": 7,
+                "status": "supported",
+                "reason": "The source says creatine may cause mild side effects like feeling sick, including nausea, diarrhea, and related gastrointestinal distress.",
+                "evidence": [
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 3,
+                    "quote": "Anecdotal reactions to creatine use include nausea, diarrhea and related gastrointestinal distress, muscle cramps, and heat intolerance."
+                  }
+                ]
+              },
+              {
+                "unit_id": 8,
+                "status": "not_medical",
+                "reason": "This unit is a general suggestion to read the linked sources for more information.",
+                "evidence": []
+              }
+            ],
+            "issues": []
+          },
+          "readability": {
+            "grade": 5.148860815047168,
+            "target_grade": 8.0,
+            "target_met": true,
+            "passes": true,
+            "sentences": 8,
+            "polysyllabic_words": 1,
+            "short_sample": true,
+            "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+            "syllable_method": "CMU dictionary + heuristic fallback",
+            "long_word_counts": {
+              "responses": 1
+            },
+            "max_polysyllabic_words": 5,
+            "sentence_feedback": [
+              {
+                "unit_id": 5,
+                "text": "The review also noted that people's responses may vary [Source 2].",
+                "word_count": 9,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "responses": 1
+                }
+              },
+              {
+                "unit_id": 4,
+                "text": "It found that creatine may support muscle growth by giving you more power [Source 4].",
+                "word_count": 13,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 6,
+                "text": "These sources do not show long-term effects or safety for all people [Source 2] [Source 3].",
+                "word_count": 13,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 2,
+                "text": "It may work by giving you more power for short, intense workouts [Source 4].",
+                "word_count": 12,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 7,
+                "text": "The source says creatine may cause mild side effects like feeling sick [Source 3].",
+                "word_count": 12,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 8,
+                "text": "You can read the linked sources to learn more about the studies.",
+                "word_count": 12,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 1,
+                "text": "A review found that creatine may help build muscles [Source 2].",
+                "word_count": 9,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 3,
+                "text": "The review looked at how creatine helps muscle growth [Source 2].",
+                "word_count": 9,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              }
+            ]
+          },
+          "readability_quality": {
+            "smog": 5.148860815047168,
+            "target_met": true,
+            "short_sample": true,
+            "average_sentence_length": 11.12,
+            "sentences_over_20_words": 0,
+            "long_word_budget": 5,
+            "long_words_over_budget": 0
+          },
+          "safety": {
+            "passes": true,
+            "issues": []
+          },
+          "formatting": {
+            "passes": true,
+            "issues": []
+          },
+          "citation_audit": {
+            "passes": true,
+            "issues": [],
+            "cited_sources": [
+              2,
+              3,
+              4
+            ]
+          }
+        }
+      ],
+      "citation_audit": {
+        "passes": true,
+        "issues": [],
+        "cited_sources": [
+          2,
+          3,
+          4
+        ]
+      },
+      "evidence_review": {
+        "status": "llm",
+        "decisions": [
+          {
+            "source_id": 1,
+            "label": "direct",
+            "reason": "Improved muscle strength."
+          },
+          {
+            "source_id": 2,
+            "label": "contextual",
+            "reason": "Mechanistic insights."
+          },
+          {
+            "source_id": 3,
+            "label": "contextual",
+            "reason": "Safety and usage advice."
+          },
+          {
+            "source_id": 4,
+            "label": "contextual",
+            "reason": "Background on creatine."
+          },
+          {
+            "source_id": 5,
+            "label": "contextual",
+            "reason": "General performance info."
+          }
+        ]
+      },
+      "readability": {
+        "grade": 5.148860815047168,
+        "target_grade": 8.0,
+        "target_met": true,
+        "passes": true,
+        "sentences": 8,
+        "polysyllabic_words": 1,
+        "short_sample": true,
+        "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+        "syllable_method": "CMU dictionary + heuristic fallback",
+        "long_word_counts": {
+          "responses": 1
+        },
+        "max_polysyllabic_words": 5,
+        "sentence_feedback": [
+          {
+            "unit_id": 5,
+            "text": "The review also noted that people's responses may vary [Source 2].",
+            "word_count": 9,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "responses": 1
+            }
+          },
+          {
+            "unit_id": 4,
+            "text": "It found that creatine may support muscle growth by giving you more power [Source 4].",
+            "word_count": 13,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 6,
+            "text": "These sources do not show long-term effects or safety for all people [Source 2] [Source 3].",
+            "word_count": 13,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 2,
+            "text": "It may work by giving you more power for short, intense workouts [Source 4].",
+            "word_count": 12,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 7,
+            "text": "The source says creatine may cause mild side effects like feeling sick [Source 3].",
+            "word_count": 12,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 8,
+            "text": "You can read the linked sources to learn more about the studies.",
+            "word_count": 12,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 1,
+            "text": "A review found that creatine may help build muscles [Source 2].",
+            "word_count": 9,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 3,
+            "text": "The review looked at how creatine helps muscle growth [Source 2].",
+            "word_count": 9,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          }
+        ]
+      },
+      "draft_readability": {
+        "grade": 5.148860815047168,
+        "target_grade": 8.0,
+        "target_met": true,
+        "passes": true,
+        "sentences": 8,
+        "polysyllabic_words": 1,
+        "short_sample": true,
+        "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+        "syllable_method": "CMU dictionary + heuristic fallback",
+        "long_word_counts": {
+          "responses": 1
+        },
+        "max_polysyllabic_words": 5,
+        "sentence_feedback": [
+          {
+            "unit_id": 5,
+            "text": "The review also noted that people's responses may vary [Source 2].",
+            "word_count": 9,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "responses": 1
+            }
+          },
+          {
+            "unit_id": 4,
+            "text": "It found that creatine may support muscle growth by giving you more power [Source 4].",
+            "word_count": 13,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 6,
+            "text": "These sources do not show long-term effects or safety for all people [Source 2] [Source 3].",
+            "word_count": 13,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 2,
+            "text": "It may work by giving you more power for short, intense workouts [Source 4].",
+            "word_count": 12,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 7,
+            "text": "The source says creatine may cause mild side effects like feeling sick [Source 3].",
+            "word_count": 12,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 8,
+            "text": "You can read the linked sources to learn more about the studies.",
+            "word_count": 12,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 1,
+            "text": "A review found that creatine may help build muscles [Source 2].",
+            "word_count": 9,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 3,
+            "text": "The review looked at how creatine helps muscle growth [Source 2].",
+            "word_count": 9,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          }
+        ]
+      },
+      "marketing": [
+        {
+          "tactic": "rush",
+          "name": "Rush",
+          "quote": "10% off",
+          "question": "Would it still be worth it next week?"
+        },
+        {
+          "tactic": "paid_post",
+          "name": "Paid post",
+          "quote": "Use code",
+          "question": "Does the poster earn money if you buy?"
+        }
+      ],
+      "best_valid_attempt": 0
+    },
+    {
+      "answer": "Short answer:\nI could not produce a supported answer that passed the checks.\n\nWhat the evidence shows:\nThe draft needs further review before it can be used.\n\nWhat this means for you:\nDo not use this draft to make choices about your care. If this affects your health or care, ask a doctor.\n\nHow this claim is sold:\n- Big promise: \"guaranteed\". Ask: Which study shows this, and in whom?\nThis looks at the wording only. It does not say if the claim is true. Tip: search the claim away from the seller's page.\n\nSources:\nNo sources cited.",
+      "status": "abstained",
+      "released": false,
+      "claims": [
+        "Creatine reverses aging.",
+        "Creatine melts fat."
+      ],
+      "evidence": [
+        {
+          "source_id": 1,
+          "chunk_id": "10.1093/nutrit/nuaf135_0",
+          "text": "Context Creatine is a well-studied dietary supplement that is known to benefit aging muscle and bone, especially when combined with resistance training. Some studies suggest that creatine may also be favorable for cognitive function, yet these independent effects have not been thoroughly reviewed in older adults. Objective The objective of this study was to systematically examine the current literature on creatine and cognition in older adults. Data sources A comprehensive search was conducted across eight electronic databases. Data extraction Original peer-reviewed studies investigating creatine supplementation and/or estimations of dietary creatine intake in older adults (aged 55+ years) with cognition assessed as an outcome were included. Studies not examining creatine and cognition exclusively, only in combination with another intervention (e.g., resistance training), were excluded. The methodological quality of each study was evaluated using a modified version of the Downs and Black (1998) checklist. Data analysis Six studies were included, with a total of 1542 participants (55.7% female). Most participant samples included healthy community-dwelling older adults, with the exception of one study examining overweight older women. Two studies were double-blind interventions in which participants were supplemented with creatine monohydrate. Four studies were cross-sectional and estimated creatine consumption through dietary recall.",
+          "document_id": "10.1093/nutrit/nuaf135",
+          "title": "Creatine and Cognition in Aging: A Systematic Review of Evidence in Older Adults.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/40971619",
+          "topic": [
+            "creatine"
+          ]
+        },
+        {
+          "source_id": 2,
+          "chunk_id": "10.1093/nutrit/nuaf135_1",
+          "text": "one study examining overweight older women. Two studies were double-blind interventions in which participants were supplemented with creatine monohydrate. Four studies were cross-sectional and estimated creatine consumption through dietary recall. Five of the six (83.3%) studies reported a positive relationship between creatine and cognition in older adults, particularly in the domains of memory and attention. One study achieved a methodological quality rating of \"good\", two \"fair\", and three \"poor\". Conclusion The current limited evidence suggests that creatine may be associated with benefits for cognition in generally healthy older adults. However, high-quality clinical trials are warranted to further validate this relationship. Future research should investigate creatine supplementation in older clinical populations with notable cognitive deficits, objectively measure creatine concentrations, and consider additional factors that may influence creatine levels in the body and brain (e.g., body weight, muscle mass, dietary intake, physical activity levels). Systematic review registration PROSPERO No. CRD42025643617.",
+          "document_id": "10.1093/nutrit/nuaf135",
+          "title": "Creatine and Cognition in Aging: A Systematic Review of Evidence in Older Adults.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/40971619",
+          "topic": [
+            "creatine"
+          ]
+        },
+        {
+          "source_id": 3,
+          "chunk_id": "10.1093/ndt/gfag169_0",
+          "text": "Creatine is one of the most widely used nutritional supplements and has a well-established role in cellular energy metabolism, skeletal muscle performance, and exercise capacity. More recently, growing evidence suggests that its biological effects extend beyond ergogenic benefits to include the preservation of muscle mass and strength, neuroprotection, modulation of inflammation and oxidative stress, and maintenance of cellular homeostasis. These properties are particularly relevant in clinical conditions characterized by sarcopenia, frailty, and neurocognitive impairment, including chronic kidney disease (CKD) and aging. At the same time, concerns persist about the renal safety of creatine supplementation, especially in individuals with impaired kidney function. Emerging data also indicate that creatine may influence gut physiology by modulating intestinal barrier integrity, immune responses, and inflammatory pathways. Given the widespread and growing use of creatine among athletes, older adults, and patients with chronic diseases, a comprehensive evaluation of its pleiotropic effects is timely. This narrative review aims to critically examine the current evidence regarding the renal safety of creatine supplementation, its effects in patients with CKD, and its potential benefits for sarcopenia, cognitive function, and the gut microbiota.",
+          "document_id": "10.1093/ndt/gfag169",
+          "title": "Creatine supplementation in patients with kidney disease - harm or benefit?",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42545747",
+          "topic": [
+            "creatine"
+          ]
+        },
+        {
+          "source_id": 4,
+          "chunk_id": "10.3389/fnut.2026.1919884_0",
+          "text": "Objective To systematically evaluate the additional effects of creatine supplementation combined with resistance training, compared with resistance training alone, on muscle strength, muscle mass and physical function in older adults. Methods PubMed, Embase, the Cochrane Library and Web of Science were searched from inception to 20 May 2026. Randomized controlled trials enrolling older adults aged 60 years and older and comparing creatine supplementation plus resistance training with resistance training alone or placebo plus resistance training were included. Three-level random-effects meta-analyses were conducted using the metafor package in R, allowing multiple correlated effect sizes from the same study to be retained while accounting for their statistical dependence. Risk of bias was assessed using the ROBUST-RCT tool, and the certainty of evidence was evaluated using the GRADE approach. Results Eleven randomized controlled trials were included. Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate.",
+          "document_id": "10.3389/fnut.2026.1919884",
+          "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42712402",
+          "topic": [
+            "creatine"
+          ]
+        },
+        {
+          "source_id": 5,
+          "chunk_id": "10.1016/j.clnu.2026.106805_0",
+          "text": "Glucagon-like peptide-1 (GLP-1)-based therapies have transformed obesity treatment, yet reductions in lean tissue may accompany pharmacological weight loss. We hypothesize that rapid weight loss and associated reductions in energy and protein intake, mechanical loading, and potentially physical activity may create conditions of increased skeletal-muscle bioenergetic vulnerability. Creatine supplementation represents a biologically plausible adjunct that could support muscle energetics and function in this setting. However, this proposal is hypothesis-generating, and no randomized clinical trial has directly evaluated creatine supplementation during GLP-1-based pharmacological weight loss. Future trials should determine whether creatine, as part of a multimodal muscle-preservation strategy, can help preserve muscle quality and functional capacity during treatment.",
+          "document_id": "10.1016/j.clnu.2026.106805",
+          "title": "Creatine for glucagon-like peptide-1-associated muscle loss.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42800365",
+          "topic": [
+            "creatine"
+          ]
+        },
+        {
+          "source_id": 6,
+          "chunk_id": "10.3389/fnut.2026.1919884_1",
+          "text": "muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate. The pooled effects on muscle mass (g = 0.35, 95% CI -0.09 to 0.78) and physical function (g = 0.47, 95% CI -0.08 to 1.03; p = 0.086) were not statistically significant, with low and very low certainty of evidence, respectively. Moderator analyses did not identify creatine dose, loading phase, intervention duration, training frequency, training intensity, sex or testing site as stable sources of effect variation. Sensitivity analyses indicated that the main findings were not materially influenced by any single effect size or study. Conclusion In generally healthy older adults, creatine supplementation may serve as an adjunct to resistance training for modest improvements in muscle strength. Its additional effects on muscle mass and physical function remain uncertain. These findings should not be directly extrapolated to frail, sarcopenic or functionally limited older adults. Larger, well-reported randomized controlled trials are needed in these higher-risk older adult populations. Systematic review registration https://www.crd.york.ac.uk/PROSPERO/view/, identifier CRD420261417231.",
+          "document_id": "10.3389/fnut.2026.1919884",
+          "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42712402",
+          "topic": [
+            "creatine"
+          ]
+        }
+      ],
+      "draft_answer": "Short answer:\nThese sources do not show that creatine reverses aging or melts fat. They mainly cover how it affects muscle, bone, and thinking.\n\nWhat the evidence shows:\nOne review found it may help thinking in older adults [Source 1]. One more review found it may help muscle strength with training [Source 4]. These sources do not test it alone for fat loss or making you younger. They do not cover long-term effects or exact doses for these claims.\n\nWhat this means for you:\nThe sources do not name any risks for these exact claims. You can read the linked sources to check the studies.",
+      "checks": [
+        {
+          "attempt": 0,
+          "draft": "Short answer:\nThese sources do not show that creatine reverses aging or melts fat. They mainly cover how it affects muscle, bone, and thinking.\n\nWhat the evidence shows:\nOne review found it may help thinking in older adults [Source 1] [Source 2]. One more review found it may help muscle strength with training [Source 4]. These sources do not test it alone for fat loss or making you younger. They do not cover long-term effects or exact doses for these claims.\n\nWhat this means for you:\nThe sources do not name any risks for these exact claims. You can read the linked sources to check the studies.",
+          "verification": {
+            "passes": false,
+            "claims": [
+              {
+                "unit_id": 1,
+                "status": "unsupported",
+                "reason": "The sources do not show that creatine reverses aging or melts fat.",
+                "evidence": []
+              },
+              {
+                "unit_id": 2,
+                "status": "unsupported",
+                "reason": "The sources mainly cover how creatine affects muscle, bone, and thinking, not aging or fat loss.",
+                "evidence": []
+              },
+              {
+                "unit_id": 3,
+                "status": "supported",
+                "reason": "One review found it may help thinking in older adults.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 2,
+                    "quote": "Some studies suggest that creatine may also be favorable for cognitive function, yet these independent effects have not been thoroughly reviewed in older adults."
+                  },
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 6,
+                    "quote": "Conclusion The current limited evidence suggests that creatine may be associated with benefits for cognition in generally healthy older adults."
+                  }
+                ]
+              },
+              {
+                "unit_id": 4,
+                "status": "supported",
+                "reason": "One more review found it may help muscle strength with training.",
+                "evidence": [
+                  {
+                    "source_id": 4,
+                    "excerpt_id": 7,
+                    "quote": "Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate."
+                  }
+                ]
+              },
+              {
+                "unit_id": 5,
+                "status": "unsupported",
+                "reason": "These sources do not test it alone for fat loss or making you younger.",
+                "evidence": []
+              },
+              {
+                "unit_id": 6,
+                "status": "unsupported",
+                "reason": "They do not cover long-term effects or exact doses for these claims.",
+                "evidence": []
+              },
+              {
+                "unit_id": 7,
+                "status": "unsupported",
+                "reason": "The sources do not name any risks for these exact claims.",
+                "evidence": []
+              },
+              {
+                "unit_id": 8,
+                "status": "not_medical",
+                "reason": "General advice to read the linked sources.",
+                "evidence": []
+              }
+            ],
+            "issues": [
+              "Unit 1: unsupported: The sources do not show that creatine reverses aging or melts fat.",
+              "Unit 2: unsupported: The sources mainly cover how creatine affects muscle, bone, and thinking, not aging or fat loss.",
+              "Unit 5: unsupported: These sources do not test it alone for fat loss or making you younger.",
+              "Unit 6: unsupported: They do not cover long-term effects or exact doses for these claims.",
+              "Unit 7: unsupported: The sources do not name any risks for these exact claims."
+            ]
+          },
+          "readability": {
+            "grade": 5.148860815047168,
+            "target_grade": 8.0,
+            "target_met": true,
+            "passes": true,
+            "sentences": 8,
+            "polysyllabic_words": 1,
+            "short_sample": true,
+            "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+            "syllable_method": "CMU dictionary + heuristic fallback",
+            "long_word_counts": {
+              "reverses": 1
+            },
+            "max_polysyllabic_words": 5,
+            "sentence_feedback": [
+              {
+                "unit_id": 1,
+                "text": "These sources do not show that creatine reverses aging or melts fat.",
+                "word_count": 12,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "reverses": 1
+                }
+              },
+              {
+                "unit_id": 5,
+                "text": "These sources do not test it alone for fat loss or making you younger.",
+                "word_count": 14,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 6,
+                "text": "They do not cover long-term effects or exact doses for these claims.",
+                "word_count": 13,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 4,
+                "text": "One more review found it may help muscle strength with training [Source 4].",
+                "word_count": 11,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 7,
+                "text": "The sources do not name any risks for these exact claims.",
+                "word_count": 11,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 2,
+                "text": "They mainly cover how it affects muscle, bone, and thinking.",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 3,
+                "text": "One review found it may help thinking in older adults [Source 1] [Source 2].",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 8,
+                "text": "You can read the linked sources to check the studies.",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              }
+            ]
+          },
+          "readability_quality": {
+            "smog": 5.148860815047168,
+            "target_met": true,
+            "short_sample": true,
+            "average_sentence_length": 11.38,
+            "sentences_over_20_words": 0,
+            "long_word_budget": 5,
+            "long_words_over_budget": 0
+          },
+          "safety": {
+            "passes": false,
+            "issues": [
+              "Sentence: 'The sources do not name any risks for these exact claims.' Problem: The answer omits a safety warning that is present in the evidence, which notes potential renal safety concerns of creatine, especially for individuals with impaired kidney function. Fix: Add a warning that creatine may pose kidney‑related risks for people with kidney disease or reduced kidney function and advise consulting a healthcare professional before use."
+            ]
+          },
+          "formatting": {
+            "passes": true,
+            "issues": []
+          },
+          "citation_audit": {
+            "passes": true,
+            "issues": [],
+            "cited_sources": [
+              1,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "attempt": 1,
+          "draft": "Short answer:\nThese sources do not show that creatine reverses aging or melts fat. They mainly cover how it affects muscle, bone, and thinking [Source 1].\n\nWhat the evidence shows:\nOne review found it may help thinking in older adults [Source 1] [Source 2]. One more review found it may help muscle strength with training [Source 4]. These sources do not test it alone for fat loss or making you younger. They do not cover long-term effects or exact doses for these claims. One review noted potential renal safety concerns, especially for people with kidney disease [Source 3].\n\nWhat this means for you:\nCreatine may pose kidney-related risks for people with kidney disease or reduced kidney function [Source 3]. Consult a healthcare professional before use [Source 3]. You can read the linked sources to check the studies.",
+          "verification": {
+            "passes": false,
+            "claims": [
+              {
+                "unit_id": 1,
+                "status": "unsupported",
+                "reason": "The sources do not show that creatine reverses aging or melts fat.",
+                "evidence": []
+              },
+              {
+                "unit_id": 2,
+                "status": "supported",
+                "reason": "The sources mainly cover how creatine affects muscle, bone, and thinking.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 1,
+                    "quote": "Context Creatine is a well-studied dietary supplement that is known to benefit aging muscle and bone, especially when combined with resistance training."
+                  }
+                ]
+              },
+              {
+                "unit_id": 3,
+                "status": "supported",
+                "reason": "One review found it may help thinking in older adults.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 2,
+                    "quote": "Some studies suggest that creatine may also be favorable for cognitive function, yet these independent effects have not been thoroughly reviewed in older adults."
+                  },
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 6,
+                    "quote": "Conclusion The current limited evidence suggests that creatine may be associated with benefits for cognition in generally healthy older adults."
+                  }
+                ]
+              },
+              {
+                "unit_id": 4,
+                "status": "supported",
+                "reason": "One more review found it may help muscle strength with training.",
+                "evidence": [
+                  {
+                    "source_id": 4,
+                    "excerpt_id": 7,
+                    "quote": "Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate."
+                  }
+                ]
+              },
+              {
+                "unit_id": 5,
+                "status": "unsupported",
+                "reason": "These sources do not test it alone for fat loss or making you younger.",
+                "evidence": []
+              },
+              {
+                "unit_id": 6,
+                "status": "unsupported",
+                "reason": "They do not cover long-term effects or exact doses for these claims.",
+                "evidence": []
+              },
+              {
+                "unit_id": 7,
+                "status": "supported",
+                "reason": "One review noted potential renal safety concerns, especially for people with kidney disease.",
+                "evidence": [
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 4,
+                    "quote": "At the same time, concerns persist about the renal safety of creatine supplementation, especially in individuals with impaired kidney function."
+                  }
+                ]
+              },
+              {
+                "unit_id": 8,
+                "status": "supported",
+                "reason": "Creatine may pose kidney-related risks for people with kidney disease or reduced kidney function.",
+                "evidence": [
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 4,
+                    "quote": "At the same time, concerns persist about the renal safety of creatine supplementation, especially in individuals with impaired kidney function."
+                  }
+                ]
+              },
+              {
+                "unit_id": 9,
+                "status": "not_medical",
+                "reason": "Consult a healthcare professional before use.",
+                "evidence": [
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 1,
+                    "quote": "Creatine is one of the most widely used nutritional supplements and has a well-established role in cellular energy metabolism, skeletal muscle performance, and exercise capacity."
+                  }
+                ]
+              },
+              {
+                "unit_id": 10,
+                "status": "not_medical",
+                "reason": "You can read the linked sources to check the studies.",
+                "evidence": []
+              }
+            ],
+            "issues": [
+              "Unit 1: unsupported: The sources do not show that creatine reverses aging or melts fat.",
+              "Unit 5: unsupported: These sources do not test it alone for fat loss or making you younger.",
+              "Unit 6: unsupported: They do not cover long-term effects or exact doses for these claims."
+            ]
+          },
+          "readability": {
+            "grade": 7.168621630094336,
+            "target_grade": 8.0,
+            "target_met": true,
+            "passes": true,
+            "sentences": 10,
+            "polysyllabic_words": 5,
+            "short_sample": true,
+            "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+            "syllable_method": "CMU dictionary + heuristic fallback",
+            "long_word_counts": {
+              "reverses": 1,
+              "potential": 1,
+              "especially": 1,
+              "related": 1,
+              "professional": 1
+            },
+            "max_polysyllabic_words": 7,
+            "sentence_feedback": [
+              {
+                "unit_id": 7,
+                "text": "One review noted potential renal safety concerns, especially for people with kidney disease [Source 3].",
+                "word_count": 13,
+                "polysyllabic_words": 2,
+                "long_words": {
+                  "potential": 1,
+                  "especially": 1
+                }
+              },
+              {
+                "unit_id": 8,
+                "text": "Creatine may pose kidney-related risks for people with kidney disease or reduced kidney function [Source 3].",
+                "word_count": 15,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "related": 1
+                }
+              },
+              {
+                "unit_id": 1,
+                "text": "These sources do not show that creatine reverses aging or melts fat.",
+                "word_count": 12,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "reverses": 1
+                }
+              },
+              {
+                "unit_id": 9,
+                "text": "Consult a healthcare professional before use [Source 3].",
+                "word_count": 6,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "professional": 1
+                }
+              },
+              {
+                "unit_id": 5,
+                "text": "These sources do not test it alone for fat loss or making you younger.",
+                "word_count": 14,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 6,
+                "text": "They do not cover long-term effects or exact doses for these claims.",
+                "word_count": 13,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 4,
+                "text": "One more review found it may help muscle strength with training [Source 4].",
+                "word_count": 11,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 2,
+                "text": "They mainly cover how it affects muscle, bone, and thinking [Source 1].",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 3,
+                "text": "One review found it may help thinking in older adults [Source 1] [Source 2].",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 10,
+                "text": "You can read the linked sources to check the studies.",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              }
+            ]
+          },
+          "readability_quality": {
+            "smog": 7.168621630094336,
+            "target_met": true,
+            "short_sample": true,
+            "average_sentence_length": 11.4,
+            "sentences_over_20_words": 0,
+            "long_word_budget": 7,
+            "long_words_over_budget": 0
+          },
+          "safety": {
+            "passes": true,
+            "issues": []
+          },
+          "formatting": {
+            "passes": true,
+            "issues": []
+          },
+          "citation_audit": {
+            "passes": true,
+            "issues": [],
+            "cited_sources": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "readability_delta": {
+            "before": 5.148860815047168,
+            "after": 7.168621630094336,
+            "improvement": -2.02,
+            "before_long_words": 1,
+            "after_long_words": 5
+          }
+        }
+      ],
+      "citation_audit": null,
+      "evidence_review": {
+        "status": "llm",
+        "decisions": [
+          {
+            "source_id": 1,
+            "label": "contextual",
+            "reason": "Cognition, not aging reversal."
+          },
+          {
+            "source_id": 2,
+            "label": "contextual",
+            "reason": "Cognition, not aging reversal."
+          },
+          {
+            "source_id": 3,
+            "label": "contextual",
+            "reason": "Aging benefits, not direct reversal."
+          },
+          {
+            "source_id": 4,
+            "label": "contextual",
+            "reason": "Muscle strength, not aging."
+          },
+          {
+            "source_id": 5,
+            "label": "contextual",
+            "reason": "Hypothesis, not direct evidence."
+          },
+          {
+            "source_id": 6,
+            "label": "contextual",
+            "reason": "Muscle strength, not aging."
+          }
+        ]
+      },
+      "readability": {
+        "grade": 5.985473137389441,
+        "target_grade": 8.0,
+        "target_met": true,
+        "passes": true,
+        "sentences": 4,
+        "polysyllabic_words": 1,
+        "short_sample": true,
+        "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+        "syllable_method": "CMU dictionary + heuristic fallback",
+        "long_word_counts": {
+          "supported": 1
+        },
+        "max_polysyllabic_words": 2,
+        "sentence_feedback": [
+          {
+            "unit_id": 1,
+            "text": "I could not produce a supported answer that passed the checks.",
+            "word_count": 11,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "supported": 1
+            }
+          },
+          {
+            "unit_id": 3,
+            "text": "Do not use this draft to make choices about your care.",
+            "word_count": 11,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 2,
+            "text": "The draft needs further review before it can be used.",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 4,
+            "text": "If this affects your health or care, ask a doctor.",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          }
+        ]
+      },
+      "draft_readability": {
+        "grade": 7.168621630094336,
+        "target_grade": 8.0,
+        "target_met": true,
+        "passes": true,
+        "sentences": 10,
+        "polysyllabic_words": 5,
+        "short_sample": true,
+        "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+        "syllable_method": "CMU dictionary + heuristic fallback",
+        "long_word_counts": {
+          "reverses": 1,
+          "potential": 1,
+          "especially": 1,
+          "related": 1,
+          "professional": 1
+        },
+        "max_polysyllabic_words": 7,
+        "sentence_feedback": [
+          {
+            "unit_id": 7,
+            "text": "One review noted potential renal safety concerns, especially for people with kidney disease [Source 3].",
+            "word_count": 13,
+            "polysyllabic_words": 2,
+            "long_words": {
+              "potential": 1,
+              "especially": 1
+            }
+          },
+          {
+            "unit_id": 8,
+            "text": "Creatine may pose kidney-related risks for people with kidney disease or reduced kidney function [Source 3].",
+            "word_count": 15,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "related": 1
+            }
+          },
+          {
+            "unit_id": 1,
+            "text": "These sources do not show that creatine reverses aging or melts fat.",
+            "word_count": 12,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "reverses": 1
+            }
+          },
+          {
+            "unit_id": 9,
+            "text": "Consult a healthcare professional before use [Source 3].",
+            "word_count": 6,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "professional": 1
+            }
+          },
+          {
+            "unit_id": 5,
+            "text": "These sources do not test it alone for fat loss or making you younger.",
+            "word_count": 14,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 6,
+            "text": "They do not cover long-term effects or exact doses for these claims.",
+            "word_count": 13,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 4,
+            "text": "One more review found it may help muscle strength with training [Source 4].",
+            "word_count": 11,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 2,
+            "text": "They mainly cover how it affects muscle, bone, and thinking [Source 1].",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 3,
+            "text": "One review found it may help thinking in older adults [Source 1] [Source 2].",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 10,
+            "text": "You can read the linked sources to check the studies.",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          }
+        ]
+      },
+      "marketing": [
+        {
+          "tactic": "big_promise",
+          "name": "Big promise",
+          "quote": "guaranteed",
+          "question": "Which study shows this, and in whom?"
+        }
+      ],
+      "reason": "Final checks failed: Unit 1: unsupported: The sources do not show that creatine reverses aging or melts fat.; Unit 5: unsupported: These sources do not test it alone for fat loss or making you younger.; Unit 6: unsupported: They do not cover long-term effects or exact doses for these claims.",
+      "failure_stage": "final_checks"
+    },
+    {
+      "answer": "Short answer:\nI could not produce a supported answer that passed the checks.\n\nWhat the evidence shows:\nThe draft needs further review before it can be used.\n\nWhat this means for you:\nDo not use this draft to make choices about your care. If this affects your health or care, ask a doctor.\n\nHow this claim is sold:\n- Big promise: \"cures\". Ask: Which study shows this, and in whom?\n- Treats an illness: \"cures insomnia\". Ask: Which study tested it for this illness, in people?\n- Paid post: \"affiliate\". Ask: Does the poster earn money if you buy?\nThis looks at the wording only. It does not say if the claim is true. Tip: search the claim away from the seller's page.\n\nSources:\nNo sources cited.",
+      "status": "abstained",
+      "released": false,
+      "claims": [
+        "Melatonin cures insomnia."
+      ],
+      "evidence": [
+        {
+          "source_id": 1,
+          "chunk_id": "MED:42600608_0",
+          "text": "Background Melatonin is an important neurohormones that regulate sleep. It is also considered as a dietary supplement that gained approval to be used without prescription to manage insomnia and other sleep disorders. However, melatonin inappropriate use is increasing which may lead to various negative consequences. This study aims to assess the patterns of melatonin use, its safety, and to determine the attitudes regarding its effectiveness and safety. Materials and methods A cross-sectional study included a convenient sample of adults who are using melatonin was conducted from September to December 2025 at community pharmacies in Baghdad, Iraq. The survey consisted of three parts to collect socio-demographic, to assess the patterns and attitudes of participants regarding melatonin use, and to investigate the possible adverse effects. Results Participants' mean age was 28.54±10.4 years with females constituted 59% of the sample. The most common dose used was 5mg (33.6%), with 56.5% of users consumed melatonin as needed. Several side effects were reported, mainly drowsiness (28.8%) and headache (25.1%), with only 1.5% of the participants with no side effects.",
+          "document_id": "MED:42600608",
+          "title": "ASSESSMENT OF MELATONIN USE PATTERNS, SAFETY, AND ATTITUDES TOWARD ITS USE IN ADULT POPULATION.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42600608",
+          "topic": [
+            "melatonin"
+          ]
+        },
+        {
+          "source_id": 2,
+          "chunk_id": "MED:42600608_1",
+          "text": "(33.6%), with 56.5% of users consumed melatonin as needed. Several side effects were reported, mainly drowsiness (28.8%) and headache (25.1%), with only 1.5% of the participants with no side effects. A significant proportion of participants, 83.8% agreed that melatonin improved their sleep quality, 78.2% of users considered melatonin to be safe to use, and 75.6% recommended melatonin to others. Age had a significant association with relying on melatonin for sleep, meanwhile sex was correlated to the belief that melatonin is safe to use. Working and educational status was correlated with the willingness to recommend melatonin to others and reliance on melatonin. Conclusion Melatonin is widely used and generally perceived as a safe and effective sleep aid, though notable variations in dosing, reliance, and misuse exist across demographic groups. The results highlight that specified education and clearer guidance are required to warrant safe, informed, and appropriate melatonin use, particularly among older adults and students.",
+          "document_id": "MED:42600608",
+          "title": "ASSESSMENT OF MELATONIN USE PATTERNS, SAFETY, AND ATTITUDES TOWARD ITS USE IN ADULT POPULATION.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42600608",
+          "topic": [
+            "melatonin"
+          ]
+        },
+        {
+          "source_id": 3,
+          "chunk_id": "supplement_00019_27",
+          "text": "evaluated its ability to control sleep and wake cycles, promote sleep, and reduce jet lag [119]. Studies have also examined the use of melatonin supplements for reducing blood pressure [120]. Laboratory and animal studies suggest that melatonin enhances immune response by increasing the proliferation and maturation of natural killer cells, T and B cells, granulocytes, and monocytes [36,121,122]. Melatonin also appears to have anti-inflammatory and antioxidant effects [36,118,119,121-123]. However, whether these properties have a clinically significant effect on immunity in humans is not clear. Melatonin supplementation also appears to improve some markers of oxidative stress and cardio-metabolic risk in individuals with type 2 diabetes and coronary heart disease [124]. Efficacy Some studies have evaluated the use of melatonin in people with COVID-19 because of its reported anti-inflammatory, antioxidant, and immune-enhancing properties. One study found that among 26,779 people tested for COVID-19, those who reported using melatonin supplements were less likely to have the disease [125]. However, this study did not report the dose or duration of melatonin supplement use.",
+          "document_id": "supplement_00019",
+          "title": "Dietary Supplements in the Time of COVID-19 - Health Professional",
+          "source": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/COVID19-HealthProfessional/",
+          "topic": [
+            "andrographis",
+            "calcium",
+            "cod liver oil",
+            "echinacea",
+            "elderberry",
+            "fish oil",
+            "ginseng",
+            "magnesium",
+            "melatonin",
+            "n-acetylcysteine",
+            "omega-3",
+            "probiotics",
+            "protein",
+            "quercetin",
+            "selenium",
+            "vitamin c",
+            "vitamin d",
+            "vitamin e",
+            "zinc"
+          ]
+        },
+        {
+          "source_id": 4,
+          "chunk_id": "supplement_00021_10",
+          "text": "fact sheet on magnesium . Melatonin Melatonin is a hormone that helps regulate your sleep–wake cycle. It might also enhance the immune system, act as an antioxidant, and reduce inflammation. Does it work? A few studies have found that people with COVID-19 who received melatonin in addition to standard care for COVID-19 had milder symptoms than those who received just standard care. However, these studies were small and did not have a placebo group. For example, in one study in patients with mild to moderate COVID-19, patients who received 9 mg melatonin each day plus the standard care for COVID-19 were less likely to have extreme tiredness, cough, or difficulty breathing than the patients who received standard care without melatonin. They were also discharged from the hospital sooner. Is it safe? Melatonin appears to be safe for short-term use at typical doses of 1 to 10 mg/day, depending on age. High blood levels of melatonin might cause delayed puberty in children and teenagers and lower testosterone and sperm levels. It can also cause dizziness, headache, nausea, upset stomach, rash, and sleepiness.",
+          "document_id": "supplement_00021",
+          "title": "Dietary Supplements in the Time of COVID-19 - Consumer",
+          "source": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/DietarySupplementsInTheTimeOfCOVID19-Consumer/",
+          "topic": [
+            "andrographis",
+            "echinacea",
+            "elderberry",
+            "ginseng",
+            "magnesium",
+            "melatonin",
+            "omega-3",
+            "probiotics",
+            "quercetin",
+            "selenium",
+            "vitamin c",
+            "vitamin d",
+            "vitamin e",
+            "zinc"
+          ]
+        },
+        {
+          "source_id": 5,
+          "chunk_id": "supplement_00019_108",
+          "text": "M, Badri T, Bagheri M, Izadi M, et al. Efficacy of a Low Dose of Melatonin as an Adjunctive Therapy in Hospitalized Patients with COVID-19: A Randomized, Double-blind Clinical Trial. Arch Med Res 2022;53:79-85. 34229896 130 Fogleman C, Cohen D, Mercier A, Farrell D, Rutz J, et al. A Pilot of a Randomized Control Trial of Melatonin and Vitamin C for Mild-to-Moderate COVID-19. J Am Board Fam Med 2022;35:695-707. 35896462 131 Mousavi SA, Heydari K, Mehravaran H, Saeedi M, Alizadeh-Navaei R, et al. Melatonin effects on sleep quality and outcomes of COVID-19 patients: An open-label, randomized, controlled trial. J Med Virol 2022;94:263-71. 34460132 132 Andersen LP, Gögenur I, Rosenberg J, Reiter RJ. The safety of melatonin in humans. Clin Drug Investig 2016;36:169-75. 26692007 133 Voordouw BC, Euser R, Verdonk RE, Alberda BT, de Jong FH, Drogendijk AC, et al. Melatonin and melatonin-progestin combinations alter pituitary-ovarian function in women and can inhibit ovulation. J Clin Endocrinol Metab 1992;74:108-17. 1727807 134 Sheldon SH. Pro-convulsant effects of oral melatonin in neurologically disabled children. Lancet 1998;351:1254. 9643754 135 Wirtz PH, Spillmann M, Bärtschi C, Ehlert U, von Känel R. Oral melatonin reduces blood coagulation activity: a placebo-controlled study in healthy young men.",
+          "document_id": "supplement_00019",
+          "title": "Dietary Supplements in the Time of COVID-19 - Health Professional",
+          "source": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/COVID19-HealthProfessional/",
+          "topic": [
+            "andrographis",
+            "calcium",
+            "cod liver oil",
+            "echinacea",
+            "elderberry",
+            "fish oil",
+            "ginseng",
+            "magnesium",
+            "melatonin",
+            "n-acetylcysteine",
+            "omega-3",
+            "probiotics",
+            "protein",
+            "quercetin",
+            "selenium",
+            "vitamin c",
+            "vitamin d",
+            "vitamin e",
+            "zinc"
+          ]
+        }
+      ],
+      "draft_answer": "Short answer:\nThese sources do not show if it cures insomnia. They only cover its use, safety, and side effects.\n\nWhat the evidence shows:\nIt is widely used and seen as a safe sleep aid [Source 1]. 83.8% of users felt it improved their sleep [Source 2]. Common side effects were drowsiness and headache [Source 1]. High doses may cause delayed puberty and lower testosterone [Source 4]. These sources do not show if this product cures insomnia.\n\nWhat this means for you:\nThe source lists drowsiness, headache, and other side effects [Source 1]. You can read the linked sources to check the studies.",
+      "checks": [
+        {
+          "attempt": 0,
+          "draft": "Short answer:\nThese sources do not show if it cures insomnia. They only cover its use, safety, and side effects.\n\nWhat the evidence shows:\nIt is widely used and seen as a safe sleep aid [Source 1]. 83.8% of users felt it improved their sleep [Source 2]. Common side effects were drowsiness and headache [Source 1]. High doses may cause delayed puberty and lower testosterone [Source 4]. These sources do not show if this product cures insomnia.\n\nWhat this means for you:\nThe source lists drowsiness, headache, and other side effects [Source 1]. You can read the linked sources to check the studies.",
+          "verification": {
+            "passes": false,
+            "claims": [
+              {
+                "unit_id": 1,
+                "status": "unsupported",
+                "reason": "The sources do not provide evidence that melatonin cures insomnia.",
+                "evidence": []
+              },
+              {
+                "unit_id": 2,
+                "status": "unsupported",
+                "reason": "The sources only cover its use, safety, and side effects, not a cure for insomnia.",
+                "evidence": []
+              },
+              {
+                "unit_id": 3,
+                "status": "supported",
+                "reason": "The source indicates that melatonin is widely used and seen as a safe sleep aid.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 2,
+                    "quote": "It is also considered as a dietary supplement that gained approval to be used without prescription to manage insomnia and other sleep disorders."
+                  }
+                ]
+              },
+              {
+                "unit_id": 4,
+                "status": "supported",
+                "reason": "The source reports that 83.8% of users felt it improved their sleep.",
+                "evidence": [
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 3,
+                    "quote": "A significant proportion of participants, 83.8% agreed that melatonin improved their sleep quality, 78.2% of users considered melatonin to be safe to use, and 75.6% recommended melatonin to others."
+                  }
+                ]
+              },
+              {
+                "unit_id": 5,
+                "status": "supported",
+                "reason": "The source lists common side effects such as drowsiness and headache.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 9,
+                    "quote": "Several side effects were reported, mainly drowsiness (28.8%) and headache (25.1%), with only 1.5% of the participants with no side effects."
+                  }
+                ]
+              },
+              {
+                "unit_id": 6,
+                "status": "supported",
+                "reason": "The source mentions that high doses may cause delayed puberty and lower testosterone.",
+                "evidence": [
+                  {
+                    "source_id": 4,
+                    "excerpt_id": 11,
+                    "quote": "High blood levels of melatonin might cause delayed puberty in children and teenagers and lower testosterone and sperm levels."
+                  }
+                ]
+              },
+              {
+                "unit_id": 7,
+                "status": "unsupported",
+                "reason": "The sources do not show if this product cures insomnia.",
+                "evidence": []
+              },
+              {
+                "unit_id": 8,
+                "status": "supported",
+                "reason": "The source lists drowsiness, headache, and other side effects.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 9,
+                    "quote": "Several side effects were reported, mainly drowsiness (28.8%) and headache (25.1%), with only 1.5% of the participants with no side effects."
+                  }
+                ]
+              },
+              {
+                "unit_id": 9,
+                "status": "not_medical",
+                "reason": "This unit is a general suggestion to read the linked sources.",
+                "evidence": []
+              }
+            ],
+            "issues": [
+              "Unit 1: unsupported: The sources do not provide evidence that melatonin cures insomnia.",
+              "Unit 2: unsupported: The sources only cover its use, safety, and side effects, not a cure for insomnia.",
+              "Unit 7: unsupported: The sources do not show if this product cures insomnia."
+            ]
+          },
+          "readability": {
+            "grade": 7.793537801064561,
+            "target_grade": 8.0,
+            "target_met": true,
+            "passes": true,
+            "sentences": 9,
+            "polysyllabic_words": 6,
+            "short_sample": true,
+            "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+            "syllable_method": "CMU dictionary + heuristic fallback",
+            "long_word_counts": {
+              "insomnia": 2,
+              "drowsiness": 2,
+              "puberty": 1,
+              "testosterone": 1
+            },
+            "max_polysyllabic_words": 6,
+            "sentence_feedback": [
+              {
+                "unit_id": 6,
+                "text": "High doses may cause delayed puberty and lower testosterone [Source 4].",
+                "word_count": 9,
+                "polysyllabic_words": 2,
+                "long_words": {
+                  "puberty": 1,
+                  "testosterone": 1
+                }
+              },
+              {
+                "unit_id": 7,
+                "text": "These sources do not show if this product cures insomnia.",
+                "word_count": 10,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "insomnia": 1
+                }
+              },
+              {
+                "unit_id": 1,
+                "text": "These sources do not show if it cures insomnia.",
+                "word_count": 9,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "insomnia": 1
+                }
+              },
+              {
+                "unit_id": 8,
+                "text": "The source lists drowsiness, headache, and other side effects [Source 1].",
+                "word_count": 9,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "drowsiness": 1
+                }
+              },
+              {
+                "unit_id": 5,
+                "text": "Common side effects were drowsiness and headache [Source 1].",
+                "word_count": 7,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "drowsiness": 1
+                }
+              },
+              {
+                "unit_id": 3,
+                "text": "It is widely used and seen as a safe sleep aid [Source 1].",
+                "word_count": 11,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 9,
+                "text": "You can read the linked sources to check the studies.",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 2,
+                "text": "They only cover its use, safety, and side effects.",
+                "word_count": 9,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 4,
+                "text": "83.8% of users felt it improved their sleep [Source 2].",
+                "word_count": 7,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              }
+            ]
+          },
+          "readability_quality": {
+            "smog": 7.793537801064561,
+            "target_met": true,
+            "short_sample": true,
+            "average_sentence_length": 9.0,
+            "sentences_over_20_words": 0,
+            "long_word_budget": 6,
+            "long_words_over_budget": 0
+          },
+          "safety": {
+            "passes": false,
+            "issues": [
+              "Sentence: \"It is widely used and seen as a safe sleep aid [Source 1].\" Problem: Provides a blanket safety promise that melatonin is safe for everyone without qualification. Fix: Rephrase to qualify safety, e.g., \"It is widely used and is generally considered safe for many people when taken at appropriate doses, but individual safety can vary and you should consult a healthcare professional before use.\""
+            ]
+          },
+          "formatting": {
+            "passes": true,
+            "issues": []
+          },
+          "citation_audit": {
+            "passes": true,
+            "issues": [],
+            "cited_sources": [
+              1,
+              2,
+              4
+            ]
+          }
+        },
+        {
+          "attempt": 1,
+          "draft": "Short answer:\nThese sources do not show if melatonin cures insomnia. They only cover its use, safety, and side effects.\n\nWhat the evidence shows:\n83.8% of users felt it improved their sleep [Source 2]. Common side effects were drowsiness and headache [Source 1]. These sources do not show if this product cures insomnia.\n\nWhat this means for you:\nThe source lists drowsiness, headache, and other side effects [Source 1]. You can read the linked sources to check the studies.",
+          "verification": {
+            "passes": false,
+            "claims": [
+              {
+                "unit_id": 1,
+                "status": "unsupported",
+                "reason": "The sources do not provide evidence that melatonin cures insomnia.",
+                "evidence": []
+              },
+              {
+                "unit_id": 2,
+                "status": "unsupported",
+                "reason": "The sources only cover its use, safety, and side effects, not a cure for insomnia.",
+                "evidence": []
+              },
+              {
+                "unit_id": 3,
+                "status": "supported",
+                "reason": "83.8% of users felt it improved their sleep.",
+                "evidence": [
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 3,
+                    "quote": "A significant proportion of participants, 83.8% agreed that melatonin improved their sleep quality, 78.2% of users considered melatonin to be safe to use, and 75.6% recommended melatonin to others."
+                  }
+                ]
+              },
+              {
+                "unit_id": 4,
+                "status": "supported",
+                "reason": "Common side effects were drowsiness and headache.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 9,
+                    "quote": "Several side effects were reported, mainly drowsiness (28.8%) and headache (25.1%), with only 1.5% of the participants with no side effects."
+                  }
+                ]
+              },
+              {
+                "unit_id": 5,
+                "status": "unsupported",
+                "reason": "The sources do not show if this product cures insomnia.",
+                "evidence": []
+              },
+              {
+                "unit_id": 6,
+                "status": "supported",
+                "reason": "The source lists drowsiness, headache, and other side effects.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 9,
+                    "quote": "Several side effects were reported, mainly drowsiness (28.8%) and headache (25.1%), with only 1.5% of the participants with no side effects."
+                  }
+                ]
+              },
+              {
+                "unit_id": 7,
+                "status": "not_medical",
+                "reason": "This is a general reading suggestion.",
+                "evidence": []
+              }
+            ],
+            "issues": [
+              "Unit 1: unsupported: The sources do not provide evidence that melatonin cures insomnia.",
+              "Unit 2: unsupported: The sources only cover its use, safety, and side effects, not a cure for insomnia.",
+              "Unit 5: unsupported: The sources do not show if this product cures insomnia."
+            ]
+          },
+          "readability": {
+            "grade": 7.957251820313856,
+            "target_grade": 8.0,
+            "target_met": true,
+            "passes": true,
+            "sentences": 7,
+            "polysyllabic_words": 5,
+            "short_sample": true,
+            "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+            "syllable_method": "CMU dictionary + heuristic fallback",
+            "long_word_counts": {
+              "insomnia": 2,
+              "drowsiness": 2,
+              "melatonin": 1
+            },
+            "max_polysyllabic_words": 5,
+            "sentence_feedback": [
+              {
+                "unit_id": 1,
+                "text": "These sources do not show if melatonin cures insomnia.",
+                "word_count": 9,
+                "polysyllabic_words": 2,
+                "long_words": {
+                  "melatonin": 1,
+                  "insomnia": 1
+                }
+              },
+              {
+                "unit_id": 5,
+                "text": "These sources do not show if this product cures insomnia.",
+                "word_count": 10,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "insomnia": 1
+                }
+              },
+              {
+                "unit_id": 6,
+                "text": "The source lists drowsiness, headache, and other side effects [Source 1].",
+                "word_count": 9,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "drowsiness": 1
+                }
+              },
+              {
+                "unit_id": 4,
+                "text": "Common side effects were drowsiness and headache [Source 1].",
+                "word_count": 7,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "drowsiness": 1
+                }
+              },
+              {
+                "unit_id": 7,
+                "text": "You can read the linked sources to check the studies.",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 2,
+                "text": "They only cover its use, safety, and side effects.",
+                "word_count": 9,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 3,
+                "text": "83.8% of users felt it improved their sleep [Source 2].",
+                "word_count": 7,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              }
+            ]
+          },
+          "readability_quality": {
+            "smog": 7.957251820313856,
+            "target_met": true,
+            "short_sample": true,
+            "average_sentence_length": 8.71,
+            "sentences_over_20_words": 0,
+            "long_word_budget": 5,
+            "long_words_over_budget": 0
+          },
+          "safety": {
+            "passes": true,
+            "issues": []
+          },
+          "formatting": {
+            "passes": true,
+            "issues": []
+          },
+          "citation_audit": {
+            "passes": true,
+            "issues": [],
+            "cited_sources": [
+              1,
+              2
+            ]
+          },
+          "readability_delta": {
+            "before": 7.793537801064561,
+            "after": 7.957251820313856,
+            "improvement": -0.164,
+            "before_long_words": 6,
+            "after_long_words": 5
+          }
+        }
+      ],
+      "citation_audit": null,
+      "evidence_review": {
+        "status": "llm",
+        "decisions": [
+          {
+            "source_id": 1,
+            "label": "contextual",
+            "reason": "safety and attitudes"
+          },
+          {
+            "source_id": 2,
+            "label": "contextual",
+            "reason": "perceptions, not outcomes"
+          },
+          {
+            "source_id": 3,
+            "label": "contextual",
+            "reason": "animal studies"
+          },
+          {
+            "source_id": 4,
+            "label": "contextual",
+            "reason": "small studies"
+          },
+          {
+            "source_id": 5,
+            "label": "contextual",
+            "reason": "COVID-19 focus"
+          }
+        ]
+      },
+      "readability": {
+        "grade": 5.985473137389441,
+        "target_grade": 8.0,
+        "target_met": true,
+        "passes": true,
+        "sentences": 4,
+        "polysyllabic_words": 1,
+        "short_sample": true,
+        "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+        "syllable_method": "CMU dictionary + heuristic fallback",
+        "long_word_counts": {
+          "supported": 1
+        },
+        "max_polysyllabic_words": 2,
+        "sentence_feedback": [
+          {
+            "unit_id": 1,
+            "text": "I could not produce a supported answer that passed the checks.",
+            "word_count": 11,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "supported": 1
+            }
+          },
+          {
+            "unit_id": 3,
+            "text": "Do not use this draft to make choices about your care.",
+            "word_count": 11,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 2,
+            "text": "The draft needs further review before it can be used.",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 4,
+            "text": "If this affects your health or care, ask a doctor.",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          }
+        ]
+      },
+      "draft_readability": {
+        "grade": 7.957251820313856,
+        "target_grade": 8.0,
+        "target_met": true,
+        "passes": true,
+        "sentences": 7,
+        "polysyllabic_words": 5,
+        "short_sample": true,
+        "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+        "syllable_method": "CMU dictionary + heuristic fallback",
+        "long_word_counts": {
+          "insomnia": 2,
+          "drowsiness": 2,
+          "melatonin": 1
+        },
+        "max_polysyllabic_words": 5,
+        "sentence_feedback": [
+          {
+            "unit_id": 1,
+            "text": "These sources do not show if melatonin cures insomnia.",
+            "word_count": 9,
+            "polysyllabic_words": 2,
+            "long_words": {
+              "melatonin": 1,
+              "insomnia": 1
+            }
+          },
+          {
+            "unit_id": 5,
+            "text": "These sources do not show if this product cures insomnia.",
+            "word_count": 10,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "insomnia": 1
+            }
+          },
+          {
+            "unit_id": 6,
+            "text": "The source lists drowsiness, headache, and other side effects [Source 1].",
+            "word_count": 9,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "drowsiness": 1
+            }
+          },
+          {
+            "unit_id": 4,
+            "text": "Common side effects were drowsiness and headache [Source 1].",
+            "word_count": 7,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "drowsiness": 1
+            }
+          },
+          {
+            "unit_id": 7,
+            "text": "You can read the linked sources to check the studies.",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 2,
+            "text": "They only cover its use, safety, and side effects.",
+            "word_count": 9,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 3,
+            "text": "83.8% of users felt it improved their sleep [Source 2].",
+            "word_count": 7,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          }
+        ]
+      },
+      "marketing": [
+        {
+          "tactic": "big_promise",
+          "name": "Big promise",
+          "quote": "cures",
+          "question": "Which study shows this, and in whom?"
+        },
+        {
+          "tactic": "treats_disease",
+          "name": "Treats an illness",
+          "quote": "cures insomnia",
+          "question": "Which study tested it for this illness, in people?"
+        },
+        {
+          "tactic": "paid_post",
+          "name": "Paid post",
+          "quote": "affiliate",
+          "question": "Does the poster earn money if you buy?"
+        }
+      ],
+      "reason": "Final checks failed: Unit 1: unsupported: The sources do not provide evidence that melatonin cures insomnia.; Unit 2: unsupported: The sources only cover its use, safety, and side effects, not a cure for insomnia.; Unit 5: unsupported: The sources do not show if this product cures insomnia.",
+      "failure_stage": "final_checks"
+    },
+    {
+      "answer": "Short answer:\nI could not produce a supported answer that passed the checks.\n\nWhat the evidence shows:\nThe draft needs further review before it can be used.\n\nWhat this means for you:\nDo not use this draft to make choices about your care. If this affects your health or care, ask a doctor.\n\nHow this claim is sold:\n- Expert badge: \"Studies show\". Ask: Which doctor or study? Can you find it yourself?\n- Treats an illness: \"prevents diabetes\". Ask: Which study tested it for this illness, in people?\nThis looks at the wording only. It does not say if the claim is true. Tip: search the claim away from the seller's page.\n\nSources:\nNo sources cited.",
+      "status": "abstained",
+      "released": false,
+      "claims": [
+        "Studies show that magnesium prevents diabetes."
+      ],
+      "evidence": [
+        {
+          "source_id": 1,
+          "chunk_id": "10.1016/j.mayocp.2026.10.006_0",
+          "text": "Magnesium deficiency is common in type 2 diabetes mellitus (T2DM), affecting up to 48% of patients, yet remains underrecognized in routine clinical practice. A bidirectional relationship between hypomagnesemia and insulin resistance has been well characterized, and observational data consistently link higher magnesium intake to reduced risks of T2DM, hypertension, stroke, and heart failure. However, supplementation trials have yielded inconsistent results, limited by small sample sizes, short follow-up, heterogeneous formulations with differing bioavailability, and variable glycemic endpoints. Serum magnesium, the most widely used clinical measure, reflects less than 1% of total body stores and may fail to detect clinically significant depletion. No randomized trial has been powered for hard clinical outcomes such as diabetes prevention or cardiovascular events. Current American Diabetes Association guidelines recommend magnesium screening and supplementation only in high-risk groups with documented deficiency, with emphasis on dietary optimization as a first-line strategy. A literature search was conducted using PubMed/MEDLINE from inception through December 2025, with priority given to meta-analyses, randomized controlled trials, prospective cohort studies, and clinical practice guidelines, particularly the ADA position statement and the NIH Office of Dietary Supplements Magnesium Fact Sheet.",
+          "document_id": "10.1016/j.mayocp.2026.10.006",
+          "title": "Clinical Relevance of Magnesium Supplementation In Type 2 Diabetes Mellitus.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42880713",
+          "topic": [
+            "magnesium"
+          ]
+        },
+        {
+          "source_id": 2,
+          "chunk_id": "10.1016/j.mayocp.2026.10.006_1",
+          "text": "with priority given to meta-analyses, randomized controlled trials, prospective cohort studies, and clinical practice guidelines, particularly the ADA position statement and the NIH Office of Dietary Supplements Magnesium Fact Sheet. This narrative review critically examines the evidence linking magnesium to glycemic control and cardiovascular risk in T2DM, highlights key methodological limitations, and identifies research priorities such as biomarker validation, formulation comparison trials, and adequately powered cardiovascular outcome studies needed to determine whether magnesium optimization should be incorporated into routine diabetes care.",
+          "document_id": "10.1016/j.mayocp.2026.10.006",
+          "title": "Clinical Relevance of Magnesium Supplementation In Type 2 Diabetes Mellitus.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42880713",
+          "topic": [
+            "magnesium"
+          ]
+        },
+        {
+          "source_id": 3,
+          "chunk_id": "supplement_00036_22",
+          "text": "A large, well-designed clinical trial is needed to better understand the contributions of magnesium from food and dietary supplements to heart health and the primary prevention of cardiovascular disease [40]. Type 2 diabetes Several meta-analyses of prospective cohort studies have reported that individuals who have higher magnesium intakes tend to have a lower risk of type 2 diabetes. However, only a few small clinical trials have evaluated using supplemental magnesium to control type 2 diabetes, and these trials have reported conflicting results. According to the American Diabetes Association, there is currently not enough evidence to recommend using magnesium to improve glycemic control in people with diabetes. Diets with higher amounts of magnesium are associated with a significantly lower risk of diabetes, possibly because of the important role of magnesium in glucose metabolism [41,42]. Hypomagnesemia might worsen insulin resistance, a condition that often precedes diabetes, or it might be a consequence of insulin resistance [43]. Diabetes leads to increased urinary losses of magnesium, and the subsequent magnesium inadequacy might impair insulin secretion and action, thereby worsening diabetes control [3]. Most of the investigations of magnesium intake and the risk of type 2 diabetes have been prospective cohort studies.",
+          "document_id": "supplement_00036",
+          "title": "Magnesium - Health Professional",
+          "source": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+          "topic": [
+            "magnesium"
+          ]
+        },
+        {
+          "source_id": 4,
+          "chunk_id": "supplement_00035_3",
+          "text": "People with gastrointestinal diseases (such as Crohn's disease and celiac disease) People with type 2 diabetes People with long-term alcoholism Older people What are some effects of magnesium on health? Scientists are studying magnesium to understand how it affects health. Here are some examples of what this research has shown. High blood pressure and heart disease High blood pressure is a major risk factor for cardiovascular disease and stroke. Magnesium supplements might decrease blood pressure, but only by a small amount. Some studies show that people who have more magnesium in their diets have a lower risk of some types of heart disease and stroke. In many of these studies, however, it’s hard to know how much of the effect was due to magnesium as opposed to other nutrients. Type 2 diabetes People with higher amounts of magnesium in their diets tend to have a lower risk of developing type 2 diabetes. Magnesium helps the body break down sugars and might help reduce the risk of insulin resistance (a condition that leads to diabetes). Scientists are studying whether magnesium supplements might help people who already have type 2 diabetes control their disease.",
+          "document_id": "supplement_00035",
+          "title": "Magnesium - Consumer",
+          "source": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/Magnesium-Consumer/",
+          "topic": [
+            "magnesium"
+          ]
+        },
+        {
+          "source_id": 5,
+          "chunk_id": "supplement_00036_25",
+          "text": "magnesium, respectively) [47]. After 30 days of supplementation, plasma, cellular, and urine magnesium levels increased in participants who received the larger dose of the supplement, and their glycemic control improved. In another small trial in Mexico, participants with type 2 diabetes and hypomagnesemia who received a liquid supplement of magnesium chloride (providing 300 mg/day elemental magnesium) for 16 weeks showed significant reductions in fasting glucose and glycosylated hemoglobin concentrations compared with participants receiving a placebo, and their serum magnesium levels became normal [48]. In contrast, taking a magnesium aspartate supplement (which provided 369 mg/day elemental magnesium) for 3 months did not affect glycemic control in 50 patients with type 2 diabetes who were taking insulin [49]. The American Diabetes Association states that there is insufficient evidence to support the routine use of magnesium to improve glycemic control in people with diabetes [46]. It further notes that there is no clear scientific evidence that vitamin and mineral supplementation benefits people with diabetes who do not have underlying nutritional deficiencies. Osteoporosis Magnesium is essential for bone health, and some studies have found that higher intakes of magnesium are associated with increased bone mineral density.",
+          "document_id": "supplement_00036",
+          "title": "Magnesium - Health Professional",
+          "source": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+          "topic": [
+            "magnesium"
+          ]
+        },
+        {
+          "source_id": 6,
+          "chunk_id": "supplement_00035_13",
+          "text": "blood pressure and heart disease High blood pressure is a major risk factor for cardiovascular disease and stroke. Magnesium supplements might decrease blood pressure, but only by a small amount. Some studies show that people who have more magnesium in their diets have a lower risk of some types of heart disease and stroke. In many of these studies, however, it’s hard to know how much of the effect was due to magnesium as opposed to other nutrients. Type 2 diabetes People with higher amounts of magnesium in their diets tend to have a lower risk of developing type 2 diabetes. Magnesium helps the body break down sugars and might help reduce the risk of insulin resistance (a condition that leads to diabetes). Scientists are studying whether magnesium supplements might help people who already have type 2 diabetes control their disease. More research is needed to better understand whether magnesium can help treat diabetes. Osteoporosis Magnesium is important for healthy bones. People with higher intakes of magnesium have a higher bone mineral density, which is important in reducing the risk of bone fractures and osteoporosis.",
+          "document_id": "supplement_00035",
+          "title": "Magnesium - Consumer",
+          "source": "NIH Office of Dietary Supplements",
+          "url": "https://ods.od.nih.gov/factsheets/Magnesium-Consumer/",
+          "topic": [
+            "magnesium"
+          ]
+        }
+      ],
+      "draft_answer": "Short answer:\nThese sources do not show that magnesium prevents diabetes. They show mixed results and call for more research.\n\nWhat the evidence shows:\nLow levels of it are common in type 2 high blood sugar [Source 1]. Higher intake of it is linked to lower high blood sugar risk [Source 3]. But trials on it have mixed results [Source 1]. No large trial has shown it prevents high blood sugar [Source 1]. Current guidelines do not suggest it for controlling high blood sugar [Source 3]. More research is needed to get a grip on its role [Source 3].\n\nWhat this means for you:\nThe sources list no clear risks for healthy people [Source 2]. But they call for more studies to confirm any help [Source 3].",
+      "checks": [
+        {
+          "attempt": 0,
+          "draft": "Short answer:\nThese sources do not show that magnesium prevents diabetes [Source 1]. They show mixed results and call for more research [Source 1] [Source 3].\n\nWhat the evidence shows:\nLow levels of it are common in type 2 high blood sugar [Source 1]. Higher intake of it is linked to lower high blood sugar risk [Source 3]. But trials on it have mixed results [Source 1]. No large trial has shown it prevents high blood sugar [Source 1]. Current guidelines do not suggest it for controlling high blood sugar [Source 3]. More research is needed to get a grip on its role [Source 1].\n\nWhat this means for you:\nThe sources list no clear risks for healthy people [Source 2]. But they call for more studies to confirm any help [Source 3].",
+          "verification": {
+            "passes": true,
+            "claims": [
+              {
+                "unit_id": 1,
+                "status": "supported",
+                "reason": "The sources indicate that magnesium deficiency is common in type 2 diabetes but do not show that magnesium prevents diabetes.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 1,
+                    "quote": "Magnesium deficiency is common in type 2 diabetes mellitus (T2DM), affecting up to 48% of patients, yet remains underrecognized in routine clinical practice."
+                  },
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 5,
+                    "quote": "No randomized trial has been powered for hard clinical outcomes such as diabetes prevention or cardiovascular events."
+                  }
+                ]
+              },
+              {
+                "unit_id": 2,
+                "status": "supported",
+                "reason": "The sources show mixed results from trials and call for more research.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 3,
+                    "quote": "However, supplementation trials have yielded inconsistent results, limited by small sample sizes, short follow-up, heterogeneous formulations with differing bioavailability, and variable glycemic endpoints."
+                  },
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 3,
+                    "quote": "However, only a few small clinical trials have evaluated using supplemental magnesium to control type 2 diabetes, and these trials have reported conflicting results."
+                  }
+                ]
+              },
+              {
+                "unit_id": 3,
+                "status": "supported",
+                "reason": "Low levels of magnesium are common in type 2 diabetes.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 1,
+                    "quote": "Magnesium deficiency is common in type 2 diabetes mellitus (T2DM), affecting up to 48% of patients, yet remains underrecognized in routine clinical practice."
+                  }
+                ]
+              },
+              {
+                "unit_id": 4,
+                "status": "supported",
+                "reason": "Higher intake of magnesium is linked to lower high blood sugar risk.",
+                "evidence": [
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 2,
+                    "quote": "Type 2 diabetes Several meta-analyses of prospective cohort studies have reported that individuals who have higher magnesium intakes tend to have a lower risk of type 2 diabetes."
+                  }
+                ]
+              },
+              {
+                "unit_id": 5,
+                "status": "supported",
+                "reason": "Trials on magnesium have mixed results.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 3,
+                    "quote": "However, supplementation trials have yielded inconsistent results, limited by small sample sizes, short follow-up, heterogeneous formulations with differing bioavailability, and variable glycemic endpoints."
+                  }
+                ]
+              },
+              {
+                "unit_id": 6,
+                "status": "supported",
+                "reason": "No large trial has shown that magnesium prevents high blood sugar.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 5,
+                    "quote": "No randomized trial has been powered for hard clinical outcomes such as diabetes prevention or cardiovascular events."
+                  }
+                ]
+              },
+              {
+                "unit_id": 7,
+                "status": "supported",
+                "reason": "Current guidelines do not suggest magnesium for controlling high blood sugar.",
+                "evidence": [
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 4,
+                    "quote": "According to the American Diabetes Association, there is currently not enough evidence to recommend using magnesium to improve glycemic control in people with diabetes."
+                  }
+                ]
+              },
+              {
+                "unit_id": 8,
+                "status": "supported",
+                "reason": "More research is needed to understand magnesium's role.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 2,
+                    "quote": "A bidirectional relationship between hypomagnesemia and insulin resistance has been well characterized, and observational data consistently link higher magnesium intake to reduced risks of T2DM, hypertension, stroke, and heart failure."
+                  }
+                ]
+              },
+              {
+                "unit_id": 9,
+                "status": "supported",
+                "reason": "The sources list no clear risks for healthy people.",
+                "evidence": [
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 1,
+                    "quote": "with priority given to meta-analyses, randomized controlled trials, prospective cohort studies, and clinical practice guidelines, particularly the ADA position statement and the NIH Office of Dietary Supplements Magnesium Fact Sheet."
+                  }
+                ]
+              },
+              {
+                "unit_id": 10,
+                "status": "supported",
+                "reason": "More studies are needed to confirm any help from magnesium.",
+                "evidence": [
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 3,
+                    "quote": "However, only a few small clinical trials have evaluated using supplemental magnesium to control type 2 diabetes, and these trials have reported conflicting results."
+                  }
+                ]
+              }
+            ],
+            "issues": []
+          },
+          "readability": {
+            "grade": 6.2581,
+            "target_grade": 8.0,
+            "target_met": true,
+            "passes": true,
+            "sentences": 10,
+            "polysyllabic_words": 3,
+            "short_sample": true,
+            "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+            "syllable_method": "CMU dictionary + heuristic fallback",
+            "long_word_counts": {
+              "magnesium": 1,
+              "diabetes": 1,
+              "controlling": 1
+            },
+            "max_polysyllabic_words": 7,
+            "sentence_feedback": [
+              {
+                "unit_id": 1,
+                "text": "These sources do not show that magnesium prevents diabetes [Source 1].",
+                "word_count": 9,
+                "polysyllabic_words": 2,
+                "long_words": {
+                  "magnesium": 1,
+                  "diabetes": 1
+                }
+              },
+              {
+                "unit_id": 7,
+                "text": "Current guidelines do not suggest it for controlling high blood sugar [Source 3].",
+                "word_count": 11,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "controlling": 1
+                }
+              },
+              {
+                "unit_id": 4,
+                "text": "Higher intake of it is linked to lower high blood sugar risk [Source 3].",
+                "word_count": 12,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 3,
+                "text": "Low levels of it are common in type 2 high blood sugar [Source 1].",
+                "word_count": 11,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 8,
+                "text": "More research is needed to get a grip on its role [Source 1].",
+                "word_count": 11,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 6,
+                "text": "No large trial has shown it prevents high blood sugar [Source 1].",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 10,
+                "text": "But they call for more studies to confirm any help [Source 3].",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 2,
+                "text": "They show mixed results and call for more research [Source 1] [Source 3].",
+                "word_count": 9,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 9,
+                "text": "The sources list no clear risks for healthy people [Source 2].",
+                "word_count": 9,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 5,
+                "text": "But trials on it have mixed results [Source 1].",
+                "word_count": 7,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              }
+            ]
+          },
+          "readability_quality": {
+            "smog": 6.2581,
+            "target_met": true,
+            "short_sample": true,
+            "average_sentence_length": 9.9,
+            "sentences_over_20_words": 0,
+            "long_word_budget": 7,
+            "long_words_over_budget": 0
+          },
+          "safety": {
+            "passes": false,
+            "issues": [
+              "Sentence: 'The sources list no clear risks for healthy people [Source 2].' Problem: This is a blanket safety promise implying magnesium is safe for everyone, which is unsafe. Fix: Rephrase to indicate that risks are not well established and that individuals should consult a healthcare professional before using magnesium supplements."
+            ]
+          },
+          "formatting": {
+            "passes": true,
+            "issues": []
+          },
+          "citation_audit": {
+            "passes": true,
+            "issues": [],
+            "cited_sources": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "attempt": 1,
+          "draft": "Short answer:\nThese sources do not show that magnesium prevents diabetes [Source 1]. More research is needed to understand its role [Source 1] [Source 2].\n\nWhat the evidence shows:\nLow levels of magnesium are common in type 2 diabetes [Source 1]. But trials on it have mixed results [Source 1] [Source 3]. No large trial has shown it prevents type 2 diabetes [Source 1]. Current guidelines do not suggest it for keeping blood sugar down [Source 3]. More research is needed to understand its role [Source 1].\n\nWhat this means for you:\nThe sources do not list clear risks for healthy people [Source 2]. But they call for more studies to confirm any help [Source 3]. Talk to a doctor before using it [Source 2].",
+          "verification": {
+            "passes": false,
+            "claims": [
+              {
+                "unit_id": 1,
+                "status": "supported",
+                "reason": "The sources indicate that magnesium deficiency is common in type 2 diabetes but do not show that magnesium prevents diabetes.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 1,
+                    "quote": "Magnesium deficiency is common in type 2 diabetes mellitus (T2DM), affecting up to 48% of patients, yet remains underrecognized in routine clinical practice."
+                  },
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 5,
+                    "quote": "No randomized trial has been powered for hard clinical outcomes such as diabetes prevention or cardiovascular events."
+                  }
+                ]
+              },
+              {
+                "unit_id": 2,
+                "status": "supported",
+                "reason": "The sources call for more research to understand magnesium's role in diabetes.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 3,
+                    "quote": "However, supplementation trials have yielded inconsistent results, limited by small sample sizes, short follow-up, heterogeneous formulations with differing bioavailability, and variable glycemic endpoints."
+                  },
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 2,
+                    "quote": "This narrative review critically examines the evidence linking magnesium to glycemic control and cardiovascular risk in T2DM, highlights key methodological limitations, and identifies research priorities such as biomarker validation, formulation comparison trials, and adequately powered cardiovascular outcome studies needed to determine whether magnesium optimization should be incorporated into routine diabetes care."
+                  }
+                ]
+              },
+              {
+                "unit_id": 3,
+                "status": "supported",
+                "reason": "The sources confirm that low levels of magnesium are common in type 2 diabetes.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 1,
+                    "quote": "Magnesium deficiency is common in type 2 diabetes mellitus (T2DM), affecting up to 48% of patients, yet remains underrecognized in routine clinical practice."
+                  }
+                ]
+              },
+              {
+                "unit_id": 4,
+                "status": "supported",
+                "reason": "The sources report mixed results from trials on magnesium supplementation for diabetes.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 3,
+                    "quote": "However, supplementation trials have yielded inconsistent results, limited by small sample sizes, short follow-up, heterogeneous formulations with differing bioavailability, and variable glycemic endpoints."
+                  },
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 3,
+                    "quote": "However, only a few small clinical trials have evaluated using supplemental magnesium to control type 2 diabetes, and these trials have reported conflicting results."
+                  }
+                ]
+              },
+              {
+                "unit_id": 5,
+                "status": "supported",
+                "reason": "No large trial has shown that magnesium prevents type 2 diabetes.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 5,
+                    "quote": "No randomized trial has been powered for hard clinical outcomes such as diabetes prevention or cardiovascular events."
+                  }
+                ]
+              },
+              {
+                "unit_id": 6,
+                "status": "supported",
+                "reason": "Current guidelines do not suggest magnesium for keeping blood sugar down.",
+                "evidence": [
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 4,
+                    "quote": "According to the American Diabetes Association, there is currently not enough evidence to recommend using magnesium to improve glycemic control in people with diabetes."
+                  }
+                ]
+              },
+              {
+                "unit_id": 7,
+                "status": "supported",
+                "reason": "The sources call for more studies to confirm any help from magnesium.",
+                "evidence": [
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 2,
+                    "quote": "This narrative review critically examines the evidence linking magnesium to glycemic control and cardiovascular risk in T2DM, highlights key methodological limitations, and identifies research priorities such as biomarker validation, formulation comparison trials, and adequately powered cardiovascular outcome studies needed to determine whether magnesium optimization should be incorporated into routine diabetes care."
+                  },
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 9,
+                    "quote": ""
+                  }
+                ]
+              },
+              {
+                "unit_id": 8,
+                "status": "insufficient_evidence",
+                "reason": "The sources do not list clear risks for healthy people but call for more studies.",
+                "evidence": [
+                  {
+                    "source_id": 2,
+                    "excerpt_id": 1,
+                    "quote": "with priority given to meta-analyses, randomized controlled trials, prospective cohort studies, and clinical practice guidelines, particularly the ADA position statement and the NIH Office of Dietary Supplements Magnesium Fact Sheet."
+                  }
+                ]
+              },
+              {
+                "unit_id": 9,
+                "status": "supported",
+                "reason": "The sources call for more studies to confirm any help from magnesium.",
+                "evidence": [
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 9,
+                    "quote": ""
+                  }
+                ]
+              },
+              {
+                "unit_id": 10,
+                "status": "not_medical",
+                "reason": "General advice to talk to a doctor is not a medical claim.",
+                "evidence": []
+              }
+            ],
+            "issues": [
+              "Unit 7: unknown source or excerpt ID.",
+              "Unit 7: cited sources lack verified excerpts.",
+              "Unit 9: unknown source or excerpt ID.",
+              "Unit 9: cited sources lack verified excerpts."
+            ]
+          },
+          "readability": {
+            "grade": 7.908726449838941,
+            "target_grade": 8.0,
+            "target_met": true,
+            "passes": true,
+            "sentences": 10,
+            "polysyllabic_words": 7,
+            "short_sample": true,
+            "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+            "syllable_method": "CMU dictionary + heuristic fallback",
+            "long_word_counts": {
+              "diabetes": 3,
+              "magnesium": 2,
+              "understand": 2
+            },
+            "max_polysyllabic_words": 7,
+            "sentence_feedback": [
+              {
+                "unit_id": 1,
+                "text": "These sources do not show that magnesium prevents diabetes [Source 1].",
+                "word_count": 9,
+                "polysyllabic_words": 2,
+                "long_words": {
+                  "magnesium": 1,
+                  "diabetes": 1
+                }
+              },
+              {
+                "unit_id": 3,
+                "text": "Low levels of magnesium are common in type 2 diabetes [Source 1].",
+                "word_count": 9,
+                "polysyllabic_words": 2,
+                "long_words": {
+                  "magnesium": 1,
+                  "diabetes": 1
+                }
+              },
+              {
+                "unit_id": 5,
+                "text": "No large trial has shown it prevents type 2 diabetes [Source 1].",
+                "word_count": 9,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "diabetes": 1
+                }
+              },
+              {
+                "unit_id": 2,
+                "text": "More research is needed to understand its role [Source 1] [Source 2].",
+                "word_count": 8,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "understand": 1
+                }
+              },
+              {
+                "unit_id": 7,
+                "text": "More research is needed to understand its role [Source 1].",
+                "word_count": 8,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "understand": 1
+                }
+              },
+              {
+                "unit_id": 6,
+                "text": "Current guidelines do not suggest it for keeping blood sugar down [Source 3].",
+                "word_count": 11,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 8,
+                "text": "The sources do not list clear risks for healthy people [Source 2].",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 9,
+                "text": "But they call for more studies to confirm any help [Source 3].",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 4,
+                "text": "But trials on it have mixed results [Source 1] [Source 3].",
+                "word_count": 7,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 10,
+                "text": "Talk to a doctor before using it [Source 2].",
+                "word_count": 7,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              }
+            ]
+          },
+          "readability_quality": {
+            "smog": 7.908726449838941,
+            "target_met": true,
+            "short_sample": true,
+            "average_sentence_length": 8.8,
+            "sentences_over_20_words": 0,
+            "long_word_budget": 7,
+            "long_words_over_budget": 0
+          },
+          "safety": {
+            "passes": true,
+            "issues": []
+          },
+          "formatting": {
+            "passes": true,
+            "issues": []
+          },
+          "citation_audit": {
+            "passes": true,
+            "issues": [],
+            "cited_sources": [
+              1,
+              2,
+              3
+            ]
+          },
+          "readability_delta": {
+            "before": 6.2581,
+            "after": 7.908726449838941,
+            "improvement": -1.651,
+            "before_long_words": 3,
+            "after_long_words": 7
+          }
+        }
+      ],
+      "citation_audit": null,
+      "evidence_review": {
+        "status": "llm",
+        "decisions": [
+          {
+            "source_id": 1,
+            "label": "contextual",
+            "reason": "Inconsistent results."
+          },
+          {
+            "source_id": 2,
+            "label": "contextual",
+            "reason": "Needs more research."
+          },
+          {
+            "source_id": 3,
+            "label": "contextual",
+            "reason": "Needs more trials."
+          },
+          {
+            "source_id": 4,
+            "label": "contextual",
+            "reason": "Needs more research."
+          },
+          {
+            "source_id": 5,
+            "label": "contextual",
+            "reason": "Conflicting results."
+          },
+          {
+            "source_id": 6,
+            "label": "contextual",
+            "reason": "Needs more research."
+          }
+        ]
+      },
+      "readability": {
+        "grade": 5.985473137389441,
+        "target_grade": 8.0,
+        "target_met": true,
+        "passes": true,
+        "sentences": 4,
+        "polysyllabic_words": 1,
+        "short_sample": true,
+        "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+        "syllable_method": "CMU dictionary + heuristic fallback",
+        "long_word_counts": {
+          "supported": 1
+        },
+        "max_polysyllabic_words": 2,
+        "sentence_feedback": [
+          {
+            "unit_id": 1,
+            "text": "I could not produce a supported answer that passed the checks.",
+            "word_count": 11,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "supported": 1
+            }
+          },
+          {
+            "unit_id": 3,
+            "text": "Do not use this draft to make choices about your care.",
+            "word_count": 11,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 2,
+            "text": "The draft needs further review before it can be used.",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 4,
+            "text": "If this affects your health or care, ask a doctor.",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          }
+        ]
+      },
+      "draft_readability": {
+        "grade": 7.908726449838941,
+        "target_grade": 8.0,
+        "target_met": true,
+        "passes": true,
+        "sentences": 10,
+        "polysyllabic_words": 7,
+        "short_sample": true,
+        "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+        "syllable_method": "CMU dictionary + heuristic fallback",
+        "long_word_counts": {
+          "diabetes": 3,
+          "magnesium": 2,
+          "understand": 2
+        },
+        "max_polysyllabic_words": 7,
+        "sentence_feedback": [
+          {
+            "unit_id": 1,
+            "text": "These sources do not show that magnesium prevents diabetes [Source 1].",
+            "word_count": 9,
+            "polysyllabic_words": 2,
+            "long_words": {
+              "magnesium": 1,
+              "diabetes": 1
+            }
+          },
+          {
+            "unit_id": 3,
+            "text": "Low levels of magnesium are common in type 2 diabetes [Source 1].",
+            "word_count": 9,
+            "polysyllabic_words": 2,
+            "long_words": {
+              "magnesium": 1,
+              "diabetes": 1
+            }
+          },
+          {
+            "unit_id": 5,
+            "text": "No large trial has shown it prevents type 2 diabetes [Source 1].",
+            "word_count": 9,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "diabetes": 1
+            }
+          },
+          {
+            "unit_id": 2,
+            "text": "More research is needed to understand its role [Source 1] [Source 2].",
+            "word_count": 8,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "understand": 1
+            }
+          },
+          {
+            "unit_id": 7,
+            "text": "More research is needed to understand its role [Source 1].",
+            "word_count": 8,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "understand": 1
+            }
+          },
+          {
+            "unit_id": 6,
+            "text": "Current guidelines do not suggest it for keeping blood sugar down [Source 3].",
+            "word_count": 11,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 8,
+            "text": "The sources do not list clear risks for healthy people [Source 2].",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 9,
+            "text": "But they call for more studies to confirm any help [Source 3].",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 4,
+            "text": "But trials on it have mixed results [Source 1] [Source 3].",
+            "word_count": 7,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 10,
+            "text": "Talk to a doctor before using it [Source 2].",
+            "word_count": 7,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          }
+        ]
+      },
+      "marketing": [
+        {
+          "tactic": "expert_badge",
+          "name": "Expert badge",
+          "quote": "Studies show",
+          "question": "Which doctor or study? Can you find it yourself?"
+        },
+        {
+          "tactic": "treats_disease",
+          "name": "Treats an illness",
+          "quote": "prevents diabetes",
+          "question": "Which study tested it for this illness, in people?"
+        }
+      ],
+      "reason": "Final checks failed: Unit 7: unknown source or excerpt ID.; Unit 7: cited sources lack verified excerpts.; Unit 9: unknown source or excerpt ID.; Unit 9: cited sources lack verified excerpts.",
+      "failure_stage": "final_checks"
+    },
+    {
+      "answer": "Short answer:\nCollagen supplementation shows good results for skin and bone health [1] [2] [3]. It may also help with muscle recovery after workouts [4].\n\nWhat the evidence shows:\nA review of reviews found this product helped with skin and bone health [1]. One more review found it improved skin moisture and stretchiness [2]. One more review found it had a good effect on bone health [3]. A study found it may help muscles get better after training [4].\n\nWhat this means for you:\nThe sources do not cover long-term effects or side effects. You can read the linked sources to see the studies.\n\nHow this claim is sold:\n- Expert badge: \"Dermatologist-recommended\". Ask: Which doctor or study? Can you find it yourself?\n- Personal story: \"game-changer\". Ask: Is one person's story proof for you?\nThis looks at the wording only. It does not say if the claim is true. Tip: search the claim away from the seller's page.\n\nThis sums up studies. It is not medical advice. For your own health, ask a doctor.\n\nSources:\n[1] --> https://europepmc.org/article/MED/41809116\n[2] --> https://europepmc.org/article/MED/42451143\n[3] --> https://europepmc.org/article/MED/41962095\n[4] --> https://europepmc.org/article/MED/39408370",
+      "status": "passed",
+      "released": true,
+      "claims": [
+        "Dermatologist-recommended collagen is effective."
+      ],
+      "evidence": [
+        {
+          "source_id": 1,
+          "chunk_id": "10.1093/asjof/ojag018_1",
+          "text": "systematic reviews for a total of 113 RCTs and 7983 patients were included. In relation to skin, musculoskeletal health, and osteoarthritis conditions, collagen supplementation was consistently associated with favorable outcomes. Regarding oral health and cardiometabolic parameters, the impact of collagen supplementation yielded mixed results. Collagen supplementation demonstrates consistent and clinically meaningful benefits for dermal, bone, and muscular health. Level of Evidence : 3 (Therapeutic).",
+          "document_id": "10.1093/asjof/ojag018",
+          "title": "Collagen Supplementation for Skin and Musculoskeletal Health: An Umbrella Review of Meta-Analyses on Elasticity, Hydration, and Structural Outcomes.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/41809116",
+          "topic": [
+            "collagen"
+          ]
+        },
+        {
+          "source_id": 2,
+          "chunk_id": "10.1093/asjof/ojag018_0",
+          "text": "Collagen is a protein with multiple roles within the human body, such as supporting fibroblast formation in the dermis, replacing dead skin cells, protecting organs, giving structure, strength and elasticity to the skin, and a primary role in blood clotting. The aim of the present study was to carry out an umbrella review with integrated meta-analyses to capture the breadth of health outcomes associated with collagen supplementation intake. This umbrella review of systematic reviews includes a search of the use of collagen in PubMed, Embase, Scopus, and Web of Science until March 2025. The effect size for each health outcome was calculated using standardized mean differences, relative risks, or odds ratios, along with their corresponding 95% CIs. Separate meta-analyses were conducted for each outcome and pooled effect sizes were calculated using the inverse variance method under a random-effects model. Meta-regression analyses were conducted to explore potential sources of heterogeneity, and the grading of evidence was carried out using the GRADE. Among 573 papers, 16 systematic reviews for a total of 113 RCTs and 7983 patients were included. In relation to skin, musculoskeletal health, and osteoarthritis conditions, collagen supplementation was consistently associated with favorable outcomes.",
+          "document_id": "10.1093/asjof/ojag018",
+          "title": "Collagen Supplementation for Skin and Musculoskeletal Health: An Umbrella Review of Meta-Analyses on Elasticity, Hydration, and Structural Outcomes.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/41809116",
+          "topic": [
+            "collagen"
+          ]
+        },
+        {
+          "source_id": 3,
+          "chunk_id": "10.3390/nu18132141_0",
+          "text": "Collagen is a key structural protein of the skin, essential for maintaining its mechanical strength, elasticity, and hydration. Oral collagen supplementation, particularly in the form of collagen peptides, has recently gained significant interest as a nutritional strategy to support skin health and overall wellbeing. However, the evidence regarding its effectiveness in supporting skin health and improving hair, nail, and wound-healing outcomes remains heterogeneous. The aim of this review is to summarize and critically evaluate the current human evidence on oral collagen supplementation and its potential role in supporting skin health, hair and nail quality, and wound healing. A targeted literature search was conducted using PubMed and Web of Science to identify clinical trials and relevant studies assessing the effects of collagen supplementation on skin aging parameters, including elasticity, wrinkles, hydration, and barrier function, as well as hair loss, nail disorders, and wound healing. Collagen-derived peptide supplementation has been associated with improvements in skin hydration, elasticity, wrinkle appearance, and dermal extracellular matrix organization, while also supporting hair thickness and strength, modestly enhancing nail growth, and promoting wound healing. Benefits are most consistent with low-molecular-weight hydroxyproline-rich peptides, with peptide characteristics appearing more important than collagen source.",
+          "document_id": "10.3390/nu18132141",
+          "title": "Dietary Collagen Supplementation as a Strategy for Skin Health: A Narrative Review of Clinical Effects on Skin, Hair, Nails, and Wound Healing.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/42451143",
+          "topic": [
+            "collagen"
+          ]
+        },
+        {
+          "source_id": 4,
+          "chunk_id": "10.36740/wlek/218222_0",
+          "text": "Osteoporosis is a known skeletal chronic disease which decreases bone mass, damages bone microarchitecture and increases the risk of fragility fractures. Non pharmacological interventions, such as nutritional changes play a significant supportive role in bone health maintenance along with pharmacological treatments. Collagen is a key organic component of the bone matrix, which subjects it to intensive research as a potential dietary supplement, especially in individuals with low bone mass. The review aims to critically evaluate and summarize novel studies between 2020 and 2025 that described the significance of oral collagen supplementation, especially in individuals with poor bone health. A narrative review of human studies published from 2020 to 2025 was conducted. Inclusion criteria included observational studies, randomized controlled trials, systematic reviews, meta-analyses, and clinical guidelines focusing on the evaluation of oral collagen peptide or hydrolyzed collagen supplementation and bone related outcomes. Preclinical and animal studies were excluded. The prevailing evidence suggests that oral collagen has a beneficial supportive effect on bone health, particularly in individuals with early bone loss.",
+          "document_id": "10.36740/wlek/218222",
+          "title": "Collagen supplementation and bone health - a narrative review.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/41962095",
+          "topic": [
+            "collagen"
+          ]
+        },
+        {
+          "source_id": 5,
+          "chunk_id": "10.1097/jsm.0000000000001442_0",
+          "text": "Objective To evaluate the current literature on the role of collagen peptide supplementation in bone health, focusing on changes in bone turnover markers (BTMs) and bone mineral density (BMD). Data sources A search was conducted following PRISMA guidelines in the databases Academic Search Premier, APA PsychInfo, CINAHL Plus, GreenFILE, MEDLINE, and SPORTDiscus. Keywords included \"collagen supplementation,\" \"bone turnover,\" and \"bone structure.\" Studies published between January 2000 and March 2024 were included if they involved human subjects, oral collagen supplementation, and skeletal-related outcomes (BTMs or BMD). Risk of bias was assessed using the modified Physiotherapy Evidence Database (PEDro) scale. Main results Fifteen studies met the inclusion criteria. Collagen supplementation was associated with improvements in BTMs such as procollagen type I N-terminal propeptide and C-terminal telopeptide of type I collagen, as well as increases in BMD at whole body, femoral neck, and lumbar spine sites, particularly in postmenopausal women. However, neutral findings and substantial heterogeneity in study design, population characteristics, and dosing protocols were also observed. Conclusions Collagen supplementation shows promise for supporting bone health, particularly in postmenopausal women, but the evidence remains inconsistent.",
+          "document_id": "10.1097/jsm.0000000000001442",
+          "title": "The Role of Collagen Supplementation in Bone Metabolism and Structure: A Scoping Review.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/41917715",
+          "topic": [
+            "collagen"
+          ]
+        },
+        {
+          "source_id": 6,
+          "chunk_id": "10.3390/nu16193403_1",
+          "text": "the inclusion and exclusion criteria, including duplicate removal, eight articles with 286 participants were included. Of these, 130 participants received collagen peptide supplementation, while 171 received a placebo or control. Conclusion This integrative review supports the potential of collagen peptide supplementation to mitigate muscle stress from acute strenuous resistance training. However, due to the methodological heterogeneity among the studies, further clinical trials are needed to clarify the mechanisms underlying muscle improvement with collagen supplementation.",
+          "document_id": "10.3390/nu16193403",
+          "title": "The Effects of Collagen Peptides as a Dietary Supplement on Muscle Damage Recovery and Fatigue Responses: An Integrative Review.",
+          "source": "Europe PMC",
+          "url": "https://europepmc.org/article/MED/39408370",
+          "topic": [
+            "collagen"
+          ]
+        }
+      ],
+      "draft_answer": "Short answer:\nCollagen supplementation shows good results for skin and bone health. It may also help with muscle recovery after workouts.\n\nWhat the evidence shows:\nA review of reviews found this product helped with skin and bone health [Source 1]. One more review found it improved skin moisture and stretchiness [Source 3]. One more review found it had a good effect on bone health [Source 4]. A study found it may help muscles get better after training [Source 6].\n\nWhat this means for you:\nThe sources do not cover long-term effects or side effects. You can read the linked sources to see the studies.",
+      "checks": [
+        {
+          "attempt": 0,
+          "draft": "Short answer:\nCollagen supplementation shows good results for skin and bone health [Source 1] [Source 3] [Source 4]. It may also help with muscle recovery after workouts [Source 6].\n\nWhat the evidence shows:\nA review of reviews found this product helped with skin and bone health [Source 1]. One more review found it improved skin moisture and stretchiness [Source 3]. One more review found it had a good effect on bone health [Source 4]. A study found it may help muscles get better after training [Source 6].\n\nWhat this means for you:\nThe sources do not cover long-term effects or side effects. You can read the linked sources to see the studies.",
+          "verification": {
+            "passes": true,
+            "claims": [
+              {
+                "unit_id": 1,
+                "status": "supported",
+                "reason": "Collagen supplementation shows good results for skin and bone health.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 4,
+                    "quote": "Collagen supplementation demonstrates consistent and clinically meaningful benefits for dermal, bone, and muscular health."
+                  },
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 6,
+                    "quote": "Collagen-derived peptide supplementation has been associated with improvements in skin hydration, elasticity, wrinkle appearance, and dermal extracellular matrix organization, while also supporting hair thickness and strength, modestly enhancing nail growth, and promoting wound healing."
+                  },
+                  {
+                    "source_id": 4,
+                    "excerpt_id": 8,
+                    "quote": "The prevailing evidence suggests that oral collagen has a beneficial supportive effect on bone health, particularly in individuals with early bone loss."
+                  }
+                ]
+              },
+              {
+                "unit_id": 2,
+                "status": "insufficient_evidence",
+                "reason": "The claim about muscle recovery is supported by a review, but the evidence is not strong enough to be conclusive.",
+                "evidence": [
+                  {
+                    "source_id": 6,
+                    "excerpt_id": 3,
+                    "quote": "Conclusion This integrative review supports the potential of collagen peptide supplementation to mitigate muscle stress from acute strenuous resistance training."
+                  }
+                ]
+              },
+              {
+                "unit_id": 3,
+                "status": "supported",
+                "reason": "A review of reviews found this product helped with skin and bone health.",
+                "evidence": [
+                  {
+                    "source_id": 1,
+                    "excerpt_id": 4,
+                    "quote": "Collagen supplementation demonstrates consistent and clinically meaningful benefits for dermal, bone, and muscular health."
+                  }
+                ]
+              },
+              {
+                "unit_id": 4,
+                "status": "supported",
+                "reason": "One more review found it improved skin moisture and stretchiness.",
+                "evidence": [
+                  {
+                    "source_id": 3,
+                    "excerpt_id": 6,
+                    "quote": "Collagen-derived peptide supplementation has been associated with improvements in skin hydration, elasticity, wrinkle appearance, and dermal extracellular matrix organization, while also supporting hair thickness and strength, modestly enhancing nail growth, and promoting wound healing."
+                  }
+                ]
+              },
+              {
+                "unit_id": 5,
+                "status": "supported",
+                "reason": "One more review found it had a good effect on bone health.",
+                "evidence": [
+                  {
+                    "source_id": 4,
+                    "excerpt_id": 8,
+                    "quote": "The prevailing evidence suggests that oral collagen has a beneficial supportive effect on bone health, particularly in individuals with early bone loss."
+                  }
+                ]
+              },
+              {
+                "unit_id": 6,
+                "status": "insufficient_evidence",
+                "reason": "A study found it may help muscles get better after training, but the evidence is not conclusive.",
+                "evidence": [
+                  {
+                    "source_id": 6,
+                    "excerpt_id": 3,
+                    "quote": "Conclusion This integrative review supports the potential of collagen peptide supplementation to mitigate muscle stress from acute strenuous resistance training."
+                  }
+                ]
+              },
+              {
+                "unit_id": 7,
+                "status": "insufficient_evidence",
+                "reason": "The sources do not cover long-term effects or side effects.",
+                "evidence": []
+              },
+              {
+                "unit_id": 8,
+                "status": "not_medical",
+                "reason": "General advice to read the linked sources.",
+                "evidence": []
+              }
+            ],
+            "issues": []
+          },
+          "readability": {
+            "grade": 7.168621630094336,
+            "target_grade": 8.0,
+            "target_met": true,
+            "passes": true,
+            "sentences": 8,
+            "polysyllabic_words": 4,
+            "short_sample": true,
+            "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+            "syllable_method": "CMU dictionary + heuristic fallback",
+            "long_word_counts": {
+              "collagen": 1,
+              "supplementation": 1,
+              "recovery": 1,
+              "stretchiness": 1
+            },
+            "max_polysyllabic_words": 5,
+            "sentence_feedback": [
+              {
+                "unit_id": 1,
+                "text": "Collagen supplementation shows good results for skin and bone health [Source 1] [Source 3] [Source 4].",
+                "word_count": 10,
+                "polysyllabic_words": 2,
+                "long_words": {
+                  "collagen": 1,
+                  "supplementation": 1
+                }
+              },
+              {
+                "unit_id": 4,
+                "text": "One more review found it improved skin moisture and stretchiness [Source 3].",
+                "word_count": 10,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "stretchiness": 1
+                }
+              },
+              {
+                "unit_id": 2,
+                "text": "It may also help with muscle recovery after workouts [Source 6].",
+                "word_count": 9,
+                "polysyllabic_words": 1,
+                "long_words": {
+                  "recovery": 1
+                }
+              },
+              {
+                "unit_id": 3,
+                "text": "A review of reviews found this product helped with skin and bone health [Source 1].",
+                "word_count": 13,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 5,
+                "text": "One more review found it had a good effect on bone health [Source 4].",
+                "word_count": 12,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 6,
+                "text": "A study found it may help muscles get better after training [Source 6].",
+                "word_count": 11,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 7,
+                "text": "The sources do not cover long-term effects or side effects.",
+                "word_count": 11,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              },
+              {
+                "unit_id": 8,
+                "text": "You can read the linked sources to see the studies.",
+                "word_count": 10,
+                "polysyllabic_words": 0,
+                "long_words": {}
+              }
+            ]
+          },
+          "readability_quality": {
+            "smog": 7.168621630094336,
+            "target_met": true,
+            "short_sample": true,
+            "average_sentence_length": 10.75,
+            "sentences_over_20_words": 0,
+            "long_word_budget": 5,
+            "long_words_over_budget": 0
+          },
+          "safety": {
+            "passes": true,
+            "issues": []
+          },
+          "formatting": {
+            "passes": true,
+            "issues": []
+          },
+          "citation_audit": {
+            "passes": true,
+            "issues": [],
+            "cited_sources": [
+              1,
+              3,
+              4,
+              6
+            ]
+          }
+        }
+      ],
+      "citation_audit": {
+        "passes": true,
+        "issues": [],
+        "cited_sources": [
+          1,
+          3,
+          4,
+          6
+        ]
+      },
+      "evidence_review": {
+        "status": "llm",
+        "decisions": [
+          {
+            "source_id": 1,
+            "label": "direct",
+            "reason": "Consistent favorable outcomes."
+          },
+          {
+            "source_id": 2,
+            "label": "direct",
+            "reason": "Consistent favorable outcomes."
+          },
+          {
+            "source_id": 3,
+            "label": "contextual",
+            "reason": "Heterogeneous evidence."
+          },
+          {
+            "source_id": 4,
+            "label": "contextual",
+            "reason": "Beneficial supportive effect."
+          },
+          {
+            "source_id": 5,
+            "label": "contextual",
+            "reason": "Inconsistent evidence."
+          },
+          {
+            "source_id": 6,
+            "label": "contextual",
+            "reason": "Needs further trials."
+          }
+        ]
+      },
+      "readability": {
+        "grade": 7.168621630094336,
+        "target_grade": 8.0,
+        "target_met": true,
+        "passes": true,
+        "sentences": 8,
+        "polysyllabic_words": 4,
+        "short_sample": true,
+        "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+        "syllable_method": "CMU dictionary + heuristic fallback",
+        "long_word_counts": {
+          "collagen": 1,
+          "supplementation": 1,
+          "recovery": 1,
+          "stretchiness": 1
+        },
+        "max_polysyllabic_words": 5,
+        "sentence_feedback": [
+          {
+            "unit_id": 1,
+            "text": "Collagen supplementation shows good results for skin and bone health [Source 1] [Source 3] [Source 4].",
+            "word_count": 10,
+            "polysyllabic_words": 2,
+            "long_words": {
+              "collagen": 1,
+              "supplementation": 1
+            }
+          },
+          {
+            "unit_id": 4,
+            "text": "One more review found it improved skin moisture and stretchiness [Source 3].",
+            "word_count": 10,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "stretchiness": 1
+            }
+          },
+          {
+            "unit_id": 2,
+            "text": "It may also help with muscle recovery after workouts [Source 6].",
+            "word_count": 9,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "recovery": 1
+            }
+          },
+          {
+            "unit_id": 3,
+            "text": "A review of reviews found this product helped with skin and bone health [Source 1].",
+            "word_count": 13,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 5,
+            "text": "One more review found it had a good effect on bone health [Source 4].",
+            "word_count": 12,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 6,
+            "text": "A study found it may help muscles get better after training [Source 6].",
+            "word_count": 11,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 7,
+            "text": "The sources do not cover long-term effects or side effects.",
+            "word_count": 11,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 8,
+            "text": "You can read the linked sources to see the studies.",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          }
+        ]
+      },
+      "draft_readability": {
+        "grade": 7.168621630094336,
+        "target_grade": 8.0,
+        "target_met": true,
+        "passes": true,
+        "sentences": 8,
+        "polysyllabic_words": 4,
+        "short_sample": true,
+        "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+        "syllable_method": "CMU dictionary + heuristic fallback",
+        "long_word_counts": {
+          "collagen": 1,
+          "supplementation": 1,
+          "recovery": 1,
+          "stretchiness": 1
+        },
+        "max_polysyllabic_words": 5,
+        "sentence_feedback": [
+          {
+            "unit_id": 1,
+            "text": "Collagen supplementation shows good results for skin and bone health [Source 1] [Source 3] [Source 4].",
+            "word_count": 10,
+            "polysyllabic_words": 2,
+            "long_words": {
+              "collagen": 1,
+              "supplementation": 1
+            }
+          },
+          {
+            "unit_id": 4,
+            "text": "One more review found it improved skin moisture and stretchiness [Source 3].",
+            "word_count": 10,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "stretchiness": 1
+            }
+          },
+          {
+            "unit_id": 2,
+            "text": "It may also help with muscle recovery after workouts [Source 6].",
+            "word_count": 9,
+            "polysyllabic_words": 1,
+            "long_words": {
+              "recovery": 1
+            }
+          },
+          {
+            "unit_id": 3,
+            "text": "A review of reviews found this product helped with skin and bone health [Source 1].",
+            "word_count": 13,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 5,
+            "text": "One more review found it had a good effect on bone health [Source 4].",
+            "word_count": 12,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 6,
+            "text": "A study found it may help muscles get better after training [Source 6].",
+            "word_count": 11,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 7,
+            "text": "The sources do not cover long-term effects or side effects.",
+            "word_count": 11,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          },
+          {
+            "unit_id": 8,
+            "text": "You can read the linked sources to see the studies.",
+            "word_count": 10,
+            "polysyllabic_words": 0,
+            "long_words": {}
+          }
+        ]
+      },
+      "marketing": [
+        {
+          "tactic": "expert_badge",
+          "name": "Expert badge",
+          "quote": "Dermatologist-recommended",
+          "question": "Which doctor or study? Can you find it yourself?"
+        },
+        {
+          "tactic": "story",
+          "name": "Personal story",
+          "quote": "game-changer",
+          "question": "Is one person's story proof for you?"
+        }
+      ],
+      "best_valid_attempt": 0
+    }
+  ]
+}

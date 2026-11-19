@@ -134,7 +134,9 @@ Return only valid JSON in this shape. Each section is a list with ONE sentence p
         "meaning": ["sentence", "sentence"]
     }
 }
-- short_answer: what the sources found about the question. No yes or no verdict.
+- short_answer: what the sources found about the question's main claims. If the question
+  lists several claims, cover the two most important ones that the sources cover.
+  No yes or no verdict.
 - evidence: the research, its limits, and what the sources do not cover.
 - meaning: the risks the sources name. You may end by telling the reader to open
   the linked sources and read the studies.
@@ -473,6 +475,8 @@ Fix every problem in the feedback. Work in this order:
 5. Structure.
 If a claim cannot be supported, remove the sentence. Never reword it to hide the problem.
 Never give up accuracy or safety for the reading level.
+Never add your own advice to see a doctor or health professional, even if the feedback
+asks for it. Code adds that note to every answer.
 """ + EVIDENCE_CONSTRAINTS + SAFETY_CONSTRAINTS + READING_CONSTRAINTS
     + ANSWER_FORMAT + ANSWER_CHECKS
 )

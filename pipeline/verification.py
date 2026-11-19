@@ -103,6 +103,20 @@ def read_claim_records(data, unit_count):
     return sorted(records, key=lambda record: record["unit_id"])
 
 
+def check_excerpt_ids(records, excerpts):
+    """Raise ValueError if a record points at an excerpt that does not exist.
+
+    Raising here (inside checked_json) makes the LLM retry with this message,
+    instead of the whole draft failing on a bookkeeping mistake.
+    """
+    for record in records:
+        for support in record["evidence"]:
+            if support["excerpt_id"] not in excerpts.get(support["source_id"], {}):
+                raise ValueError(f"Unit {record['unit_id']}: source {support['source_id']} has no "
+                                 f"excerpt {support['excerpt_id']}. Use only the listed excerpt IDs.")
+    return records
+
+
 def verify_claims(answer, evidence, question=None):
     """Ask the LLM to judge every sentence, then check its judgements."""
     units = prose_units(answer)
@@ -118,7 +132,7 @@ def verify_claims(answer, evidence, question=None):
                "units": [{"unit_id": number, "text": text} for number, text in enumerate(units, 1)],
                "evidence": sources}
     records = checked_json(VERIFY_INSTRUCTIONS, request,
-                           lambda data: read_claim_records(data, len(units)))
+                           lambda data: check_excerpt_ids(read_claim_records(data, len(units)), excerpts))
     return assess_claim_records(answer, evidence, records)
 
 

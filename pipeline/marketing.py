@@ -24,10 +24,11 @@ TACTICS = [
         r"100% (?:effective|natural|guaranteed|works)", r"instant(?:ly)? (?:relief|results?|fix)",
         r"works every time", r"melts? (?:fat|away)", r"reverses? (?:ageing|aging)",
         r"lose \d+ ?(?:kg|kilos?|lbs?|pounds?) in",
-    ], "Which study shows this, and in whom?"),
+    ], "Which study shows this?"),
 
     ("no_risk", "No risk", [
         r"no side[- ]effects?", r"zero side[- ]effects?", r"side[- ]effect[- ]free",
+        r"no (?:adverse|bad|negative|harmful) (?:side[- ])?effects?",
         r"(?:totally|completely|perfectly|100%) safe", r"safe for everyone", r"risk[- ]free",
         r"natural(?:ly)? (?:so|and) safe", r"because it'?s natural",
     ], "Does a source list any side effects?"),
@@ -38,9 +39,11 @@ TACTICS = [
         r"don'?t miss out", r"ends (?:today|tonight|soon)", r"\d+% off",
     ], "Would it still be worth it next week?"),
 
-    ("expert_badge", "Expert badge", [
+    ("expert_badge", "Vague proof", [
         r"doctor[- ](?:approved|recommended)", r"clinically (?:proven|tested)",
         r"scientifically (?:proven|tested)", r"studies (?:show|prove)", r"proven to\b",
+        r"research (?:has )?(?:shown|shows|proves?)", r"peer[- ]reviewed (?:studies|research)",
+        r"(?:one of )?the most (?:researched|studied)",
         r"scientists (?:say|agree|prove)", r"experts (?:say|agree)",
         r"(?:dermatologist|nutritionist|pharmacist)[- ]recommended",
     ], "Which doctor or study? Can you find it yourself?"),
@@ -48,6 +51,7 @@ TACTICS = [
     ("story", "Personal story", [
         r"changed my life", r"life[- ]changing", r"game[- ]changer", r"before and after",
         r"\bi lost \d+", r"i tried it (?:for|and)", r"i can'?t live without",
+        r"my (?:daily )?(?:essential|must[- ]have|go[- ]to)\b",
     ], "Is one person's story proof for you?"),
 
     ("treats_disease", "Treats an illness", [

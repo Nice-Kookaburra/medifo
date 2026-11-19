@@ -2,7 +2,10 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
 DATASET_PATHS = (
     PROJECT_ROOT / "data/europe-pmc-api/supplement_documents_v2.json",
     PROJECT_ROOT / "data/nih-api/nih_supplements_retopic.json",
