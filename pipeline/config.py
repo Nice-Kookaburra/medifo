@@ -2,7 +2,10 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
 DATASET_PATHS = (
     PROJECT_ROOT / "data/europe-pmc-api/supplement_documents_v2.json",
     PROJECT_ROOT / "data/nih-api/nih_supplements_retopic.json",
@@ -12,6 +15,7 @@ CHROMA_DIR = CACHE_DIR / "chroma"
 OUTPUT_DIR = PROJECT_ROOT / "eval" / "runs"
 
 LLM_MODEL = os.environ.get("MEDIFO_LLM_MODEL", "aws-nova-pro-v1")
+CHECK_MODEL = os.environ.get("MEDIFO_CHECK_MODEL", "scx-gpt-oss-120b")
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 COLLECTION_NAME = "medical_evidence"
 

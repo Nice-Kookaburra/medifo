@@ -35,6 +35,16 @@ def _check_input(text):
     return check_input(text)
 
 
+def warm_up():
+    """Load the slow parts once at app start, so the first question is not slow.
+
+    No LLM calls: this loads the guardrail (Presidio), the pipeline (documents,
+    keyword index, vector index) and the embedding model weights.
+    """
+    from guardrails.input_guardrail import check_input  # noqa: F401  (loads Presidio)
+    get_pipeline().retriever.embed("warm up")  # loads the embedding model weights
+
+
 # ---------- user-facing messages ----------
 MESSAGES = {
     "empty": "Please type a question about a supplement.",

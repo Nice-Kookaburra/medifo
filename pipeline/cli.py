@@ -5,7 +5,9 @@ Usage:  python -m pipeline <command> [options]
 Commands ([ ] means optional):
     ask "<question>"    answer one question
         [--json]               print the full result record instead of just the answer
-    eval                run every question in questions.txt and save a summary to eval/runs
+    chat                load the pipeline once, then ask many questions in a loop
+    marketing "<text>"  scan a text for selling tricks (instant, no LLM, no setup)
+    eval                run every question in eval/questions.txt and save a summary to eval/runs
         [--questions FILE]     use a different question file
         [--limit N]            only run the first N questions
     index               build the vector index
@@ -19,7 +21,7 @@ import argparse
 import json
 from pathlib import Path
 
-DEFAULT_QUESTIONS = Path(__file__).with_name("questions.txt")
+DEFAULT_QUESTIONS = Path(__file__).parent.parent / "eval" / "questions.txt"
 
 
 def pipeline_options(args):
@@ -41,6 +43,10 @@ def cmd_ask(args):
         print(json.dumps(short, indent=2, ensure_ascii=False, default=str))
         return
 
+    show_result(result)
+
+
+def show_result(result):
     print(result["answer"])
     print()
     print("status:", result["status"])
@@ -49,6 +55,27 @@ def cmd_ask(args):
         print("warning:", result["warning"])
     if "reason" in result:
         print("reason:", result["reason"])
+
+
+def cmd_chat(args):
+    """Load the pipeline once, then answer questions until you type quit or press Ctrl-D."""
+    from .rag import Pipeline
+    pipeline = Pipeline()
+    options = pipeline_options(args)
+    while True:
+        try:
+            question = input("\nQuestion (blank or 'quit' to stop): ").strip()
+        except EOFError:
+            break
+        if not question or question.lower() in ("quit", "exit"):
+            break
+        show_result(pipeline.answer(question, **options))
+
+
+def cmd_marketing(args):
+    # Code only: no Pipeline, no index, no LLM, so it runs instantly and costs nothing.
+    from .marketing import find_tactics, render_marketing
+    print(render_marketing(find_tactics(args.text)) or "No selling tricks found.")
 
 
 def cmd_eval(args):
@@ -62,7 +89,8 @@ def cmd_eval(args):
             raise SystemExit("--limit must be 1 or more.")
         questions = questions[:args.limit]
 
-    summary, saved_path = run_evaluation(Pipeline(), questions, **pipeline_options(args))
+    summary, saved_path = run_evaluation(Pipeline(), questions, questions_file=args.questions,
+                                         **pipeline_options(args))
     print(json.dumps(summary, indent=2))
     print("Saved:", saved_path)
 
@@ -87,6 +115,14 @@ def main():
     ask.add_argument("--json", action="store_true")
     add_shared_options(ask)
     ask.set_defaults(run=cmd_ask)
+
+    chat = commands.add_parser("chat", help="load once, then ask many questions")
+    add_shared_options(chat)
+    chat.set_defaults(run=cmd_chat)
+
+    marketing = commands.add_parser("marketing", help="scan a text for selling tricks (no LLM, instant)")
+    marketing.add_argument("text")
+    marketing.set_defaults(run=cmd_marketing)
 
     evaluate = commands.add_parser("eval", help="run a question file and summarise")
     evaluate.add_argument("--questions", default=DEFAULT_QUESTIONS)
