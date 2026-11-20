@@ -13,7 +13,7 @@ import 'package:multi_platform_ui/main.dart';
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MedifoApp());
+    await tester.pumpWidget(const SupplifoApp());
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

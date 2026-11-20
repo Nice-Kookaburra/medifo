@@ -134,7 +134,7 @@ async def transcribe_reel(request: ReelRequest):
 
     def process_reel():
         with TemporaryDirectory(
-            prefix="medifo_reel_"
+            prefix="supplifo_reel_"
         ) as temp:
 
             video_path = download_reel(
@@ -178,7 +178,7 @@ async def analyze_reel(request: ReelAnalyzeRequest):
 
     def process_reel():
         with TemporaryDirectory(
-            prefix="medifo_reel_"
+            prefix="supplifo_reel_"
         ) as temp_dir:
 
             # Download the Reel

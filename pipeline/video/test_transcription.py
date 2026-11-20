@@ -9,7 +9,7 @@ def main():
 
     if not video_path.exists():
         raise FileNotFoundError(
-            "Place test_reel.mp4 in the Medifo root directory."
+            "Place test_reel.mp4 in the Supplifo root directory."
         )
 
     result = transcribe_video(str(video_path))

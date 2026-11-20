@@ -10,9 +10,9 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
 
-    private val channel = "medifo/overlay"
+    private val channel = "supplifo/overlay"
 
-    private val SHARE_CHANNEL = "medifo/share"
+    private val SHARE_CHANNEL = "supplifo/share"
 
     private var pendingSharedText: String? = null
 
@@ -75,7 +75,7 @@ class MainActivity : FlutterActivity() {
                 "startOverlay" -> {
                     if (Settings.canDrawOverlays(this)) {
                         startService(
-                            Intent(this, MedifoOverlayService::class.java)
+                            Intent(this, SupplifoOverlayService::class.java)
                         )
                         result.success(true)
                     } else {
@@ -90,7 +90,7 @@ class MainActivity : FlutterActivity() {
 
                 "stopOverlay" -> {
                     stopService(
-                        Intent(this, MedifoOverlayService::class.java)
+                        Intent(this, SupplifoOverlayService::class.java)
                     )
                     result.success(true)
                 }

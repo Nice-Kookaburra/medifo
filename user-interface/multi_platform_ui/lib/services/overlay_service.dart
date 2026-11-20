@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 class OverlayService {
   static const MethodChannel _channel =
-      MethodChannel('medifo/overlay');
+      MethodChannel('supplifo/overlay');
 
   static Future<bool> start() async {
     return await _channel.invokeMethod<bool>(

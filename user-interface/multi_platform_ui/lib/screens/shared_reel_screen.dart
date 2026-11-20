@@ -119,7 +119,7 @@ class _SharedReelScreenState
             if (answer != null) ...[
               Text(
                 hasAnswer
-                    ? 'Medifo Evidence Results'
+                    ? 'Supplifo Evidence Results'
                     : 'Evidence Unavailable',
                 style: const TextStyle(
                   fontSize: 18,

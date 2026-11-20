@@ -7,17 +7,17 @@ import 'services/share_service.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const MedifoApp());
+  runApp(const SupplifoApp());
 }
 
-class MedifoApp extends StatefulWidget {
-  const MedifoApp({super.key});
+class SupplifoApp extends StatefulWidget {
+  const SupplifoApp({super.key});
 
   @override
-  State<MedifoApp> createState() => _MedifoAppState();
+  State<SupplifoApp> createState() => _SupplifoAppState();
 }
 
-class _MedifoAppState extends State<MedifoApp> {
+class _SupplifoAppState extends State<SupplifoApp> {
   final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
 
@@ -27,10 +27,10 @@ class _MedifoAppState extends State<MedifoApp> {
   void initState() {
     super.initState();
 
-    // Receive links while Medifo is already running.
+    // Receive links while Supplifo is already running.
     ShareService.listen(_openSharedReel);
 
-    // Receive links that launched Medifo.
+    // Receive links that launched Supplifo.
     _checkInitialShare();
   }
 
@@ -75,7 +75,7 @@ class _MedifoAppState extends State<MedifoApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       navigatorKey: navigatorKey,
-      title: 'Medifo',
+      title: 'Supplifo',
       debugShowCheckedModeBanner: false,
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         overscroll: false,

@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 class ShareService {
   static const MethodChannel _channel =
-      MethodChannel('medifo/share');
+      MethodChannel('supplifo/share');
 
   static const String reelPattern =
       r'https?://(?:www\.)?instagram\.com/reel/[^\s?#/]+';

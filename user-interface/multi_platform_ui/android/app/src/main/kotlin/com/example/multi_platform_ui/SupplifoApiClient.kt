@@ -7,7 +7,7 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
-object MedifoApiClient {
+object SupplifoApiClient {
 
     private const val BASE_URL = "http://10.0.2.2:8000"
 

@@ -9,7 +9,7 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.net.Uri
 
-class MedifoTileService : TileService() {
+class SupplifoTileService : TileService() {
 
     override fun onStartListening() {
         super.onStartListening()
@@ -19,10 +19,10 @@ class MedifoTileService : TileService() {
     override fun onClick() {
         super.onClick()
 
-        if (MedifoOverlayService.isRunning) {
+        if (SupplifoOverlayService.isRunning) {
             // Turn overlay OFF
             stopService(
-                Intent(this, MedifoOverlayService::class.java)
+                Intent(this, SupplifoOverlayService::class.java)
             )
 
             updateTileState(false)
@@ -36,7 +36,7 @@ class MedifoTileService : TileService() {
 
             // Turn overlay ON
             startService(
-                Intent(this, MedifoOverlayService::class.java)
+                Intent(this, SupplifoOverlayService::class.java)
             )
 
             updateTileState(true)
@@ -71,7 +71,7 @@ class MedifoTileService : TileService() {
     }
 
     private fun updateTile() {
-        updateTileState(MedifoOverlayService.isRunning)
+        updateTileState(SupplifoOverlayService.isRunning)
     }
 
     private fun updateTileState(enabled: Boolean) {
@@ -83,7 +83,7 @@ class MedifoTileService : TileService() {
             Tile.STATE_INACTIVE
         }
 
-        tile.label = "Medifo"
+        tile.label = "Supplifo"
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             tile.subtitle = if (enabled) "On" else "Off"

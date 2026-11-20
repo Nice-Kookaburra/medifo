@@ -28,7 +28,7 @@ import kotlinx.coroutines.CancellationException
 
 
 
-class MedifoOverlayService : Service() {
+class SupplifoOverlayService : Service() {
 
     private lateinit var windowManager: WindowManager
     private var overlay: View? = null
@@ -154,7 +154,7 @@ class MedifoOverlayService : Service() {
             background = background()
             elevation = dp(12).toFloat()
 
-            addView(TextView(this@MedifoOverlayService).apply {
+            addView(TextView(this@SupplifoOverlayService).apply {
                 text = title
                 textSize = 21f
                 setTextColor(Color.BLACK)
@@ -426,14 +426,14 @@ class MedifoOverlayService : Service() {
 
         requestJob = serviceScope.launch {
             try {
-                val answer = MedifoApiClient.checkClaim(claim)
+                val answer = SupplifoApiClient.checkClaim(claim)
                 resultText.text = answer
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
 
                 android.util.Log.e(
-                    "MedifoOverlay",
+                    "SupplifoOverlay",
                     "Failed to check claim",
                     e
                 )
@@ -459,7 +459,7 @@ class MedifoOverlayService : Service() {
         }
 
         val title = TextView(this).apply {
-            text = "Medifo Evidence Results"
+            text = "Supplifo Evidence Results"
             textSize = 20f
             setTextColor(Color.BLACK)
             setTypeface(null, Typeface.BOLD)
@@ -596,7 +596,7 @@ class MedifoOverlayService : Service() {
         bubbleX = x
         bubbleY = y
 
-        getSharedPreferences("medifo_overlay", MODE_PRIVATE)
+        getSharedPreferences("supplifo_overlay", MODE_PRIVATE)
             .edit()
             .putInt("bubble_x", x)
             .putInt("bubble_y", y)
@@ -605,7 +605,7 @@ class MedifoOverlayService : Service() {
 
     private fun loadBubblePosition() {
         val prefs = getSharedPreferences(
-            "medifo_overlay",
+            "supplifo_overlay",
             MODE_PRIVATE
         )
 
@@ -654,7 +654,7 @@ class MedifoOverlayService : Service() {
         }
 
         val title = TextView(this).apply {
-            text = "Medifo Assistant"
+            text = "Supplifo Assistant"
             textSize = 21f
             setTextColor(Color.BLACK)
             setTypeface(null, Typeface.BOLD)
@@ -758,7 +758,7 @@ class MedifoOverlayService : Service() {
                     this,
                     android.content.ComponentName(
                         this,
-                        MedifoTileService::class.java
+                        SupplifoTileService::class.java
                     )
                 )
         }
