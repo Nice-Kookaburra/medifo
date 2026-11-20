@@ -12,7 +12,7 @@ from .marketing import render_marketing
 log = logging.getLogger(__name__)
 
 
-MAX_INPUT_CHARS = 1000  # the same limit as MAX_CHARS in guardrails/input_guardrail.py
+MAX_INPUT_CHARS = 4000  # the same limit as MAX_CHARS in guardrails/input_guardrail.py
 
 _pipeline = None
 _lock = threading.Lock()

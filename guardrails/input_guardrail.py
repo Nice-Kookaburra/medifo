@@ -14,7 +14,7 @@ load_dotenv()
 # --- Config ---
 
 MODEL = os.environ.get("COMP3110_MODEL", "scx-gpt-oss-120b")
-MAX_CHARS = 2000
+MAX_CHARS = 4000
 
 client = OpenAI(
     base_url=os.environ["COMP3110_MODEL_BASE_URL"],

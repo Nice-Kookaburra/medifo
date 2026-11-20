@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import '../services/api_service.dart';
@@ -18,30 +19,43 @@ class SharedReelScreen extends StatefulWidget {
 class _SharedReelScreenState
     extends State<SharedReelScreen> {
   bool isLoading = true;
-  String? transcript;
+  String? answer;
   String? error;
+  bool hasAnswer = false;
 
   @override
   void initState() {
     super.initState();
-    _transcribe();
+    _analyze();
   }
 
-  Future<void> _transcribe() async {
+  Future<void> _analyze() async {
     setState(() {
       isLoading = true;
+      answer = null;
       error = null;
+      hasAnswer = false;
     });
 
     try {
-      final result = await ApiService.transcribeReel(
+      final result = await ApiService.analyzeReel(
         widget.reelUrl,
       );
 
       if (!mounted) return;
 
+      final analysis =
+          result['analysis'] as Map<String, dynamic>;
+
+      final success = analysis['ok'] == true;
+
       setState(() {
-        transcript = result['transcript'] as String?;
+        hasAnswer = success;
+        answer = success
+            ? (analysis['answer']?.toString() ??
+                'No answer was returned.')
+            : (analysis['message']?.toString() ??
+                'There is not enough evidence to answer.');
         isLoading = false;
       });
     } catch (e) {
@@ -83,7 +97,7 @@ class _SharedReelScreenState
               const SizedBox(height: 12),
               const Center(
                 child: Text(
-                  'Retrieving and transcribing Reel...',
+                  'Checking Reel claims against evidence...',
                 ),
               ),
             ],
@@ -97,15 +111,17 @@ class _SharedReelScreenState
               ),
               const SizedBox(height: 12),
               ElevatedButton(
-                onPressed: _transcribe,
+                onPressed: _analyze,
                 child: const Text('Retry'),
               ),
             ],
 
-            if (transcript != null) ...[
-              const Text(
-                'Transcript',
-                style: TextStyle(
+            if (answer != null) ...[
+              Text(
+                hasAnswer
+                    ? 'Medifo Evidence Results'
+                    : 'Evidence Unavailable',
+                style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
@@ -113,7 +129,7 @@ class _SharedReelScreenState
               const SizedBox(height: 12),
               Expanded(
                 child: SingleChildScrollView(
-                  child: SelectableText(transcript!),
+                  child: SelectableText(answer!),
                 ),
               ),
             ],

@@ -53,4 +53,27 @@ class ApiService {
     return data;
   }
 
+
+  static Future<Map<String, dynamic>> analyzeReel(
+    String url,
+  ) async {
+    final response = await http.post(
+      Uri.parse('$baseUrl/reel/analyze'),
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: jsonEncode({'url': url}),
+    ).timeout(const Duration(minutes: 5));
+
+    final data = jsonDecode(response.body)
+        as Map<String, dynamic>;
+
+    if (response.statusCode != 200) {
+      throw Exception(
+        data['detail'] ?? 'Unable to analyse Reel.',
+      );
+    }
+
+    return data;
+  }
 }

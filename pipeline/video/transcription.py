@@ -8,7 +8,7 @@ import whisper
 @lru_cache(maxsize=1)
 def get_whisper_model():
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    return whisper.load_model("small", device=device)
+    return whisper.load_model("medium", device=device)
 
 
 def transcribe_video(video_path: str) -> dict:
