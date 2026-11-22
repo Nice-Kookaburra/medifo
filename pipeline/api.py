@@ -12,7 +12,7 @@ from .marketing import render_marketing
 log = logging.getLogger(__name__)
 
 
-MAX_INPUT_CHARS = 1000  # the same limit as MAX_CHARS in guardrails/input_guardrail.py
+MAX_INPUT_CHARS = 4000  # the same limit as MAX_CHARS in guardrails/input_guardrail.py
 
 _pipeline = None
 _lock = threading.Lock()
@@ -33,6 +33,16 @@ def _check_input(text):
     # Imported lazily: the guardrail reads env vars and loads Presidio on import.
     from guardrails.input_guardrail import check_input
     return check_input(text)
+
+
+def warm_up():
+    """Load the slow parts once at app start, so the first question is not slow.
+
+    No LLM calls: this loads the guardrail (Presidio), the pipeline (documents,
+    keyword index, vector index) and the embedding model weights.
+    """
+    from guardrails.input_guardrail import check_input  # noqa: F401  (loads Presidio)
+    get_pipeline().retriever.embed("warm up")  # loads the embedding model weights
 
 
 # ---------- user-facing messages ----------

@@ -1,5 +1,9 @@
-import re
+import argparse
 import json
+import re
+from pathlib import Path
+
+DATA_DIR = Path(__file__).resolve().parent
 
 SUPPORTED_SUPPLEMENTS = {
     # Vitamins
@@ -230,11 +234,15 @@ def extract_topics(title, text):
     return sorted(topics)
 
 def main():
-    input_file = "nih_supplements_cleaned.json"
-    output_file = "nih_supplements_retopic.json"
+    parser = argparse.ArgumentParser(description="Reassign supplement topics in a cleaned NIH dataset.")
+    parser.add_argument("--input", type=Path, default=DATA_DIR / "nih_supplements_cleaned.json")
+    parser.add_argument("--output", type=Path, default=DATA_DIR / "nih_supplements_retopic.json")
+    args = parser.parse_args()
+    if args.input.resolve() == args.output.resolve():
+        parser.error("Input and output paths must differ.")
 
     # Load the existing dataset
-    with open(input_file, "r", encoding="utf-8") as f:
+    with args.input.open(encoding="utf-8") as f:
         documents = json.load(f)
 
     title_count = 0
@@ -261,14 +269,15 @@ def main():
         document["topic"] = topics
 
     # Save the updated dataset
-    with open(output_file, "w", encoding="utf-8") as f:
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("w", encoding="utf-8") as f:
         json.dump(documents, f, indent=2, ensure_ascii=False)
 
     print(f"Total documents: {len(documents)}")
     print(f"Topics found in title: {title_count}")
     print(f"Topics found in text: {text_count}")
     print(f"No topics found: {no_topic_count}")
-    print(f"Saved to: {output_file}")
+    print(f"Saved to: {args.output}")
 
 if __name__ == "__main__":
     main()

@@ -47,7 +47,7 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 const Text(
-                  'Medifo',
+                  'Supplifo',
                   style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
@@ -139,7 +139,7 @@ class HomeScreen extends StatelessWidget {
                   Icons.smart_toy_outlined,
                   color: Theme.of(context).colorScheme.primary,
                 ),
-                title: const Text('Floating Medifo Assistant'),
+                title: const Text('Floating Supplifo Assistant'),
                 subtitle: const Text(
                   'Check health claims while using other apps.',
                 ),

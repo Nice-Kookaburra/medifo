@@ -1,5 +1,6 @@
 """Batch evaluation and summary statistics."""
 import json
+import subprocess
 import time
 from statistics import mean
 
@@ -34,19 +35,44 @@ def summarise(questions, results):
     return rows, summary
 
 
-def save_run(path, questions, results):
+def run_settings(options, questions_file=None):
+    """How this run was made. It is saved inside the run file so the run can be repeated."""
+    def git(*args):
+        try:
+            return subprocess.run(["git", *args], cwd=config.PROJECT_ROOT, capture_output=True,
+                                  text=True, timeout=10).stdout.strip()
+        except Exception:
+            return None
+    return {
+        "date": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "llm_model": config.LLM_MODEL,
+        "check_model": config.CHECK_MODEL,
+        "embedding_model": config.EMBEDDING_MODEL,
+        "smog_target": config.SMOG_TARGET,
+        "smog_ceiling": config.SMOG_CEILING,
+        "pipeline_options": options,
+        "questions_file": str(questions_file) if questions_file else None,
+        "git_commit": git("rev-parse", "--short", "HEAD"),
+        "git_has_uncommitted_changes": bool(git("status", "--porcelain")),
+    }
+
+
+def save_run(path, questions, results, settings=None):
     """Write everything finished so far, so a crash never loses paid results."""
     rows, summary = summarise(questions[:len(results)], results)
     # retrieved_results hold bulky raw Chroma-shaped dicts; keep the compact record.
     slim = [{k: v for k, v in r.items() if k not in ("retrieved_results", "results")} for r in results]
-    path.write_text(json.dumps({"summary": summary, "rows": rows, "results": slim},
-                               indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    payload = {"summary": summary, "rows": rows, "results": slim}
+    if settings is not None:
+        payload = {"settings": settings, **payload}
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     return summary
 
 
-def run_evaluation(pipeline, questions, out_dir=config.OUTPUT_DIR, **kwargs):
+def run_evaluation(pipeline, questions, out_dir=config.OUTPUT_DIR, questions_file=None, **kwargs):
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"eval-{time.strftime('%Y%m%d-%H%M%S')}.json"
+    settings = run_settings(kwargs, questions_file)
     results = []
     for i, q in enumerate(questions, 1):
         print(f"[{i}/{len(questions)}] {q}", flush=True)
@@ -57,8 +83,8 @@ def run_evaluation(pipeline, questions, out_dir=config.OUTPUT_DIR, **kwargs):
         results.append(r)
         smog = r["readability"]["grade"]
         print(f"    {r['status']}  SMOG={smog:.2f}" if r["released"] and smog else f"    {r['status']}", flush=True)
-        save_run(path, questions, results)  # saved after every question
-    summary = save_run(path, questions, results)
+        save_run(path, questions, results, settings)  # saved after every question
+    summary = save_run(path, questions, results, settings)
     return summary, path
 
 
