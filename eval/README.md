@@ -119,8 +119,8 @@ To regenerate every run instead, set `COMP3110_MODEL_BASE_URL` and `COMP3110_API
 `RUN_LIVE = True` in the first code cell. It takes about 30 minutes.
 
 **Models.** The code defaults to the course gateway names: writer `aws-nova-pro-v1`, and `scx-gpt-oss-120b`
-for the safety check, guardrail and judge. Override them with `MEDIFO_LLM_MODEL`, `MEDIFO_CHECK_MODEL`,
-`COMP3110_MODEL` (guardrail) and `MEDIFO_JUDGE_MODEL`. 
+for the safety check, guardrail and judge. Override them with `SUPPLIFO_LLM_MODEL`, `SUPPLIFO_CHECK_MODEL`,
+`COMP3110_MODEL` (guardrail) and `SUPPLIFO_JUDGE_MODEL`. 
 
 ## Saved runs (`runs/`)
 

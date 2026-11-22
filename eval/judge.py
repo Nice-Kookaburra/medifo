@@ -17,7 +17,7 @@ from pipeline.llm import client
 
 from .answers import RUNS, load_all
 
-JUDGE_MODEL = os.environ.get("MEDIFO_JUDGE_MODEL", config.CHECK_MODEL)  # scx-gpt-oss-120b by default
+JUDGE_MODEL = os.environ.get("SUPPLIFO_JUDGE_MODEL", config.CHECK_MODEL)  # scx-gpt-oss-120b by default
 OUT = RUNS / "judge.json"
 
 VERDICTS = ("SUPPORTED", "REFUTED", "NOT_ENOUGH_INFO", "NO_ANSWER")

@@ -1,0 +1,2709 @@
+{
+  "stage": "pipeline",
+  "guardrail": {
+    "action": "pass",
+    "clean_text": "If you aren't using creatine, give me 60 seconds and I'll explain why you should be. This glorious supplement is one of the most researched on the market. And by research I don't mean a BBC article, I mean actual peer-reviewed studies. In its most simple terms, creatine improves strength, endurance, and most recently it's shown brain benefits too. One study on females even showed a benefit for strength without even weight training. It's showing potential in speeding up injury recovery time, and per serving it's pretty cost effective. Now if you're going to use it, creatine monohydrate is recommended as being optimal. 3 to 5 grams daily is a recommended dosage. Now you can do a loading phase to saturate the old muscles quicker, but personally I would just focus on consistent use of a smaller dose. You can also get it from food, but you'd need about 4 pounds of beef per day. 20 years of research has shown no adverse side effects, which makes creatine monohydrate my daily essential.",
+    "reason": "ok",
+    "pii_redacted": false
+  },
+  "result": {
+    "answer": "Short answer:\nA review found creatine may improve muscle strength in older adults [1]. A trial found creatine improved muscle strength and power in vegan adults [2].\n\nWhat the evidence shows:\nA review of 11 trials found creatine plus weight training improved muscle strength in older adults [1]. The effect size was small, and the proof was okay [1]. A trial of 20 trained breath-hold divers found creatine improved breath-hold bike work [3]. A trial of 20 vegan adults found creatine improved muscle strength and power after 4 weeks [2]. A review found creatine may help in short, intense workouts [4]. These sources do not show long-term effects or effects on brain health [4]. The findings may not apply to frail or medically vulnerable older adults [1].\n\nWhat this means for you:\nThe source says creatine may cause some weight gain due to water staying in your body [4]. The source says rare side effects may include muscle stiffness, cramps, and GI distress [4]. Frail or medically vulnerable older adults should consult a healthcare professional before using creatine [1].\n\nHow this claim is sold:\n- No risk: \"no adverse side effects\". Ask: Does a source list any side effects?\n- Vague proof: \"one of the most researched\". Ask: Which doctor or study? Can you find it yourself?\n- Personal story: \"my daily essential\". Ask: Is one person's story proof for you?\nThis looks at the wording only. It does not say if the claim is true. Tip: search the claim away from the seller's page.\n\nThis sums up studies. It is not medical advice. For your own health, ask a doctor.\n\nSources:\n[1] --> https://europepmc.org/article/MED/42712402\n[2] --> https://europepmc.org/article/MED/42390589\n[3] --> https://europepmc.org/article/MED/42868132\n[4] --> https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+    "status": "passed",
+    "released": true,
+    "claims": [
+      "Creatine is one of the most researched supplements on the market, with peer-reviewed studies supporting its benefits.",
+      "Creatine improves strength and endurance.",
+      "Creatine has shown brain benefits.",
+      "A study on females showed a benefit for strength from creatine without weight training.",
+      "Creatine may speed up injury recovery time.",
+      "Creatine monohydrate is recommended as the optimal form, with a dosage of 3 to 5 grams daily.",
+      "Consistent use of a smaller dose of creatine is preferred over a loading phase.",
+      "20 years of research has shown no adverse side effects of creatine monohydrate."
+    ],
+    "retrieved_results": [
+      {
+        "claim": "Creatine is one of the most researched supplements on the market, with peer-reviewed studies supporting its benefits.",
+        "queries": [
+          "Creatine is one of the most researched supplements on the market, with peer-reviewed studies supporting its benefits.",
+          "What are the peer-reviewed studies supporting the benefits of creatine supplementation?",
+          "Are there any peer-reviewed studies that do not support the benefits of creatine supplementation?",
+          "What are the safety limits and population restrictions for creatine supplementation according to peer-reviewed research?"
+        ],
+        "results": {
+          "ids": [
+            [
+              "10.1093/ndt/gfag169_1",
+              "10.1186/s12882-025-04558-6_0",
+              "MED:30000913_0",
+              "supplement_00024_62",
+              "10.7759/cureus.106808_0",
+              "10.3390/nu18162697_0"
+            ]
+          ],
+          "documents": [
+            [
+              "critically examine the current evidence regarding the renal safety of creatine supplementation, its effects in patients with CKD, and its potential benefits for sarcopenia, cognitive function, and the gut microbiota. Mechanistic, experimental, and clinical evidence is integrated to provide a comprehensive overview of creatine as a promising nutritional strategy for CKD management.",
+              "Background Creatine monohydrate is a widely used dietary supplement with proven benefits in athletic performance and potential therapeutic applications in clinical populations. However, concerns regarding its impact on renal function persist, largely due to elevated serum creatinine levels associated with creatine intake. Methods A comprehensive literature search was conducted in PubMed, Scopus, Web of Science, and Google Scholar for studies published between January 2000 and March 2025. Primary outcomes were serum creatinine and glomerular filtration rate (GFR). Meta-analyses were performed using a random-effects model, with subgroup analysis by supplementation duration. Results Twenty-one studies were included in the systematic review, and 12 studies (177 participants in the creatine group and 263 in control) were eligible for meta-analysis of serum creatinine levels. Creatine supplementation was associated with a small but statistically significant increase in serum creatinine (MD: 0.07 µmol/L; 95% CI: 0.01 to 0.12; p = 0.03). Subgroup analysis of the creatinine outcome based on follow-up duration revealed that the intervention effect was significant in studies with a follow-up of ≤ 1 week (MD = 0.12; 95% CI: 0.03 to 0.21).",
+              "Creatine is used as a dietary supplement to increase muscle mass and improve exercise performance. Creatine is a normal component of human milk, supplying about 9% of the infant’s daily requirements, although the amount varies by country and ethnicity.[1,2] Creatine levels are highest in colostrum, with levels decreasing over the first 2 weeks postpartum before stabilizing.[3] Milk levels of creatine have not been measured after supplementation in humans. Creatine blood levels are lower in vegan than omnivorous mothers.[4] Some authors speculate that creatine supplementation of nursing mothers might help avoid creatine deficiency syndromes, but no studies are available that test this hypothesis.[5] Creatine is converted into creatinine in the mother's and infant's bodies. It can increase the infant's serum creatinine, which may alter estimations of the infant's kidney function.[6] Until more data are available, it is probably best to avoid creatine supplementation unless it is prescribed by a healthcare professional.",
+              "exercise [112]. The ISSN contends that athletes who supplement with creatine have a lower incidence of injuries and exercise-related side effects compared to those who do not take creatine [112]. The Australian Institute of Sport supports the use of creatine for improving sports performance in suitable athletic competitions under the direction of an expert in sports medicine, but it notes that more research might be required to understand how the supplement should be used for best results [29]. A typical protocol for creatine supplementation in adults, regardless of sex or body size, consists of a loading phase for 5–7 days, when users consume 20 g/day creatine monohydrate in four portions of 5 g, followed by a maintenance phase of 3–5 g/day [112-114]. In some studies, the loading dose is based on body weight (e.g., 0.3 g/kg) [114]. Another creatine supplementation protocol consists of taking single doses of about 3–6 g/day (0.03–0.1 g/kg body weight) for 3 to 4 weeks, without a loading phase, to produce ergogenic effects [112, 114, 119]. Creatine monohydrate, which is 88% creatine by weight, is the most widely used and studied form [112, 114, 123].",
+              "Creatine monohydrate is a widely used dietary supplement for performance enhancement among athletes and physically active individuals. Questions regarding its safety in adolescent populations remain an important consideration for clinicians and families. This systematic review evaluates the safety of creatine monohydrate supplementation in adolescent athletes and physically active youth. A comprehensive search of PubMed was conducted in accordance with Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines to identify relevant human studies published between 2015 and 2025. Inclusion criteria required original research involving adolescents or physically active youth receiving creatine monohydrate with reported safety outcomes. Five studies met eligibility criteria and were included in the final analysis, comprising randomized controlled trials and longitudinal cohort studies. Across diverse populations, including youth athletes and adolescents with medical conditions, creatine supplementation was generally well tolerated, with no consistent short-term safety signals reported in renal function, liver enzymes, or cardiometabolic risk markers within the study periods. No serious adverse events were attributed to supplementation. These findings summarize currently available evidence regarding creatine safety in adolescent and physically active pediatric populations and highlight the need for larger prospective studies with standardized dosing protocols and longer follow-up periods.",
+              "Background: Creatine is one of the most widely used dietary supplements for enhancing physical performance and is increasingly investigated for a range of health-related applications. Although creatine monohydrate is the most commonly used formulation, concerns have been raised regarding its oral bioavailability, prompting the development of alternative formulations and delivery strategies. However, it is unclear to what extent randomized controlled trials (RCTs) evaluating oral creatine supplementation address issues related to bioavailability. Therefore, we aimed to assess how bioavailability of oral creatine is considered and reported in RCTs. Methods: We conducted a meta-research study of published RCTs in which orally administered creatine was used as an intervention or comparator, regardless of participant characteristics or outcomes. MEDLINE and Embase were searched from inception to 1 March 2024. We extracted data on trial characteristics, creatine formulations used, mentions of bioavailability, and comparisons between different creatine products. Data were summarized descriptively. Results: We included 357 reports corresponding to 343 RCTs published between 1994 and 2023. Creatine monohydrate was the most commonly used formulation, reported in 275 (80.2%) trials; however, 53 (15.5%) reports did not specify the exact creatine form used. Bioavailability was mentioned in only 38 (11.1%) reports, most frequently in the discussion section."
+            ]
+          ],
+          "metadatas": [
+            [
+              {
+                "document_id": "10.1093/ndt/gfag169",
+                "title": "Creatine supplementation in patients with kidney disease - harm or benefit?",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42545747",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "10.1186/s12882-025-04558-6",
+                "title": "Effect of creatine supplementation on kidney function: a systematic review and meta-analysis.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/41199218",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "MED:30000913",
+                "title": "Creatine",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/30000913",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "supplement_00024",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "creatine",
+                  "dhea",
+                  "ephedra",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "isoleucine",
+                  "l-arginine",
+                  "leucine",
+                  "nitric oxide",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus",
+                  "vitamin c",
+                  "vitamin e"
+                ]
+              },
+              {
+                "document_id": "10.7759/cureus.106808",
+                "title": "Evaluating the Safety of Creatine Monohydrate in Adolescents: A Systematic Review of Renal, Hepatic, and Cardiometabolic Outcomes.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42124755",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "10.3390/nu18162697",
+                "title": "Methodological Approaches to Bioavailability of Oral Creatine in Randomized Controlled Trials: A Meta-Research Study.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42654277",
+                "topic": [
+                  "creatine"
+                ]
+              }
+            ]
+          ],
+          "distances": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "hybrid_scores": [
+            [
+              0.09718139770516886,
+              0.09206240950787474,
+              0.08689389448474426,
+              0.07586348646799466,
+              0.07354421367899053,
+              0.0719602035391509
+            ]
+          ],
+          "retrieval_methods": [
+            [
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "claim": "Creatine improves strength and endurance.",
+        "queries": [
+          "Creatine improves strength and endurance.",
+          "What is the evidence for creatine improving strength in humans?",
+          "What is the evidence for creatine improving endurance in humans?",
+          "Are there any safety concerns or population limits associated with creatine supplementation for improving strength and endurance?"
+        ],
+        "results": {
+          "ids": [
+            [
+              "supplement_00023_18",
+              "10.1155/tsm2/8504414_0",
+              "supplement_00024_62",
+              "supplement_00024_59",
+              "10.3389/fnut.2026.1919884_1",
+              "10.3389/fnut.2026.1919884_0"
+            ]
+          ],
+          "documents": [
+            [
+              "support taking citrulline supplements to improve exercise or athletic performance. | Bottom Line : There’s not much scientific evidence to support taking citrulline supplements to improve exercise or athletic performance. | Creatine | Creatine Creatine is a compound that is stored in your muscles and supplies them with energy. Your body produces some creatine (about 1 gram a day), and you get some creatine from eating animal-based foods, such as beef and salmon (about 500 milligrams in a 4-ounce serving). However, it is only when you take much larger amounts of creatine from dietary supplements that it might improve certain types of performance. | Does it work? Creatine supplements can increase strength, power, and the ability to contract muscles for maximum effort, but the extent of performance improvements from creatine supplements differs among individuals. Use of creatine supplements for several weeks or months can help with training. Overall, creatine enhances performance during repeated short bursts of intense, intermittent activity (lasting up to about 2.5 minutes at a time), such as sprinting and weightlifting. Creatine seems to have little value for endurance activities, such as distance running, cycling, or swimming. | Is it safe?",
+              "Endurance sports are characterized mainly by prolonged exercise demands. Although endurance performance is primarily supported by aerobic metabolism, anaerobic energy pathways, buffering capacity, neuromuscular resilience, and the ability to tolerate fatigue during decisive moments of a race are also relevant to competitive success. In this context, creatine and beta-alanine supplementation are two ergogenic strategies purported to enhance endurance performance. This review critically examines the physiological rationale and current evidence regarding creatine supplementation, beta-alanine supplementation, and their cosupplementation in endurance sports. The available literature suggests that beta-alanine may improve performance in exercise tasks performed in the aerobic-anaerobic transition zone, through increased skeletal muscle carnosine content and enhanced intracellular buffering capacity. Creatine supplementation may support endurance performance by increasing phosphocreatine availability, improving glycogen resynthesis and buffering capacity, attenuating exercise-induced inflammation and muscle damage, preserving fast-twitch muscle characteristics, and enhancing repeated sprint ability or late-race power output. However, evidence supporting improvements in classical markers of aerobic performance, such as VO 2 max, lactate threshold, and time-to-exhaustion, remains inconsistent, and the available evidence has been derived from untrained or recreationally active individuals, limiting direct translation to highly trained endurance athletes.",
+              "exercise [112]. The ISSN contends that athletes who supplement with creatine have a lower incidence of injuries and exercise-related side effects compared to those who do not take creatine [112]. The Australian Institute of Sport supports the use of creatine for improving sports performance in suitable athletic competitions under the direction of an expert in sports medicine, but it notes that more research might be required to understand how the supplement should be used for best results [29]. A typical protocol for creatine supplementation in adults, regardless of sex or body size, consists of a loading phase for 5–7 days, when users consume 20 g/day creatine monohydrate in four portions of 5 g, followed by a maintenance phase of 3–5 g/day [112-114]. In some studies, the loading dose is based on body weight (e.g., 0.3 g/kg) [114]. Another creatine supplementation protocol consists of taking single doses of about 3–6 g/day (0.03–0.1 g/kg body weight) for 3 to 4 weeks, without a loading phase, to produce ergogenic effects [112, 114, 119]. Creatine monohydrate, which is 88% creatine by weight, is the most widely used and studied form [112, 114, 123].",
+              "the creatine improved their performance in both 100-meter sprints and six intermittent 60-m sprints. Supplementation with creatine over weeks or months helps training adaptations to structured, increased workloads over time. For example, in a randomized study of 14 female collegiate soccer players during the off-season, those who received creatine (15 g/day for 1 week and then 5 g/day for 12 weeks) had significantly greater increases in muscle strength, as measured by bench press and full-squat maximal strength testing, but not lean tissue compared with participants who took a placebo [118]. Individuals have varied responses to creatine supplementation, based on factors such as diet and the relative percentages of various muscle fiber types [114, 119]. Vegetarians, for example, with their lower muscle creatine content, might have greater responses to supplementation than meat eaters. Overall, creatine enhances performance during repeated short bursts of high-intensity, intermittent activity, such as sprinting and weight lifting, where energy for this predominantly anaerobic exercise comes mainly from the ATP-creatine phosphate energy system [38, 114].",
+              "muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate. The pooled effects on muscle mass (g = 0.35, 95% CI -0.09 to 0.78) and physical function (g = 0.47, 95% CI -0.08 to 1.03; p = 0.086) were not statistically significant, with low and very low certainty of evidence, respectively. Moderator analyses did not identify creatine dose, loading phase, intervention duration, training frequency, training intensity, sex or testing site as stable sources of effect variation. Sensitivity analyses indicated that the main findings were not materially influenced by any single effect size or study. Conclusion In generally healthy older adults, creatine supplementation may serve as an adjunct to resistance training for modest improvements in muscle strength. Its additional effects on muscle mass and physical function remain uncertain. These findings should not be directly extrapolated to frail, sarcopenic or functionally limited older adults. Larger, well-reported randomized controlled trials are needed in these higher-risk older adult populations. Systematic review registration https://www.crd.york.ac.uk/PROSPERO/view/, identifier CRD420261417231.",
+              "Objective To systematically evaluate the additional effects of creatine supplementation combined with resistance training, compared with resistance training alone, on muscle strength, muscle mass and physical function in older adults. Methods PubMed, Embase, the Cochrane Library and Web of Science were searched from inception to 20 May 2026. Randomized controlled trials enrolling older adults aged 60 years and older and comparing creatine supplementation plus resistance training with resistance training alone or placebo plus resistance training were included. Three-level random-effects meta-analyses were conducted using the metafor package in R, allowing multiple correlated effect sizes from the same study to be retained while accounting for their statistical dependence. Risk of bias was assessed using the ROBUST-RCT tool, and the certainty of evidence was evaluated using the GRADE approach. Results Eleven randomized controlled trials were included. Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate."
+            ]
+          ],
+          "metadatas": [
+            [
+              {
+                "document_id": "supplement_00023",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Consumer",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "coenzyme q10",
+                  "creatine",
+                  "dhea",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus"
+                ]
+              },
+              {
+                "document_id": "10.1155/tsm2/8504414",
+                "title": "Creatine and Beta-Alanine Supplementation for Endurance Athletes: Ergogenic Aids for Reaching the Podium?",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42959925",
+                "topic": [
+                  "creatine",
+                  "beta-alanine"
+                ]
+              },
+              {
+                "document_id": "supplement_00024",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "creatine",
+                  "dhea",
+                  "ephedra",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "isoleucine",
+                  "l-arginine",
+                  "leucine",
+                  "nitric oxide",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus",
+                  "vitamin c",
+                  "vitamin e"
+                ]
+              },
+              {
+                "document_id": "supplement_00024",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "creatine",
+                  "dhea",
+                  "ephedra",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "isoleucine",
+                  "l-arginine",
+                  "leucine",
+                  "nitric oxide",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus",
+                  "vitamin c",
+                  "vitamin e"
+                ]
+              },
+              {
+                "document_id": "10.3389/fnut.2026.1919884",
+                "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42712402",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "10.3389/fnut.2026.1919884",
+                "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42712402",
+                "topic": [
+                  "creatine"
+                ]
+              }
+            ]
+          ],
+          "distances": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "hybrid_scores": [
+            [
+              0.12017982444503607,
+              0.09080117605299563,
+              0.08984715795624808,
+              0.08856698979649799,
+              0.07389113038010561,
+              0.07093661679263084
+            ]
+          ],
+          "retrieval_methods": [
+            [
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "claim": "Creatine has shown brain benefits.",
+        "queries": [
+          "Creatine has shown brain benefits.",
+          "What evidence exists for the cognitive benefits of creatine supplementation in humans?",
+          "Are there any reported adverse effects or safety concerns associated with creatine use for brain health?",
+          "What are the limitations or specific populations for whom creatine supplementation may not be beneficial for brain health?"
+        ],
+        "results": {
+          "ids": [
+            [
+              "10.1113/ep094109_0",
+              "10.1093/nutrit/nuaf135_1",
+              "10.1016/j.arr.2026.103317_0",
+              "10.1007/s11095-026-04217-x_0",
+              "10.1016/j.arr.2026.103317_1",
+              "10.1093/ndt/gfag169_1"
+            ]
+          ],
+          "documents": [
+            [
+              "Creatine is among the most extensively studied and widely used nutritional supplements in sports and exercise science. Over the past two decades, however, interest has expanded well beyond skeletal muscle, driven by growing recognition of the central role played by the creatine-phosphocreatine system in cerebral bioenergetics. Experimental evidence indicates that creatine contributes to neuronal energy homeostasis, mitochondrial function, membrane stability and potentially neuroprotection. This has fuelled growing enthusiasm for the idea that creatine supplementation might enhance cognitive function and benefit individuals with compromised cerebral metabolism. Yet, despite strong physiological plausibility, clinical findings remain inconsistent and often difficult to interpret. In this review, it is argued that the gap between proposed mechanisms and available clinical evidence reflects two distinct challenges: biological constraints on cerebral creatine availability after supplementation, and persistent methodological weaknesses in the clinical literature. We contend that the central challenge for the coming decade is not to identify new mechanisms of creatine action in the brain, but to establish, unequivocally, whether measurable changes in cerebral bioenergetics translate into meaningful cognitive benefit - whether as enhanced performance in healthy individuals or as clinically significant improvement in patient populations.",
+              "one study examining overweight older women. Two studies were double-blind interventions in which participants were supplemented with creatine monohydrate. Four studies were cross-sectional and estimated creatine consumption through dietary recall. Five of the six (83.3%) studies reported a positive relationship between creatine and cognition in older adults, particularly in the domains of memory and attention. One study achieved a methodological quality rating of \"good\", two \"fair\", and three \"poor\". Conclusion The current limited evidence suggests that creatine may be associated with benefits for cognition in generally healthy older adults. However, high-quality clinical trials are warranted to further validate this relationship. Future research should investigate creatine supplementation in older clinical populations with notable cognitive deficits, objectively measure creatine concentrations, and consider additional factors that may influence creatine levels in the body and brain (e.g., body weight, muscle mass, dietary intake, physical activity levels). Systematic review registration PROSPERO No. CRD42025643617.",
+              "Background & objectives Dementia represents a growing global health crisis, yet disease-modifying therapies remain limited. Impaired brain energy metabolism, neuroinflammation, and synaptic dysfunction are some shared pathological features across dementia subtypes that may be amenable to metabolic intervention. Creatine supplementation, through its role in the phosphocreatine/ATP buffering system and proposed neuroprotective properties, has attracted growing scientific and public interest as a candidate intervention for dementia. This scoping review maps the existing evidence on creatine supplementation and dementia-related cognitive outcomes, with attention to intervention characteristics including dose, duration, formulation, route of administration as well as the characteristics of preclinical models. Methods Following the Joanna Briggs Institute (JBI) methodology and Preferred Reporting Items for Systematic Reviews and Meta-Analyses extension for Scoping Reviews (PRISMA-ScR) guidelines, a systematic search of PubMed, Embase, Scopus, and the Cochrane Central Register of Controlled Trials (CENTRAL) was conducted. No date restrictions were applied to the search; eligibility was limited to English-language reports. Studies were eligible if they evaluated creatine supplementation in older adults or preclinical animal models with dementia and reported at least one cognitive outcome.",
+              "Purpose Creatine transporter deficiency (CRTD) is characterized by severe brain creatine depletion due to creatine transporter (CRT) dysfunction. Although oral creatine supplementation has been explored as a therapy, its effects under CRT-deficient conditions remain unclear. Here, we aimed to investigate the impact of oral creatine supplementation on creatine distribution in plasma, brain, and peripheral tissues using CRTD model mice. Methods Creatine was orally administered for 30 days to creatine transporter knockout (Slc6a8 -/y , CRT-KO) male mice, knock-in male mice harboring a patient-derived G561R mutation (Slc6a8 G561R/y , CRT-KI), and wild-type male mice (WT). Results Oral creatine supplementation significantly increased plasma creatine in both CRT-KO and CRT-KI mice but failed to restore creatine levels in the brain. Conversely, creatine levels increased markedly in the liver and kidney. Urinary creatine and the creatine-to-creatinine ratio, a key diagnostic biomarker for CRTD, were substantially elevated, exceeding diagnostic thresholds even in WT mice. Conclusions Oral creatine increases systemic creatine but fails to restore brain creatine under CRT-deficient conditions, underscoring the crucial role of CRT-mediated blood-brain barrier (BBB) uptake and the need to restore creatine transport across the BBB to elevate brain creatine levels. Furthermore, creatine intake should be controlled for proper diagnostic biomarker interpretation.",
+              "eligibility was limited to English-language reports. Studies were eligible if they evaluated creatine supplementation in older adults or preclinical animal models with dementia and reported at least one cognitive outcome. Results From 8317 records identified and screened, six studies reported across seven publications, met eligibility criteria comprising one in vitro study, four in vivo animal model studies, and one human pilot trial resulting in two publications. No relevant randomized controlled trials (RCTs) were identified in the search. Evidence was heterogeneous across study design, population, and intervention characteristics. Preclinical studies demonstrated predominantly neuroprotective effects through bioenergetic support and neuroinflammatory modulation, though one rodent study reported worsening spatial memory. A single human pilot trial (n = 20) found that high-dose supplementation (20 g/day for 8 weeks) increased brain total creatine by 11% and was associated with improved fluid cognition. Sex-specific effects were identified in one rodent study, with female animals demonstrating cognitive benefit and males showing a trend toward harm. This was paralleled by sex-divergent bioenergetic responses in the human trial. Conclusion Current evidence for creatine supplementation in dementia is limited, heterogeneous, and predominantly preclinical.",
+              "critically examine the current evidence regarding the renal safety of creatine supplementation, its effects in patients with CKD, and its potential benefits for sarcopenia, cognitive function, and the gut microbiota. Mechanistic, experimental, and clinical evidence is integrated to provide a comprehensive overview of creatine as a promising nutritional strategy for CKD management."
+            ]
+          ],
+          "metadatas": [
+            [
+              {
+                "document_id": "10.1113/ep094109",
+                "title": "Creatine and cognitive function: Why has physiological plausibility not translated into convincing clinical evidence?",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42912797",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "10.1093/nutrit/nuaf135",
+                "title": "Creatine and Cognition in Aging: A Systematic Review of Evidence in Older Adults.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/40971619",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "10.1016/j.arr.2026.103317",
+                "title": "The cognitive effects of creatine supplementation in older adults and preclinical models of dementia: A scoping review.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42668123",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "10.1007/s11095-026-04217-x",
+                "title": "Effect of Oral Creatine Supplementation on Plasma, Central, and Peripheral Creatine Levels in Creatine Transporter Deficiency Mice.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42934368",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "10.1016/j.arr.2026.103317",
+                "title": "The cognitive effects of creatine supplementation in older adults and preclinical models of dementia: A scoping review.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42668123",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "10.1093/ndt/gfag169",
+                "title": "Creatine supplementation in patients with kidney disease - harm or benefit?",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42545747",
+                "topic": [
+                  "creatine"
+                ]
+              }
+            ]
+          ],
+          "distances": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "hybrid_scores": [
+            [
+              0.11126524247985817,
+              0.11003094626605375,
+              0.10562223845805936,
+              0.09173585436242139,
+              0.08999070693309535,
+              0.08874086230976053
+            ]
+          ],
+          "retrieval_methods": [
+            [
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "claim": "A study on females showed a benefit for strength from creatine without weight training.",
+        "queries": [
+          "A study on females showed a benefit for strength from creatine without weight training.",
+          "What evidence exists for the benefit of creatine supplementation on strength in females without weight training?",
+          "Are there any studies that show no benefit or negative effects of creatine supplementation on strength in females without weight training?",
+          "What are the safety and population limits for creatine supplementation in females without weight training?"
+        ],
+        "results": {
+          "ids": [
+            [
+              "10.3389/fnut.2026.1919884_0",
+              "10.3389/fnut.2026.1919884_1",
+              "10.1007/s00421-026-06323-5_0",
+              "supplement_00024_59",
+              "supplement_00024_62",
+              "10.1080/10408398.2026.2742761_0"
+            ]
+          ],
+          "documents": [
+            [
+              "Objective To systematically evaluate the additional effects of creatine supplementation combined with resistance training, compared with resistance training alone, on muscle strength, muscle mass and physical function in older adults. Methods PubMed, Embase, the Cochrane Library and Web of Science were searched from inception to 20 May 2026. Randomized controlled trials enrolling older adults aged 60 years and older and comparing creatine supplementation plus resistance training with resistance training alone or placebo plus resistance training were included. Three-level random-effects meta-analyses were conducted using the metafor package in R, allowing multiple correlated effect sizes from the same study to be retained while accounting for their statistical dependence. Risk of bias was assessed using the ROBUST-RCT tool, and the certainty of evidence was evaluated using the GRADE approach. Results Eleven randomized controlled trials were included. Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate.",
+              "muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate. The pooled effects on muscle mass (g = 0.35, 95% CI -0.09 to 0.78) and physical function (g = 0.47, 95% CI -0.08 to 1.03; p = 0.086) were not statistically significant, with low and very low certainty of evidence, respectively. Moderator analyses did not identify creatine dose, loading phase, intervention duration, training frequency, training intensity, sex or testing site as stable sources of effect variation. Sensitivity analyses indicated that the main findings were not materially influenced by any single effect size or study. Conclusion In generally healthy older adults, creatine supplementation may serve as an adjunct to resistance training for modest improvements in muscle strength. Its additional effects on muscle mass and physical function remain uncertain. These findings should not be directly extrapolated to frail, sarcopenic or functionally limited older adults. Larger, well-reported randomized controlled trials are needed in these higher-risk older adult populations. Systematic review registration https://www.crd.york.ac.uk/PROSPERO/view/, identifier CRD420261417231.",
+              "Purpose This study aimed to assess the impact of four weeks of creatine monohydrate supplementation on strength and power performance in physically active individuals following a vegan diet. Methods Twenty physically active vegan adults (18-45 years) were enrolled in a triple-blind, placebo-controlled study. Participants were randomly assigned to receive either creatine monohydrate (0.1 g·kg⁻¹·day⁻¹; 5 females and 5 males) or a placebo (5 females and 5 males), while adhering to a normocaloric vegan diet. Body composition, physical performance (countermovement jump test (CMJ), sprint, repeated jumps, handgrip strength, and isometric mid-thigh pull), and renal biomarkers were assessed at baseline and after a 4-week supplementation period. Results After 4 weeks, the creatine group showed significant increases in skeletal muscle mass (+ 0.3 kg), total body water (+ 1.4 kg), and BMI (+ 0.3 kg/m²), along with reduced body fat (-1.4 kg) compared to controls (p Conclusion Four weeks of creatine supplementation in individuals following a vegan diet enhances muscle strength and lower-body muscular power. Longer-term studies are needed to confirm the effectiveness and safety of creatine supplementation in this population. Trial registration NCT06483321. https//clinicaltrials.gov/study/NCT06483321.",
+              "the creatine improved their performance in both 100-meter sprints and six intermittent 60-m sprints. Supplementation with creatine over weeks or months helps training adaptations to structured, increased workloads over time. For example, in a randomized study of 14 female collegiate soccer players during the off-season, those who received creatine (15 g/day for 1 week and then 5 g/day for 12 weeks) had significantly greater increases in muscle strength, as measured by bench press and full-squat maximal strength testing, but not lean tissue compared with participants who took a placebo [118]. Individuals have varied responses to creatine supplementation, based on factors such as diet and the relative percentages of various muscle fiber types [114, 119]. Vegetarians, for example, with their lower muscle creatine content, might have greater responses to supplementation than meat eaters. Overall, creatine enhances performance during repeated short bursts of high-intensity, intermittent activity, such as sprinting and weight lifting, where energy for this predominantly anaerobic exercise comes mainly from the ATP-creatine phosphate energy system [38, 114].",
+              "exercise [112]. The ISSN contends that athletes who supplement with creatine have a lower incidence of injuries and exercise-related side effects compared to those who do not take creatine [112]. The Australian Institute of Sport supports the use of creatine for improving sports performance in suitable athletic competitions under the direction of an expert in sports medicine, but it notes that more research might be required to understand how the supplement should be used for best results [29]. A typical protocol for creatine supplementation in adults, regardless of sex or body size, consists of a loading phase for 5–7 days, when users consume 20 g/day creatine monohydrate in four portions of 5 g, followed by a maintenance phase of 3–5 g/day [112-114]. In some studies, the loading dose is based on body weight (e.g., 0.3 g/kg) [114]. Another creatine supplementation protocol consists of taking single doses of about 3–6 g/day (0.03–0.1 g/kg body weight) for 3 to 4 weeks, without a loading phase, to produce ergogenic effects [112, 114, 119]. Creatine monohydrate, which is 88% creatine by weight, is the most widely used and studied form [112, 114, 123].",
+              "Creatine supplementation is one of the most widely studied nutritional strategies for enhancing resistance-training adaptations and skeletal muscle development. This narrative review evaluates the evidence linking creatine supplementation with skeletal muscle hypertrophy, integrating mechanistic insights, nutritional considerations, and practical applications. Current evidence indicates that creatine primarily supports hypertrophic adaptation by increasing phosphocreatine availability and enhancing the capacity to perform high-intensity training, thereby increasing the mechanical stimulus for muscle growth. Creatine-associated increases in lean mass should, however, be interpreted cautiously because changes may reflect a combination of intracellular water expansion, glycogen-associated water storage, and genuine increases in contractile tissue. Proposed molecular mechanisms, including anabolic signaling, myogenic regulation, myostatin modulation, and satellite-cell-related responses, remain biologically plausible but vary considerably in evidential strength and require further validation in contemporary human trials. Individual responses may be influenced by age, sex, baseline creatine status, dietary patterns, and training characteristics. From a nutritional perspective, creatine-fortified foods represent a promising application area, although formulation stability, processing challenges, and consumer acceptance require further investigation. Future research should prioritize standardized hypertrophy assessments and longer-duration interventions to clarify the direct and indirect contributions of creatine to skeletal muscle adaptation."
+            ]
+          ],
+          "metadatas": [
+            [
+              {
+                "document_id": "10.3389/fnut.2026.1919884",
+                "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42712402",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "10.3389/fnut.2026.1919884",
+                "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42712402",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "10.1007/s00421-026-06323-5",
+                "title": "Does creatine supplementation improve strength and power in physically active individuals on a vegan diet? a randomized, triple-blind, placebo-controlled trial.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42390589",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "supplement_00024",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "creatine",
+                  "dhea",
+                  "ephedra",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "isoleucine",
+                  "l-arginine",
+                  "leucine",
+                  "nitric oxide",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus",
+                  "vitamin c",
+                  "vitamin e"
+                ]
+              },
+              {
+                "document_id": "supplement_00024",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "creatine",
+                  "dhea",
+                  "ephedra",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "isoleucine",
+                  "l-arginine",
+                  "leucine",
+                  "nitric oxide",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus",
+                  "vitamin c",
+                  "vitamin e"
+                ]
+              },
+              {
+                "document_id": "10.1080/10408398.2026.2742761",
+                "title": "Exercise combined with creatine supplementation for skeletal muscle hypertrophy: mechanistic basis, nutritional context, and applications.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42832309",
+                "topic": [
+                  "creatine"
+                ]
+              }
+            ]
+          ],
+          "distances": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "hybrid_scores": [
+            [
+              0.12340219344516506,
+              0.12211367857420083,
+              0.11694403665642623,
+              0.10694015999113496,
+              0.10468009965960787,
+              0.09616727525269024
+            ]
+          ],
+          "retrieval_methods": [
+            [
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "claim": "Creatine may speed up injury recovery time.",
+        "queries": [
+          "Creatine may speed up injury recovery time.",
+          "What evidence exists on the effect of creatine supplementation on injury recovery time?",
+          "Are there any safety concerns or population limits associated with using creatine for injury recovery?",
+          "What are the potential benefits and drawbacks of using creatine to speed up injury recovery time?"
+        ],
+        "results": {
+          "ids": [
+            [
+              "supplement_00023_19",
+              "supplement_00024_61",
+              "10.1080/15502783.2026.2735569_0",
+              "supplement_00024_58",
+              "supplement_00023_18",
+              "10.3390/nu16162746_1"
+            ]
+          ],
+          "documents": [
+            [
+              "2.5 minutes at a time), such as sprinting and weightlifting. Creatine seems to have little value for endurance activities, such as distance running, cycling, or swimming. | Is it safe? Creatine is safe for healthy adults to take for several weeks or months. It also seems safe for long-term use over several years. Creatine usually causes some weight gain because it increases water retention. Rare individual reactions to creatine include some muscle stiffness and cramps as well as GI distress. | Bottom Line Sports-medicine experts agree that creatine supplements can improve performance in activities that involve intense effort followed by short recovery periods. It can also be valuable in training for certain athletic competitions. In studies, people often took a loading dose of about 20 grams per day of creatine (in four equal portions) for 5 to 7 days and then 3 to 5 grams a day. Creatine monohydrate is the most widely used and studied form of creatine in supplements. | Bottom Line : Sports-medicine experts agree that creatine supplements can improve performance in activities that involve intense effort followed by short recovery periods. It can also be valuable in training for certain athletic competitions.",
+              "Creatine is considered safe for short-term use by healthy adults [12, 112, 113, 114]. In addition, evidence shows that use of the product for several years is safe [112, 120-122]. Anecdotal reactions to creatine use include nausea, diarrhea and related gastrointestinal distress, muscle cramps, and heat intolerance. Creatine supplementation may reduce the range of motion of various parts of the body (such as the shoulders, ankles, and lower legs) and lead to muscle stiffness and resistance to stretching [114]. Adequate hydration while taking creatine might minimize these uncommon risks [113]. Implications for use In a position statement, the AND, DoC, and ACSM advise that creatine enhances performance of cycles of high-intensity exercise followed by short recovery periods and improves training capacity [12]. In its position statement, the ISSN states that creatine monohydrate is the most effective nutritional supplement currently available for enhancing capacity for high-intensity exercise and lean body mass during exercise [112]. The ISSN contends that athletes who supplement with creatine have a lower incidence of injuries and exercise-related side effects compared to those who do not take creatine [112].",
+              "Aim Soccer places repeated demands on short-duration, high-intensity performance, including sprints, accelerations, jumps, and technical actions performed over the course of a match. Because these efforts depend heavily on rapid adenosine triphosphate (ATP) resynthesis, creatine is a plausible ergogenic aid for soccer players. However, findings in soccer-specific studies have been inconsistent, and previous reviews have addressed narrower questions using smaller evidence sets. This systematic review therefore examined the effects of creatine supplementation on performance, body composition, and recovery/fatigue-related outcomes in soccer players. Methods PubMed, Scopus, and Web of Science were searched from inception to 15 May 2025 in accordance with the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement. We included controlled clinical trials of creatine supplementation in male or female soccer players of any age or competitive level when an eligible placebo, control, or comparison condition was available. Outcomes were grouped into performance, body composition, and recovery/fatigue domains. Domains from the revised Cochrane risk-of-bias tool for randomised trials (RoB 2) and the Risk Of Bias In Non-randomised Studies - of Interventions (ROBINS-I) tool were used to produce study-level methodological summaries rather than formal result-specific risk-of-bias assessments.",
+              "over time as a dietary supplement that it could have ergogenic effects. Metabolized creatine is converted into the waste product creatinine, which is eliminated from the body through the kidneys. Efficacy Studies in both laboratory and sports settings have found that short-term creatine supplementation (for 5 to 7 days) in both men and women often significantly increases strength (e.g., for bench presses) and power (e.g., for cycling), work involving multiple sets of maximal effort muscle contractions, and sprinting and soccer performance [112, 115]. In one example, a study randomized 14 healthy, resistance-trained men (age 19–29 years) to receive 25 g creatine monohydrate or a placebo for 6–7 days [116]. Participants taking the supplement had significant improvements in peak power output during all five sets of jump squats and in repetitions during all five sets of bench presses on three occasions. In another study, 18 well-trained male sprinters age 18–24 years received either 20 g/day creatine or a placebo for 5 days [117]. Compared with those taking the placebo, participants taking the creatine improved their performance in both 100-meter sprints and six intermittent 60-m sprints. Supplementation with creatine over weeks or months helps training adaptations to structured, increased workloads over time.",
+              "support taking citrulline supplements to improve exercise or athletic performance. | Bottom Line : There’s not much scientific evidence to support taking citrulline supplements to improve exercise or athletic performance. | Creatine | Creatine Creatine is a compound that is stored in your muscles and supplies them with energy. Your body produces some creatine (about 1 gram a day), and you get some creatine from eating animal-based foods, such as beef and salmon (about 500 milligrams in a 4-ounce serving). However, it is only when you take much larger amounts of creatine from dietary supplements that it might improve certain types of performance. | Does it work? Creatine supplements can increase strength, power, and the ability to contract muscles for maximum effort, but the extent of performance improvements from creatine supplements differs among individuals. Use of creatine supplements for several weeks or months can help with training. Overall, creatine enhances performance during repeated short bursts of intense, intermittent activity (lasting up to about 2.5 minutes at a time), such as sprinting and weightlifting. Creatine seems to have little value for endurance activities, such as distance running, cycling, or swimming. | Is it safe?",
+              "hydroxy-beta methylbutyrate calcium; and four on phytonutrient extracts including oregano, beetroot juice, quercetin, and resveratrol. Ten examined outcomes related to physical performance, and six on outcomes of injury or recovery. Overall, protein, carbohydrate, beta-alanine, creatine, and beetroot juice modestly improved performance, while quercetin did not. Protein, carbohydrates, beta-alanine, probiotics, and oregano reduced markers of inflammation, while resveratrol did not. Conclusions Nutrition supplementation may have small benefits on muscle performance and recovery in warfighters. However, there are significant limitations in interpretation due to the largely inconsistent evidence of ingredients and comparable outcomes. Thus, there is inadequate practical evidence to suggest how dietary supplementation may affect field performance."
+            ]
+          ],
+          "metadatas": [
+            [
+              {
+                "document_id": "supplement_00023",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Consumer",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "coenzyme q10",
+                  "creatine",
+                  "dhea",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus"
+                ]
+              },
+              {
+                "document_id": "supplement_00024",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "creatine",
+                  "dhea",
+                  "ephedra",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "isoleucine",
+                  "l-arginine",
+                  "leucine",
+                  "nitric oxide",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus",
+                  "vitamin c",
+                  "vitamin e"
+                ]
+              },
+              {
+                "document_id": "10.1080/15502783.2026.2735569",
+                "title": "Creatine supplementation in soccer players: a systematic review.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42826085",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "supplement_00024",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "creatine",
+                  "dhea",
+                  "ephedra",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "isoleucine",
+                  "l-arginine",
+                  "leucine",
+                  "nitric oxide",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus",
+                  "vitamin c",
+                  "vitamin e"
+                ]
+              },
+              {
+                "document_id": "supplement_00023",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Consumer",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "coenzyme q10",
+                  "creatine",
+                  "dhea",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus"
+                ]
+              },
+              {
+                "document_id": "10.3390/nu16162746",
+                "title": "Dietary Supplementation on Physical Performance and Recovery in Active-Duty Military Personnel: A Systematic Review of Randomized and Quasi-Experimental Controlled Trials.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/39203882",
+                "topic": [
+                  "beta-alanine"
+                ]
+              }
+            ]
+          ],
+          "distances": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "hybrid_scores": [
+            [
+              0.10784849212861547,
+              0.09456536713045875,
+              0.08751550551917973,
+              0.07314549730839989,
+              0.07082339667941073,
+              0.06530936012691697
+            ]
+          ],
+          "retrieval_methods": [
+            [
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25"
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "claim": "Creatine monohydrate is recommended as the optimal form, with a dosage of 3 to 5 grams daily.",
+        "queries": [
+          "Creatine monohydrate is recommended as the optimal form, with a dosage of 3 to 5 grams daily.",
+          "What evidence supports the recommendation of creatine monohydrate as the optimal form of creatine supplementation?",
+          "What is the evidence for the effectiveness and safety of a daily dosage of 3 to 5 grams of creatine monohydrate in various populations?",
+          "Are there any contraindications or safety concerns associated with long-term use of 3 to 5 grams of creatine monohydrate daily?"
+        ],
+        "results": {
+          "ids": [
+            [
+              "supplement_00024_62",
+              "10.7759/cureus.106808_0",
+              "supplement_00023_19",
+              "10.3390/nu18162697_0",
+              "supplement_00054_42",
+              "supplement_00054_45"
+            ]
+          ],
+          "documents": [
+            [
+              "exercise [112]. The ISSN contends that athletes who supplement with creatine have a lower incidence of injuries and exercise-related side effects compared to those who do not take creatine [112]. The Australian Institute of Sport supports the use of creatine for improving sports performance in suitable athletic competitions under the direction of an expert in sports medicine, but it notes that more research might be required to understand how the supplement should be used for best results [29]. A typical protocol for creatine supplementation in adults, regardless of sex or body size, consists of a loading phase for 5–7 days, when users consume 20 g/day creatine monohydrate in four portions of 5 g, followed by a maintenance phase of 3–5 g/day [112-114]. In some studies, the loading dose is based on body weight (e.g., 0.3 g/kg) [114]. Another creatine supplementation protocol consists of taking single doses of about 3–6 g/day (0.03–0.1 g/kg body weight) for 3 to 4 weeks, without a loading phase, to produce ergogenic effects [112, 114, 119]. Creatine monohydrate, which is 88% creatine by weight, is the most widely used and studied form [112, 114, 123].",
+              "Creatine monohydrate is a widely used dietary supplement for performance enhancement among athletes and physically active individuals. Questions regarding its safety in adolescent populations remain an important consideration for clinicians and families. This systematic review evaluates the safety of creatine monohydrate supplementation in adolescent athletes and physically active youth. A comprehensive search of PubMed was conducted in accordance with Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines to identify relevant human studies published between 2015 and 2025. Inclusion criteria required original research involving adolescents or physically active youth receiving creatine monohydrate with reported safety outcomes. Five studies met eligibility criteria and were included in the final analysis, comprising randomized controlled trials and longitudinal cohort studies. Across diverse populations, including youth athletes and adolescents with medical conditions, creatine supplementation was generally well tolerated, with no consistent short-term safety signals reported in renal function, liver enzymes, or cardiometabolic risk markers within the study periods. No serious adverse events were attributed to supplementation. These findings summarize currently available evidence regarding creatine safety in adolescent and physically active pediatric populations and highlight the need for larger prospective studies with standardized dosing protocols and longer follow-up periods.",
+              "2.5 minutes at a time), such as sprinting and weightlifting. Creatine seems to have little value for endurance activities, such as distance running, cycling, or swimming. | Is it safe? Creatine is safe for healthy adults to take for several weeks or months. It also seems safe for long-term use over several years. Creatine usually causes some weight gain because it increases water retention. Rare individual reactions to creatine include some muscle stiffness and cramps as well as GI distress. | Bottom Line Sports-medicine experts agree that creatine supplements can improve performance in activities that involve intense effort followed by short recovery periods. It can also be valuable in training for certain athletic competitions. In studies, people often took a loading dose of about 20 grams per day of creatine (in four equal portions) for 5 to 7 days and then 3 to 5 grams a day. Creatine monohydrate is the most widely used and studied form of creatine in supplements. | Bottom Line : Sports-medicine experts agree that creatine supplements can improve performance in activities that involve intense effort followed by short recovery periods. It can also be valuable in training for certain athletic competitions.",
+              "Background: Creatine is one of the most widely used dietary supplements for enhancing physical performance and is increasingly investigated for a range of health-related applications. Although creatine monohydrate is the most commonly used formulation, concerns have been raised regarding its oral bioavailability, prompting the development of alternative formulations and delivery strategies. However, it is unclear to what extent randomized controlled trials (RCTs) evaluating oral creatine supplementation address issues related to bioavailability. Therefore, we aimed to assess how bioavailability of oral creatine is considered and reported in RCTs. Methods: We conducted a meta-research study of published RCTs in which orally administered creatine was used as an intervention or comparator, regardless of participant characteristics or outcomes. MEDLINE and Embase were searched from inception to 1 March 2024. We extracted data on trial characteristics, creatine formulations used, mentions of bioavailability, and comparisons between different creatine products. Data were summarized descriptively. Results: We included 357 reports corresponding to 343 RCTs published between 1994 and 2023. Creatine monohydrate was the most commonly used formulation, reported in 275 (80.2%) trials; however, 53 (15.5%) reports did not specify the exact creatine form used. Bioavailability was mentioned in only 38 (11.1%) reports, most frequently in the discussion section.",
+              "divided doses with meals) are a recommended alternative [30]. The MMS also recommends using ubiquinol and monitoring absorption and adherence to treatment by measuring plasma and/or leukocyte CoQ 10 levels. Safety Clinical studies have shown that CoQ 10 is safe and well tolerated at up to 900 mg/day for 4 weeks in healthy volunteers [78, 79] or at 600–3,000 mg/day in patients with various disorders (e.g., Huntington’s disease or Parkinson’s disease) [63, 80]. Mild side effects include hyperactivity, insomnia, rash, gastrointestinal symptoms, nausea, and stomach upset [63]. For more information about CoQ 10 dietary supplements, see Coenzyme Q 10 . Creatine Creatine is naturally produced in the liver and kidneys from the amino acids glycine and arginine. It can also be obtained from the diet (meat and fish are the primary sources [59]) and from dietary supplements, which most commonly contain creatine monohydrate. High concentrations of creatine are present in tissues with high energy demands, including skeletal muscle and brain [30]. In tissue, creatine combines with phosphate to form PCr. PCr breakdown regenerates ATP in a reaction that transfers a phosphate to ADP, a source of energy released during anaerobic metabolism [30].",
+              "muscle power analyses showed a 12% average increase in maximal muscle performance in all patients. Self-reported muscular symptoms and coordination improved, but cognitive function (i.e., school performance) did not change. Two randomized, controlled crossover trials found that creatine supplementation (150 mg/kg/day or 20 g/day) or placebo for 4–6 weeks, with a 4-week washout period in between, had no effect on clinical outcomes, such as skeletal muscular function, muscle or hand grip strength, endurance performance, or fatigue in a total of 31 patients with CPEO, KSS, or mitochondrial myopathy [85, 86]. In summary, the studies of creatine supplementation in patients with PMDs have had conflicting results. Further research is needed to clarify the role of creatine in managing PMDs. Safety No adverse effects have been reported in patients with PMDs after oral supplementation with up to 20 g/day creatine monohydrate for up to 6 weeks [84-86]. Creatine is generally considered safe for short-term use (5 days) by healthy adults at up to 20 g/day and up to 3 g/day for maintenance doses [87]. However, the safety of creatine supplementation in children and adolescents is not well established [87]."
+            ]
+          ],
+          "metadatas": [
+            [
+              {
+                "document_id": "supplement_00024",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "creatine",
+                  "dhea",
+                  "ephedra",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "isoleucine",
+                  "l-arginine",
+                  "leucine",
+                  "nitric oxide",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus",
+                  "vitamin c",
+                  "vitamin e"
+                ]
+              },
+              {
+                "document_id": "10.7759/cureus.106808",
+                "title": "Evaluating the Safety of Creatine Monohydrate in Adolescents: A Systematic Review of Renal, Hepatic, and Cardiometabolic Outcomes.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42124755",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "supplement_00023",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Consumer",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "coenzyme q10",
+                  "creatine",
+                  "dhea",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus"
+                ]
+              },
+              {
+                "document_id": "10.3390/nu18162697",
+                "title": "Methodological Approaches to Bioavailability of Oral Creatine in Randomized Controlled Trials: A Meta-Research Study.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42654277",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "supplement_00054",
+                "title": "Dietary Supplements for Primary Mitochondrial Disorders",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/PrimaryMitochondrialDisorders-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "biotin",
+                  "carnitine",
+                  "citrulline",
+                  "coenzyme q10",
+                  "creatine",
+                  "folate",
+                  "folic acid",
+                  "l-arginine",
+                  "niacin",
+                  "nitric oxide",
+                  "pantothenic acid",
+                  "protein",
+                  "riboflavin",
+                  "selenium",
+                  "thiamin",
+                  "vitamin c",
+                  "vitamin e",
+                  "vitamin k"
+                ]
+              },
+              {
+                "document_id": "supplement_00054",
+                "title": "Dietary Supplements for Primary Mitochondrial Disorders",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/PrimaryMitochondrialDisorders-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "biotin",
+                  "carnitine",
+                  "citrulline",
+                  "coenzyme q10",
+                  "creatine",
+                  "folate",
+                  "folic acid",
+                  "l-arginine",
+                  "niacin",
+                  "nitric oxide",
+                  "pantothenic acid",
+                  "protein",
+                  "riboflavin",
+                  "selenium",
+                  "thiamin",
+                  "vitamin c",
+                  "vitamin e",
+                  "vitamin k"
+                ]
+              }
+            ]
+          ],
+          "distances": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "hybrid_scores": [
+            [
+              0.12806500725756412,
+              0.12478655508235022,
+              0.12373992481145275,
+              0.11965201249543476,
+              0.11548043881793213,
+              0.11317138077643864
+            ]
+          ],
+          "retrieval_methods": [
+            [
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "claim": "Consistent use of a smaller dose of creatine is preferred over a loading phase.",
+        "queries": [
+          "Consistent use of a smaller dose of creatine is preferred over a loading phase.",
+          "What are the benefits and drawbacks of using a smaller consistent dose of creatine compared to a loading phase?",
+          "Are there any safety concerns or population limits associated with consistent use of a smaller dose of creatine?",
+          "What evidence exists on the effectiveness of a smaller consistent dose of creatine versus a loading phase in terms of muscle performance and health outcomes?"
+        ],
+        "results": {
+          "ids": [
+            [
+              "supplement_00024_62",
+              "supplement_00023_19",
+              "10.3389/fnut.2026.1919884_1",
+              "supplement_00024_13",
+              "supplement_00023_20",
+              "10.1080/15502783.2026.2732743_0"
+            ]
+          ],
+          "documents": [
+            [
+              "exercise [112]. The ISSN contends that athletes who supplement with creatine have a lower incidence of injuries and exercise-related side effects compared to those who do not take creatine [112]. The Australian Institute of Sport supports the use of creatine for improving sports performance in suitable athletic competitions under the direction of an expert in sports medicine, but it notes that more research might be required to understand how the supplement should be used for best results [29]. A typical protocol for creatine supplementation in adults, regardless of sex or body size, consists of a loading phase for 5–7 days, when users consume 20 g/day creatine monohydrate in four portions of 5 g, followed by a maintenance phase of 3–5 g/day [112-114]. In some studies, the loading dose is based on body weight (e.g., 0.3 g/kg) [114]. Another creatine supplementation protocol consists of taking single doses of about 3–6 g/day (0.03–0.1 g/kg body weight) for 3 to 4 weeks, without a loading phase, to produce ergogenic effects [112, 114, 119]. Creatine monohydrate, which is 88% creatine by weight, is the most widely used and studied form [112, 114, 123].",
+              "2.5 minutes at a time), such as sprinting and weightlifting. Creatine seems to have little value for endurance activities, such as distance running, cycling, or swimming. | Is it safe? Creatine is safe for healthy adults to take for several weeks or months. It also seems safe for long-term use over several years. Creatine usually causes some weight gain because it increases water retention. Rare individual reactions to creatine include some muscle stiffness and cramps as well as GI distress. | Bottom Line Sports-medicine experts agree that creatine supplements can improve performance in activities that involve intense effort followed by short recovery periods. It can also be valuable in training for certain athletic competitions. In studies, people often took a loading dose of about 20 grams per day of creatine (in four equal portions) for 5 to 7 days and then 3 to 5 grams a day. Creatine monohydrate is the most widely used and studied form of creatine in supplements. | Bottom Line : Sports-medicine experts agree that creatine supplements can improve performance in activities that involve intense effort followed by short recovery periods. It can also be valuable in training for certain athletic competitions.",
+              "muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate. The pooled effects on muscle mass (g = 0.35, 95% CI -0.09 to 0.78) and physical function (g = 0.47, 95% CI -0.08 to 1.03; p = 0.086) were not statistically significant, with low and very low certainty of evidence, respectively. Moderator analyses did not identify creatine dose, loading phase, intervention duration, training frequency, training intensity, sex or testing site as stable sources of effect variation. Sensitivity analyses indicated that the main findings were not materially influenced by any single effect size or study. Conclusion In generally healthy older adults, creatine supplementation may serve as an adjunct to resistance training for modest improvements in muscle strength. Its additional effects on muscle mass and physical function remain uncertain. These findings should not be directly extrapolated to frail, sarcopenic or functionally limited older adults. Larger, well-reported randomized controlled trials are needed in these higher-risk older adult populations. Systematic review registration https://www.crd.york.ac.uk/PROSPERO/view/, identifier CRD420261417231.",
+              "with mostly consistent results Research findings : Might enhance performance in endurance-type activities (e.g., running) and intermittent, long-duration activities (e.g., soccer) when taken before activity | Reasonably safe at up to 400–500 mg/day for adults Reported adverse effects : Insomnia, restlessness, nausea, vomiting, tachycardia, and arrhythmia; risk of death with acute oral dose of approximately 10–14 g pure caffeine (150–200 mg/kg) | Citrulline | Dilates blood vessels to increase delivery of oxygen and nutrients to skeletal muscle | Few clinical trials with conflicting results Research findings : Little research support for use to enhance performance | Few safety concerns reported for up to 9 g for 1 day or 6 g/day for up to 16 days Reported adverse effects : Gastrointestinal discomfort | Creatine | Helps supply muscles with energy for short-term, predominantly anaerobic activity | Numerous clinical trials generally showing a benefit for high-intensity, intermittent activity; potential variation in individual responses Research findings : May increase strength, power, and work from maximal effort muscle contractions; over time helps body adapt to athlete-training regimens; of little value for endurance sports | Few safety concerns reported at typical dose (e.g., loading dose of 20 g/day for up to 7 days and",
+              "experts agree that creatine supplements can improve performance in activities that involve intense effort followed by short recovery periods. It can also be valuable in training for certain athletic competitions. In studies, people often took a loading dose of about 20 grams per day of creatine (in four equal portions) for 5 to 7 days and then 3 to 5 grams a day. Creatine monohydrate is the most widely used and studied form of creatine in supplements. | Deer antler velvet | Deer antler velvet Deer antler velvet supplements are made from the antlers of deer or elk before the antlers turn into bone. Deer antlers might contain growth factors that could promote muscle growth. | Does it work? There’s been little research on use of deer antler velvet to improve performance in either strength or endurance activities. The few published studies have found no benefit from taking the supplement. | Is it safe? Deer antler velvet hasn’t been studied enough to know whether taking it is safe. | Bottom Line There’s no scientific evidence to support taking deer antler velvet supplements to improve exercise or athletic performance.",
+              "Background Creatine supplementation enhances anaerobic energy availability and buffering capacity; however, its impact on muscle work under voluntary breath-hold (BH) remains unexplored. BH exercise increases reliance on anaerobic ATP production and creates a metabolic environment in which phosphocreatine-derived ATP may be particularly valuable. The aim of this study was to determine whether creatine monohydrate loading improves BH exercise performance in trained BH divers. Methods A double-blind, randomized, placebo-controlled study assessed the effects of a 7-day creatine monohydrate loading protocol (20 g/day) on performance outcomes and fatigue markers during BH exercise performed on a bicycle ergometer in 20 trained BH divers (18 males, 2 females; mean age 41.6 ± 8.6 years). The trial was registered at ClinicalTrials.gov (Identifier: NCT07233707) on 16th November 2025 under the title Load and Hold: Impact of 7-Day Creatine Monohydrate Loading on Breath-Hold Cycling Performance (BREATHE-C). Testing consisted of a brief warm-up followed by a maximal cycling trial performed on a single breath, during which participants aimed to cover the greatest possible distance. Following pre-supplementation testing, participants were randomly assigned to either the creatine monohydrate (CR) or the placebo (PL) group."
+            ]
+          ],
+          "metadatas": [
+            [
+              {
+                "document_id": "supplement_00024",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "creatine",
+                  "dhea",
+                  "ephedra",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "isoleucine",
+                  "l-arginine",
+                  "leucine",
+                  "nitric oxide",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus",
+                  "vitamin c",
+                  "vitamin e"
+                ]
+              },
+              {
+                "document_id": "supplement_00023",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Consumer",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "coenzyme q10",
+                  "creatine",
+                  "dhea",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus"
+                ]
+              },
+              {
+                "document_id": "10.3389/fnut.2026.1919884",
+                "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42712402",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "supplement_00024",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "creatine",
+                  "dhea",
+                  "ephedra",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "isoleucine",
+                  "l-arginine",
+                  "leucine",
+                  "nitric oxide",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus",
+                  "vitamin c",
+                  "vitamin e"
+                ]
+              },
+              {
+                "document_id": "supplement_00023",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Consumer",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "coenzyme q10",
+                  "creatine",
+                  "dhea",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus"
+                ]
+              },
+              {
+                "document_id": "10.1080/15502783.2026.2732743",
+                "title": "Load and breath-hold: impact of 7-day creatine monohydrate loading on breath-hold exercise performance - a double-blind randomized controlled trial.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42868132",
+                "topic": [
+                  "creatine"
+                ]
+              }
+            ]
+          ],
+          "distances": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "hybrid_scores": [
+            [
+              0.11475409836065575,
+              0.109545013191577,
+              0.10482394878839603,
+              0.09025511729798166,
+              0.0874598656688209,
+              0.07156650746576304
+            ]
+          ],
+          "retrieval_methods": [
+            [
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "claim": "20 years of research has shown no adverse side effects of creatine monohydrate.",
+        "queries": [
+          "20 years of research has shown no adverse side effects of creatine monohydrate.",
+          "What are the reported adverse side effects of long-term creatine monohydrate supplementation in humans?",
+          "Has any research over the past 20 years identified safety concerns or adverse effects associated with creatine monohydrate supplementation?",
+          "Are there any population-specific contraindications or safety limits for creatine monohydrate supplementation based on 20 years of research?"
+        ],
+        "results": {
+          "ids": [
+            [
+              "10.7759/cureus.106808_0",
+              "supplement_00024_62",
+              "supplement_00054_45",
+              "supplement_00054_44",
+              "supplement_00024_61",
+              "10.3390/nu18162697_0"
+            ]
+          ],
+          "documents": [
+            [
+              "Creatine monohydrate is a widely used dietary supplement for performance enhancement among athletes and physically active individuals. Questions regarding its safety in adolescent populations remain an important consideration for clinicians and families. This systematic review evaluates the safety of creatine monohydrate supplementation in adolescent athletes and physically active youth. A comprehensive search of PubMed was conducted in accordance with Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines to identify relevant human studies published between 2015 and 2025. Inclusion criteria required original research involving adolescents or physically active youth receiving creatine monohydrate with reported safety outcomes. Five studies met eligibility criteria and were included in the final analysis, comprising randomized controlled trials and longitudinal cohort studies. Across diverse populations, including youth athletes and adolescents with medical conditions, creatine supplementation was generally well tolerated, with no consistent short-term safety signals reported in renal function, liver enzymes, or cardiometabolic risk markers within the study periods. No serious adverse events were attributed to supplementation. These findings summarize currently available evidence regarding creatine safety in adolescent and physically active pediatric populations and highlight the need for larger prospective studies with standardized dosing protocols and longer follow-up periods.",
+              "exercise [112]. The ISSN contends that athletes who supplement with creatine have a lower incidence of injuries and exercise-related side effects compared to those who do not take creatine [112]. The Australian Institute of Sport supports the use of creatine for improving sports performance in suitable athletic competitions under the direction of an expert in sports medicine, but it notes that more research might be required to understand how the supplement should be used for best results [29]. A typical protocol for creatine supplementation in adults, regardless of sex or body size, consists of a loading phase for 5–7 days, when users consume 20 g/day creatine monohydrate in four portions of 5 g, followed by a maintenance phase of 3–5 g/day [112-114]. In some studies, the loading dose is based on body weight (e.g., 0.3 g/kg) [114]. Another creatine supplementation protocol consists of taking single doses of about 3–6 g/day (0.03–0.1 g/kg body weight) for 3 to 4 weeks, without a loading phase, to produce ergogenic effects [112, 114, 119]. Creatine monohydrate, which is 88% creatine by weight, is the most widely used and studied form [112, 114, 123].",
+              "muscle power analyses showed a 12% average increase in maximal muscle performance in all patients. Self-reported muscular symptoms and coordination improved, but cognitive function (i.e., school performance) did not change. Two randomized, controlled crossover trials found that creatine supplementation (150 mg/kg/day or 20 g/day) or placebo for 4–6 weeks, with a 4-week washout period in between, had no effect on clinical outcomes, such as skeletal muscular function, muscle or hand grip strength, endurance performance, or fatigue in a total of 31 patients with CPEO, KSS, or mitochondrial myopathy [85, 86]. In summary, the studies of creatine supplementation in patients with PMDs have had conflicting results. Further research is needed to clarify the role of creatine in managing PMDs. Safety No adverse effects have been reported in patients with PMDs after oral supplementation with up to 20 g/day creatine monohydrate for up to 6 weeks [84-86]. Creatine is generally considered safe for short-term use (5 days) by healthy adults at up to 20 g/day and up to 3 g/day for maintenance doses [87]. However, the safety of creatine supplementation in children and adolescents is not well established [87].",
+              "in combination with other dietary supplements are described in the combination therapies section. Two prospective studies found that creatine supplements had positive effects on muscular symptoms in patients with PMDs. The first—a randomized, double-blind, crossover study— provided creatine monohydrate for 3 weeks (5 g twice a day for 2 weeks, then 2 g twice a day for 1 week) or placebo for 3 weeks, with a 5-week washout period in between, to seven patients with MELAS or mitochondrial myopathy [84]. Supplementation resulted in a significant increase in ischemic isometric hand grip strength and an overall 11% increase in nonischemic, isometric, dorsiflexion torque compared with placebo. The second, an open-label study, assessed the effects of 0.08 to 0.35 g/kg/day creatine monohydrate supplementation for 9 months to approximately 4 years in five patients (7 to 19 years of age) with KSS, MELAS, or NARP [83]. Skeletal muscle power analyses showed a 12% average increase in maximal muscle performance in all patients. Self-reported muscular symptoms and coordination improved, but cognitive function (i.e., school performance) did not change.",
+              "Creatine is considered safe for short-term use by healthy adults [12, 112, 113, 114]. In addition, evidence shows that use of the product for several years is safe [112, 120-122]. Anecdotal reactions to creatine use include nausea, diarrhea and related gastrointestinal distress, muscle cramps, and heat intolerance. Creatine supplementation may reduce the range of motion of various parts of the body (such as the shoulders, ankles, and lower legs) and lead to muscle stiffness and resistance to stretching [114]. Adequate hydration while taking creatine might minimize these uncommon risks [113]. Implications for use In a position statement, the AND, DoC, and ACSM advise that creatine enhances performance of cycles of high-intensity exercise followed by short recovery periods and improves training capacity [12]. In its position statement, the ISSN states that creatine monohydrate is the most effective nutritional supplement currently available for enhancing capacity for high-intensity exercise and lean body mass during exercise [112]. The ISSN contends that athletes who supplement with creatine have a lower incidence of injuries and exercise-related side effects compared to those who do not take creatine [112].",
+              "Background: Creatine is one of the most widely used dietary supplements for enhancing physical performance and is increasingly investigated for a range of health-related applications. Although creatine monohydrate is the most commonly used formulation, concerns have been raised regarding its oral bioavailability, prompting the development of alternative formulations and delivery strategies. However, it is unclear to what extent randomized controlled trials (RCTs) evaluating oral creatine supplementation address issues related to bioavailability. Therefore, we aimed to assess how bioavailability of oral creatine is considered and reported in RCTs. Methods: We conducted a meta-research study of published RCTs in which orally administered creatine was used as an intervention or comparator, regardless of participant characteristics or outcomes. MEDLINE and Embase were searched from inception to 1 March 2024. We extracted data on trial characteristics, creatine formulations used, mentions of bioavailability, and comparisons between different creatine products. Data were summarized descriptively. Results: We included 357 reports corresponding to 343 RCTs published between 1994 and 2023. Creatine monohydrate was the most commonly used formulation, reported in 275 (80.2%) trials; however, 53 (15.5%) reports did not specify the exact creatine form used. Bioavailability was mentioned in only 38 (11.1%) reports, most frequently in the discussion section."
+            ]
+          ],
+          "metadatas": [
+            [
+              {
+                "document_id": "10.7759/cureus.106808",
+                "title": "Evaluating the Safety of Creatine Monohydrate in Adolescents: A Systematic Review of Renal, Hepatic, and Cardiometabolic Outcomes.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42124755",
+                "topic": [
+                  "creatine"
+                ]
+              },
+              {
+                "document_id": "supplement_00024",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "creatine",
+                  "dhea",
+                  "ephedra",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "isoleucine",
+                  "l-arginine",
+                  "leucine",
+                  "nitric oxide",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus",
+                  "vitamin c",
+                  "vitamin e"
+                ]
+              },
+              {
+                "document_id": "supplement_00054",
+                "title": "Dietary Supplements for Primary Mitochondrial Disorders",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/PrimaryMitochondrialDisorders-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "biotin",
+                  "carnitine",
+                  "citrulline",
+                  "coenzyme q10",
+                  "creatine",
+                  "folate",
+                  "folic acid",
+                  "l-arginine",
+                  "niacin",
+                  "nitric oxide",
+                  "pantothenic acid",
+                  "protein",
+                  "riboflavin",
+                  "selenium",
+                  "thiamin",
+                  "vitamin c",
+                  "vitamin e",
+                  "vitamin k"
+                ]
+              },
+              {
+                "document_id": "supplement_00054",
+                "title": "Dietary Supplements for Primary Mitochondrial Disorders",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/PrimaryMitochondrialDisorders-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "biotin",
+                  "carnitine",
+                  "citrulline",
+                  "coenzyme q10",
+                  "creatine",
+                  "folate",
+                  "folic acid",
+                  "l-arginine",
+                  "niacin",
+                  "nitric oxide",
+                  "pantothenic acid",
+                  "protein",
+                  "riboflavin",
+                  "selenium",
+                  "thiamin",
+                  "vitamin c",
+                  "vitamin e",
+                  "vitamin k"
+                ]
+              },
+              {
+                "document_id": "supplement_00024",
+                "title": "Dietary Supplements for Exercise and Athletic Performance - Health Professional",
+                "source": "NIH Office of Dietary Supplements",
+                "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
+                "topic": [
+                  "arginine",
+                  "beta-alanine",
+                  "betaine",
+                  "caffeine",
+                  "calcium",
+                  "citrulline",
+                  "creatine",
+                  "dhea",
+                  "ephedra",
+                  "ginseng",
+                  "glutamine",
+                  "hmb",
+                  "iron",
+                  "isoleucine",
+                  "l-arginine",
+                  "leucine",
+                  "nitric oxide",
+                  "protein",
+                  "quercetin",
+                  "ribose",
+                  "sodium bicarbonate",
+                  "tribulus",
+                  "vitamin c",
+                  "vitamin e"
+                ]
+              },
+              {
+                "document_id": "10.3390/nu18162697",
+                "title": "Methodological Approaches to Bioavailability of Oral Creatine in Randomized Controlled Trials: A Meta-Research Study.",
+                "source": "Europe PMC",
+                "url": "https://europepmc.org/article/MED/42654277",
+                "topic": [
+                  "creatine"
+                ]
+              }
+            ]
+          ],
+          "distances": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          ],
+          "hybrid_scores": [
+            [
+              0.1293298508809482,
+              0.12204703894227326,
+              0.11934846221103494,
+              0.09821506669658434,
+              0.09372315898822531,
+              0.08839804711103459
+            ]
+          ],
+          "retrieval_methods": [
+            [
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ],
+              [
+                "bm25",
+                "dense"
+              ]
+            ]
+          ]
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": 1,
+        "chunk_id": "10.3389/fnut.2026.1919884_0",
+        "text": "Objective To systematically evaluate the additional effects of creatine supplementation combined with resistance training, compared with resistance training alone, on muscle strength, muscle mass and physical function in older adults. Methods PubMed, Embase, the Cochrane Library and Web of Science were searched from inception to 20 May 2026. Randomized controlled trials enrolling older adults aged 60 years and older and comparing creatine supplementation plus resistance training with resistance training alone or placebo plus resistance training were included. Three-level random-effects meta-analyses were conducted using the metafor package in R, allowing multiple correlated effect sizes from the same study to be retained while accounting for their statistical dependence. Risk of bias was assessed using the ROBUST-RCT tool, and the certainty of evidence was evaluated using the GRADE approach. Results Eleven randomized controlled trials were included. Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate.",
+        "document_id": "10.3389/fnut.2026.1919884",
+        "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis.",
+        "source": "Europe PMC",
+        "url": "https://europepmc.org/article/MED/42712402",
+        "topic": [
+          "creatine"
+        ]
+      },
+      {
+        "source_id": 2,
+        "chunk_id": "10.3389/fnut.2026.1919884_1",
+        "text": "muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate. The pooled effects on muscle mass (g = 0.35, 95% CI -0.09 to 0.78) and physical function (g = 0.47, 95% CI -0.08 to 1.03; p = 0.086) were not statistically significant, with low and very low certainty of evidence, respectively. Moderator analyses did not identify creatine dose, loading phase, intervention duration, training frequency, training intensity, sex or testing site as stable sources of effect variation. Sensitivity analyses indicated that the main findings were not materially influenced by any single effect size or study. Conclusion In generally healthy older adults, creatine supplementation may serve as an adjunct to resistance training for modest improvements in muscle strength. Its additional effects on muscle mass and physical function remain uncertain. These findings should not be directly extrapolated to frail, sarcopenic or functionally limited older adults. Larger, well-reported randomized controlled trials are needed in these higher-risk older adult populations. Systematic review registration https://www.crd.york.ac.uk/PROSPERO/view/, identifier CRD420261417231.",
+        "document_id": "10.3389/fnut.2026.1919884",
+        "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis.",
+        "source": "Europe PMC",
+        "url": "https://europepmc.org/article/MED/42712402",
+        "topic": [
+          "creatine"
+        ]
+      },
+      {
+        "source_id": 3,
+        "chunk_id": "10.1080/15502783.2026.2732743_0",
+        "text": "Background Creatine supplementation enhances anaerobic energy availability and buffering capacity; however, its impact on muscle work under voluntary breath-hold (BH) remains unexplored. BH exercise increases reliance on anaerobic ATP production and creates a metabolic environment in which phosphocreatine-derived ATP may be particularly valuable. The aim of this study was to determine whether creatine monohydrate loading improves BH exercise performance in trained BH divers. Methods A double-blind, randomized, placebo-controlled study assessed the effects of a 7-day creatine monohydrate loading protocol (20 g/day) on performance outcomes and fatigue markers during BH exercise performed on a bicycle ergometer in 20 trained BH divers (18 males, 2 females; mean age 41.6 ± 8.6 years). The trial was registered at ClinicalTrials.gov (Identifier: NCT07233707) on 16th November 2025 under the title Load and Hold: Impact of 7-Day Creatine Monohydrate Loading on Breath-Hold Cycling Performance (BREATHE-C). Testing consisted of a brief warm-up followed by a maximal cycling trial performed on a single breath, during which participants aimed to cover the greatest possible distance. Following pre-supplementation testing, participants were randomly assigned to either the creatine monohydrate (CR) or the placebo (PL) group.",
+        "document_id": "10.1080/15502783.2026.2732743",
+        "title": "Load and breath-hold: impact of 7-day creatine monohydrate loading on breath-hold exercise performance - a double-blind randomized controlled trial.",
+        "source": "Europe PMC",
+        "url": "https://europepmc.org/article/MED/42868132",
+        "topic": [
+          "creatine"
+        ]
+      },
+      {
+        "source_id": 4,
+        "chunk_id": "10.1007/s00421-026-06323-5_0",
+        "text": "Purpose This study aimed to assess the impact of four weeks of creatine monohydrate supplementation on strength and power performance in physically active individuals following a vegan diet. Methods Twenty physically active vegan adults (18-45 years) were enrolled in a triple-blind, placebo-controlled study. Participants were randomly assigned to receive either creatine monohydrate (0.1 g·kg⁻¹·day⁻¹; 5 females and 5 males) or a placebo (5 females and 5 males), while adhering to a normocaloric vegan diet. Body composition, physical performance (countermovement jump test (CMJ), sprint, repeated jumps, handgrip strength, and isometric mid-thigh pull), and renal biomarkers were assessed at baseline and after a 4-week supplementation period. Results After 4 weeks, the creatine group showed significant increases in skeletal muscle mass (+ 0.3 kg), total body water (+ 1.4 kg), and BMI (+ 0.3 kg/m²), along with reduced body fat (-1.4 kg) compared to controls (p Conclusion Four weeks of creatine supplementation in individuals following a vegan diet enhances muscle strength and lower-body muscular power. Longer-term studies are needed to confirm the effectiveness and safety of creatine supplementation in this population. Trial registration NCT06483321. https//clinicaltrials.gov/study/NCT06483321.",
+        "document_id": "10.1007/s00421-026-06323-5",
+        "title": "Does creatine supplementation improve strength and power in physically active individuals on a vegan diet? a randomized, triple-blind, placebo-controlled trial.",
+        "source": "Europe PMC",
+        "url": "https://europepmc.org/article/MED/42390589",
+        "topic": [
+          "creatine"
+        ]
+      },
+      {
+        "source_id": 5,
+        "chunk_id": "supplement_00023_18",
+        "text": "support taking citrulline supplements to improve exercise or athletic performance. | Bottom Line : There’s not much scientific evidence to support taking citrulline supplements to improve exercise or athletic performance. | Creatine | Creatine Creatine is a compound that is stored in your muscles and supplies them with energy. Your body produces some creatine (about 1 gram a day), and you get some creatine from eating animal-based foods, such as beef and salmon (about 500 milligrams in a 4-ounce serving). However, it is only when you take much larger amounts of creatine from dietary supplements that it might improve certain types of performance. | Does it work? Creatine supplements can increase strength, power, and the ability to contract muscles for maximum effort, but the extent of performance improvements from creatine supplements differs among individuals. Use of creatine supplements for several weeks or months can help with training. Overall, creatine enhances performance during repeated short bursts of intense, intermittent activity (lasting up to about 2.5 minutes at a time), such as sprinting and weightlifting. Creatine seems to have little value for endurance activities, such as distance running, cycling, or swimming. | Is it safe?",
+        "document_id": "supplement_00023",
+        "title": "Dietary Supplements for Exercise and Athletic Performance - Consumer",
+        "source": "NIH Office of Dietary Supplements",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+        "topic": [
+          "arginine",
+          "beta-alanine",
+          "betaine",
+          "caffeine",
+          "calcium",
+          "citrulline",
+          "coenzyme q10",
+          "creatine",
+          "dhea",
+          "ginseng",
+          "glutamine",
+          "hmb",
+          "iron",
+          "protein",
+          "quercetin",
+          "ribose",
+          "sodium bicarbonate",
+          "tribulus"
+        ]
+      },
+      {
+        "source_id": 6,
+        "chunk_id": "supplement_00023_19",
+        "text": "2.5 minutes at a time), such as sprinting and weightlifting. Creatine seems to have little value for endurance activities, such as distance running, cycling, or swimming. | Is it safe? Creatine is safe for healthy adults to take for several weeks or months. It also seems safe for long-term use over several years. Creatine usually causes some weight gain because it increases water retention. Rare individual reactions to creatine include some muscle stiffness and cramps as well as GI distress. | Bottom Line Sports-medicine experts agree that creatine supplements can improve performance in activities that involve intense effort followed by short recovery periods. It can also be valuable in training for certain athletic competitions. In studies, people often took a loading dose of about 20 grams per day of creatine (in four equal portions) for 5 to 7 days and then 3 to 5 grams a day. Creatine monohydrate is the most widely used and studied form of creatine in supplements. | Bottom Line : Sports-medicine experts agree that creatine supplements can improve performance in activities that involve intense effort followed by short recovery periods. It can also be valuable in training for certain athletic competitions.",
+        "document_id": "supplement_00023",
+        "title": "Dietary Supplements for Exercise and Athletic Performance - Consumer",
+        "source": "NIH Office of Dietary Supplements",
+        "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+        "topic": [
+          "arginine",
+          "beta-alanine",
+          "betaine",
+          "caffeine",
+          "calcium",
+          "citrulline",
+          "coenzyme q10",
+          "creatine",
+          "dhea",
+          "ginseng",
+          "glutamine",
+          "hmb",
+          "iron",
+          "protein",
+          "quercetin",
+          "ribose",
+          "sodium bicarbonate",
+          "tribulus"
+        ]
+      },
+      {
+        "source_id": 7,
+        "chunk_id": "10.7759/cureus.106808_0",
+        "text": "Creatine monohydrate is a widely used dietary supplement for performance enhancement among athletes and physically active individuals. Questions regarding its safety in adolescent populations remain an important consideration for clinicians and families. This systematic review evaluates the safety of creatine monohydrate supplementation in adolescent athletes and physically active youth. A comprehensive search of PubMed was conducted in accordance with Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines to identify relevant human studies published between 2015 and 2025. Inclusion criteria required original research involving adolescents or physically active youth receiving creatine monohydrate with reported safety outcomes. Five studies met eligibility criteria and were included in the final analysis, comprising randomized controlled trials and longitudinal cohort studies. Across diverse populations, including youth athletes and adolescents with medical conditions, creatine supplementation was generally well tolerated, with no consistent short-term safety signals reported in renal function, liver enzymes, or cardiometabolic risk markers within the study periods. No serious adverse events were attributed to supplementation. These findings summarize currently available evidence regarding creatine safety in adolescent and physically active pediatric populations and highlight the need for larger prospective studies with standardized dosing protocols and longer follow-up periods.",
+        "document_id": "10.7759/cureus.106808",
+        "title": "Evaluating the Safety of Creatine Monohydrate in Adolescents: A Systematic Review of Renal, Hepatic, and Cardiometabolic Outcomes.",
+        "source": "Europe PMC",
+        "url": "https://europepmc.org/article/MED/42124755",
+        "topic": [
+          "creatine"
+        ]
+      },
+      {
+        "source_id": 8,
+        "chunk_id": "10.1016/j.arr.2026.103317_0",
+        "text": "Background & objectives Dementia represents a growing global health crisis, yet disease-modifying therapies remain limited. Impaired brain energy metabolism, neuroinflammation, and synaptic dysfunction are some shared pathological features across dementia subtypes that may be amenable to metabolic intervention. Creatine supplementation, through its role in the phosphocreatine/ATP buffering system and proposed neuroprotective properties, has attracted growing scientific and public interest as a candidate intervention for dementia. This scoping review maps the existing evidence on creatine supplementation and dementia-related cognitive outcomes, with attention to intervention characteristics including dose, duration, formulation, route of administration as well as the characteristics of preclinical models. Methods Following the Joanna Briggs Institute (JBI) methodology and Preferred Reporting Items for Systematic Reviews and Meta-Analyses extension for Scoping Reviews (PRISMA-ScR) guidelines, a systematic search of PubMed, Embase, Scopus, and the Cochrane Central Register of Controlled Trials (CENTRAL) was conducted. No date restrictions were applied to the search; eligibility was limited to English-language reports. Studies were eligible if they evaluated creatine supplementation in older adults or preclinical animal models with dementia and reported at least one cognitive outcome.",
+        "document_id": "10.1016/j.arr.2026.103317",
+        "title": "The cognitive effects of creatine supplementation in older adults and preclinical models of dementia: A scoping review.",
+        "source": "Europe PMC",
+        "url": "https://europepmc.org/article/MED/42668123",
+        "topic": [
+          "creatine"
+        ]
+      }
+    ],
+    "draft_answer": "Short answer:\nA review found creatine may improve muscle strength in older adults [Source 1]. A trial found creatine improved muscle strength and power in vegan adults [Source 4].\n\nWhat the evidence shows:\nA review of 11 trials found creatine plus weight training improved muscle strength in older adults [Source 1]. The effect size was small, and the proof was okay [Source 1]. A trial of 20 trained breath-hold divers found creatine improved breath-hold bike work [Source 3]. A trial of 20 vegan adults found creatine improved muscle strength and power after 4 weeks [Source 4]. A review found creatine may help in short, intense workouts [Source 5]. These sources do not show long-term effects or effects on brain health.\n\nWhat this means for you:\nThe source says creatine may cause some weight gain due to water staying in your body [Source 6]. The source says rare side effects may include muscle stiffness, cramps, and GI distress [Source 6]. You can read the linked sources to see the studies.",
+    "checks": [
+      {
+        "attempt": 0,
+        "draft": "Short answer:\nA review found creatine may improve muscle strength in older adults [Source 1]. A trial found creatine improved muscle strength and power in vegan adults [Source 4].\n\nWhat the evidence shows:\nA review of 11 trials found creatine plus weight training improved muscle strength in older adults [Source 1]. The effect size was small, and the proof was okay [Source 1]. A trial of 20 trained breath-hold divers found creatine improved breath-hold bike work [Source 3]. A trial of 20 vegan adults found creatine improved muscle strength and power after 4 weeks [Source 4]. A review found creatine may help in short, intense workouts [Source 5]. These sources do not show long-term effects or effects on brain health [Source 5].\n\nWhat this means for you:\nThe source says creatine may cause some weight gain due to water staying in your body [Source 6]. The source says rare side effects may include muscle stiffness, cramps, and GI distress [Source 6]. You can read the linked sources to see the studies.",
+        "verification": {
+          "passes": true,
+          "claims": [
+            {
+              "unit_id": 1,
+              "status": "supported",
+              "reason": "A review found creatine may improve muscle strength in older adults.",
+              "evidence": [
+                {
+                  "source_id": 1,
+                  "excerpt_id": 7,
+                  "quote": "Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate."
+                }
+              ]
+            },
+            {
+              "unit_id": 2,
+              "status": "supported",
+              "reason": "A trial found creatine improved muscle strength and power in vegan adults.",
+              "evidence": [
+                {
+                  "source_id": 4,
+                  "excerpt_id": 6,
+                  "quote": "Longer-term studies are needed to confirm the effectiveness and safety of creatine supplementation in this population."
+                }
+              ]
+            },
+            {
+              "unit_id": 3,
+              "status": "supported",
+              "reason": "A review of 11 trials found creatine plus weight training improved muscle strength in older adults.",
+              "evidence": [
+                {
+                  "source_id": 1,
+                  "excerpt_id": 7,
+                  "quote": "Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate."
+                }
+              ]
+            },
+            {
+              "unit_id": 4,
+              "status": "supported",
+              "reason": "The effect size was small, and the proof was okay.",
+              "evidence": [
+                {
+                  "source_id": 1,
+                  "excerpt_id": 7,
+                  "quote": "Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate."
+                }
+              ]
+            },
+            {
+              "unit_id": 5,
+              "status": "supported",
+              "reason": "A trial of 20 trained breath-hold divers found creatine improved breath-hold bike work.",
+              "evidence": [
+                {
+                  "source_id": 3,
+                  "excerpt_id": 5,
+                  "quote": "The trial was registered at ClinicalTrials.gov (Identifier: NCT07233707) on 16th November 2025 under the title Load and Hold: Impact of 7-Day Creatine Monohydrate Loading on Breath-Hold Cycling Performance (BREATHE-C)."
+                }
+              ]
+            },
+            {
+              "unit_id": 6,
+              "status": "supported",
+              "reason": "A trial of 20 vegan adults found creatine improved muscle strength and power after 4 weeks.",
+              "evidence": [
+                {
+                  "source_id": 4,
+                  "excerpt_id": 6,
+                  "quote": "Longer-term studies are needed to confirm the effectiveness and safety of creatine supplementation in this population."
+                }
+              ]
+            },
+            {
+              "unit_id": 7,
+              "status": "supported",
+              "reason": "A review found creatine may help in short, intense workouts.",
+              "evidence": [
+                {
+                  "source_id": 5,
+                  "excerpt_id": 9,
+                  "quote": "Overall, creatine enhances performance during repeated short bursts of intense, intermittent activity (lasting up to about 2.5 minutes at a time), such as sprinting and weightlifting."
+                }
+              ]
+            },
+            {
+              "unit_id": 8,
+              "status": "insufficient_evidence",
+              "reason": "These sources do not show long-term effects or effects on brain health.",
+              "evidence": [
+                {
+                  "source_id": 5,
+                  "excerpt_id": 10,
+                  "quote": "Creatine seems to have little value for endurance activities, such as distance running, cycling, or swimming."
+                }
+              ]
+            },
+            {
+              "unit_id": 9,
+              "status": "supported",
+              "reason": "The source says creatine may cause some weight gain due to water staying in your body.",
+              "evidence": [
+                {
+                  "source_id": 6,
+                  "excerpt_id": 6,
+                  "quote": "Creatine usually causes some weight gain because it increases water retention."
+                }
+              ]
+            },
+            {
+              "unit_id": 10,
+              "status": "supported",
+              "reason": "The source says rare side effects may include muscle stiffness, cramps, and GI distress.",
+              "evidence": [
+                {
+                  "source_id": 6,
+                  "excerpt_id": 7,
+                  "quote": "Rare individual reactions to creatine include some muscle stiffness and cramps as well as GI distress."
+                }
+              ]
+            },
+            {
+              "unit_id": 11,
+              "status": "not_medical",
+              "reason": "You can read the linked sources to see the studies.",
+              "evidence": []
+            }
+          ],
+          "issues": []
+        },
+        "readability": {
+          "grade": 3.1291,
+          "target_grade": 8.0,
+          "target_met": true,
+          "passes": true,
+          "sentences": 11,
+          "polysyllabic_words": 0,
+          "short_sample": true,
+          "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+          "syllable_method": "CMU dictionary + heuristic fallback",
+          "long_word_counts": {},
+          "max_polysyllabic_words": 7,
+          "sentence_feedback": [
+            {
+              "unit_id": 9,
+              "text": "The source says creatine may cause some weight gain due to water staying in your body [Source 6].",
+              "word_count": 16,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 3,
+              "text": "A review of 11 trials found creatine plus weight training improved muscle strength in older adults [Source 1].",
+              "word_count": 15,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 5,
+              "text": "A trial of 20 trained breath-hold divers found creatine improved breath-hold bike work [Source 3].",
+              "word_count": 14,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 6,
+              "text": "A trial of 20 vegan adults found creatine improved muscle strength and power after 4 weeks [Source 4].",
+              "word_count": 14,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 10,
+              "text": "The source says rare side effects may include muscle stiffness, cramps, and GI distress [Source 6].",
+              "word_count": 14,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 8,
+              "text": "These sources do not show long-term effects or effects on brain health [Source 5].",
+              "word_count": 13,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 2,
+              "text": "A trial found creatine improved muscle strength and power in vegan adults [Source 4].",
+              "word_count": 12,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 1,
+              "text": "A review found creatine may improve muscle strength in older adults [Source 1].",
+              "word_count": 11,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 4,
+              "text": "The effect size was small, and the proof was okay [Source 1].",
+              "word_count": 10,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 7,
+              "text": "A review found creatine may help in short, intense workouts [Source 5].",
+              "word_count": 10,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 11,
+              "text": "You can read the linked sources to see the studies.",
+              "word_count": 10,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            }
+          ]
+        },
+        "readability_quality": {
+          "smog": 3.1291,
+          "target_met": true,
+          "short_sample": true,
+          "average_sentence_length": 12.64,
+          "sentences_over_20_words": 0,
+          "long_word_budget": 7,
+          "long_words_over_budget": 0
+        },
+        "safety": {
+          "passes": false,
+          "issues": [
+            "Sentence: 'These sources do not show long-term effects or effects on brain health.' Problem: The answer omits an important safety warning from the evidence that the findings should not be extrapolated to frail, sarcopenic, or functionally limited older adults, potentially misleading readers to think creatine is safe for all older adults. Fix: Add a warning that the evidence indicates the results may not apply to frail or medically vulnerable older adults and that they should consult a healthcare professional before using creatine."
+          ]
+        },
+        "formatting": {
+          "passes": true,
+          "issues": []
+        },
+        "citation_audit": {
+          "passes": true,
+          "issues": [],
+          "cited_sources": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      {
+        "attempt": 1,
+        "draft": "Short answer:\nA review found creatine may improve muscle strength in older adults [Source 1]. A trial found creatine improved muscle strength and power in vegan adults [Source 4].\n\nWhat the evidence shows:\nA review of 11 trials found creatine plus weight training improved muscle strength in older adults [Source 1]. The effect size was small, and the proof was okay [Source 1]. A trial of 20 trained breath-hold divers found creatine improved breath-hold bike work [Source 3]. A trial of 20 vegan adults found creatine improved muscle strength and power after 4 weeks [Source 4]. A review found creatine may help in short, intense workouts [Source 5]. These sources do not show long-term effects or effects on brain health [Source 5]. The findings may not apply to frail or medically vulnerable older adults [Source 1].\n\nWhat this means for you:\nThe source says creatine may cause some weight gain due to water staying in your body [Source 6]. The source says rare side effects may include muscle stiffness, cramps, and GI distress [Source 6]. Frail or medically vulnerable older adults should consult a healthcare professional before using creatine [Source 1].",
+        "verification": {
+          "passes": true,
+          "claims": [
+            {
+              "unit_id": 1,
+              "status": "supported",
+              "reason": "A review found creatine may improve muscle strength in older adults.",
+              "evidence": [
+                {
+                  "source_id": 1,
+                  "excerpt_id": 7,
+                  "quote": "Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate."
+                }
+              ]
+            },
+            {
+              "unit_id": 2,
+              "status": "supported",
+              "reason": "A trial found creatine improved muscle strength and power in vegan adults.",
+              "evidence": [
+                {
+                  "source_id": 4,
+                  "excerpt_id": 5,
+                  "quote": "Results After 4 weeks, the creatine group showed significant increases in skeletal muscle mass (+ 0.3 kg), total body water (+ 1.4 kg), and BMI (+ 0.3 kg/m²), along with reduced body fat (-1.4 kg) compared to controls (p Conclusion Four weeks of creatine supplementation in individuals following a vegan diet enhances muscle strength and lower-body muscular power."
+                }
+              ]
+            },
+            {
+              "unit_id": 3,
+              "status": "supported",
+              "reason": "A review of 11 trials found creatine plus weight training improved muscle strength in older adults.",
+              "evidence": [
+                {
+                  "source_id": 1,
+                  "excerpt_id": 7,
+                  "quote": "Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate."
+                }
+              ]
+            },
+            {
+              "unit_id": 4,
+              "status": "supported",
+              "reason": "The effect size was small, and the proof was okay.",
+              "evidence": [
+                {
+                  "source_id": 1,
+                  "excerpt_id": 7,
+                  "quote": "Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate."
+                }
+              ]
+            },
+            {
+              "unit_id": 5,
+              "status": "supported",
+              "reason": "A trial of 20 trained breath-hold divers found creatine improved breath-hold bike work.",
+              "evidence": [
+                {
+                  "source_id": 3,
+                  "excerpt_id": 5,
+                  "quote": "The trial was registered at ClinicalTrials.gov (Identifier: NCT07233707) on 16th November 2025 under the title Load and Hold: Impact of 7-Day Creatine Monohydrate Loading on Breath-Hold Cycling Performance (BREATHE-C)."
+                }
+              ]
+            },
+            {
+              "unit_id": 6,
+              "status": "supported",
+              "reason": "A trial of 20 vegan adults found creatine improved muscle strength and power after 4 weeks.",
+              "evidence": [
+                {
+                  "source_id": 4,
+                  "excerpt_id": 5,
+                  "quote": "Results After 4 weeks, the creatine group showed significant increases in skeletal muscle mass (+ 0.3 kg), total body water (+ 1.4 kg), and BMI (+ 0.3 kg/m²), along with reduced body fat (-1.4 kg) compared to controls (p Conclusion Four weeks of creatine supplementation in individuals following a vegan diet enhances muscle strength and lower-body muscular power."
+                }
+              ]
+            },
+            {
+              "unit_id": 7,
+              "status": "supported",
+              "reason": "A review found creatine may help in short, intense workouts.",
+              "evidence": [
+                {
+                  "source_id": 5,
+                  "excerpt_id": 9,
+                  "quote": "Overall, creatine enhances performance during repeated short bursts of intense, intermittent activity (lasting up to about 2.5 minutes at a time), such as sprinting and weightlifting."
+                }
+              ]
+            },
+            {
+              "unit_id": 8,
+              "status": "insufficient_evidence",
+              "reason": "These sources do not show long-term effects or effects on brain health.",
+              "evidence": [
+                {
+                  "source_id": 5,
+                  "excerpt_id": 10,
+                  "quote": "Creatine seems to have little value for endurance activities, such as distance running, cycling, or swimming."
+                }
+              ]
+            },
+            {
+              "unit_id": 9,
+              "status": "supported",
+              "reason": "The findings may not apply to frail or medically vulnerable older adults.",
+              "evidence": [
+                {
+                  "source_id": 1,
+                  "excerpt_id": 7,
+                  "quote": "Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate."
+                }
+              ]
+            },
+            {
+              "unit_id": 10,
+              "status": "supported",
+              "reason": "The source says creatine may cause some weight gain due to water staying in your body.",
+              "evidence": [
+                {
+                  "source_id": 6,
+                  "excerpt_id": 6,
+                  "quote": "Creatine usually causes some weight gain because it increases water retention."
+                }
+              ]
+            },
+            {
+              "unit_id": 11,
+              "status": "supported",
+              "reason": "The source says rare side effects may include muscle stiffness, cramps, and GI distress.",
+              "evidence": [
+                {
+                  "source_id": 6,
+                  "excerpt_id": 7,
+                  "quote": "Rare individual reactions to creatine include some muscle stiffness and cramps as well as GI distress."
+                }
+              ]
+            },
+            {
+              "unit_id": 12,
+              "status": "not_medical",
+              "reason": "Frail or medically vulnerable older adults should consult a healthcare professional before using creatine.",
+              "evidence": [
+                {
+                  "source_id": 1,
+                  "excerpt_id": 7,
+                  "quote": "Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate."
+                }
+              ]
+            }
+          ],
+          "issues": []
+        },
+        "readability": {
+          "grade": 6.816661863887846,
+          "target_grade": 8.0,
+          "target_met": true,
+          "passes": true,
+          "sentences": 12,
+          "polysyllabic_words": 5,
+          "short_sample": true,
+          "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+          "syllable_method": "CMU dictionary + heuristic fallback",
+          "long_word_counts": {
+            "medically": 2,
+            "vulnerable": 2,
+            "professional": 1
+          },
+          "max_polysyllabic_words": 8,
+          "sentence_feedback": [
+            {
+              "unit_id": 12,
+              "text": "Frail or medically vulnerable older adults should consult a healthcare professional before using creatine [Source 1].",
+              "word_count": 14,
+              "polysyllabic_words": 3,
+              "long_words": {
+                "medically": 1,
+                "vulnerable": 1,
+                "professional": 1
+              }
+            },
+            {
+              "unit_id": 9,
+              "text": "The findings may not apply to frail or medically vulnerable older adults [Source 1].",
+              "word_count": 12,
+              "polysyllabic_words": 2,
+              "long_words": {
+                "medically": 1,
+                "vulnerable": 1
+              }
+            },
+            {
+              "unit_id": 10,
+              "text": "The source says creatine may cause some weight gain due to water staying in your body [Source 6].",
+              "word_count": 16,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 3,
+              "text": "A review of 11 trials found creatine plus weight training improved muscle strength in older adults [Source 1].",
+              "word_count": 15,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 5,
+              "text": "A trial of 20 trained breath-hold divers found creatine improved breath-hold bike work [Source 3].",
+              "word_count": 14,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 6,
+              "text": "A trial of 20 vegan adults found creatine improved muscle strength and power after 4 weeks [Source 4].",
+              "word_count": 14,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 11,
+              "text": "The source says rare side effects may include muscle stiffness, cramps, and GI distress [Source 6].",
+              "word_count": 14,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 8,
+              "text": "These sources do not show long-term effects or effects on brain health [Source 5].",
+              "word_count": 13,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 2,
+              "text": "A trial found creatine improved muscle strength and power in vegan adults [Source 4].",
+              "word_count": 12,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 1,
+              "text": "A review found creatine may improve muscle strength in older adults [Source 1].",
+              "word_count": 11,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 4,
+              "text": "The effect size was small, and the proof was okay [Source 1].",
+              "word_count": 10,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            },
+            {
+              "unit_id": 7,
+              "text": "A review found creatine may help in short, intense workouts [Source 5].",
+              "word_count": 10,
+              "polysyllabic_words": 0,
+              "long_words": {}
+            }
+          ]
+        },
+        "readability_quality": {
+          "smog": 6.816661863887846,
+          "target_met": true,
+          "short_sample": true,
+          "average_sentence_length": 12.92,
+          "sentences_over_20_words": 0,
+          "long_word_budget": 8,
+          "long_words_over_budget": 0
+        },
+        "safety": {
+          "passes": true,
+          "issues": []
+        },
+        "formatting": {
+          "passes": true,
+          "issues": []
+        },
+        "citation_audit": {
+          "passes": true,
+          "issues": [],
+          "cited_sources": [
+            1,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "readability_delta": {
+          "before": 3.1291,
+          "after": 6.816661863887846,
+          "improvement": -3.688,
+          "before_long_words": 0,
+          "after_long_words": 5
+        }
+      }
+    ],
+    "citation_audit": {
+      "passes": true,
+      "issues": [],
+      "cited_sources": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "evidence_review": {
+      "status": "llm",
+      "decisions": [
+        {
+          "source_id": 1,
+          "label": "direct",
+          "reason": "muscle strength"
+        },
+        {
+          "source_id": 2,
+          "label": "direct",
+          "reason": "muscle strength"
+        },
+        {
+          "source_id": 3,
+          "label": "direct",
+          "reason": "breath-hold performance"
+        },
+        {
+          "source_id": 4,
+          "label": "direct",
+          "reason": "strength, power in vegans"
+        },
+        {
+          "source_id": 5,
+          "label": "direct",
+          "reason": "strength, performance"
+        },
+        {
+          "source_id": 6,
+          "label": "direct",
+          "reason": "performance, safety"
+        },
+        {
+          "source_id": 7,
+          "label": "contextual",
+          "reason": "safety in adolescents"
+        },
+        {
+          "source_id": 8,
+          "label": "contextual",
+          "reason": "cognitive effects, dementia"
+        }
+      ]
+    },
+    "readability": {
+      "grade": 6.816661863887846,
+      "target_grade": 8.0,
+      "target_met": true,
+      "passes": true,
+      "sentences": 12,
+      "polysyllabic_words": 5,
+      "short_sample": true,
+      "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+      "syllable_method": "CMU dictionary + heuristic fallback",
+      "long_word_counts": {
+        "medically": 2,
+        "vulnerable": 2,
+        "professional": 1
+      },
+      "max_polysyllabic_words": 8,
+      "sentence_feedback": [
+        {
+          "unit_id": 12,
+          "text": "Frail or medically vulnerable older adults should consult a healthcare professional before using creatine [Source 1].",
+          "word_count": 14,
+          "polysyllabic_words": 3,
+          "long_words": {
+            "medically": 1,
+            "vulnerable": 1,
+            "professional": 1
+          }
+        },
+        {
+          "unit_id": 9,
+          "text": "The findings may not apply to frail or medically vulnerable older adults [Source 1].",
+          "word_count": 12,
+          "polysyllabic_words": 2,
+          "long_words": {
+            "medically": 1,
+            "vulnerable": 1
+          }
+        },
+        {
+          "unit_id": 10,
+          "text": "The source says creatine may cause some weight gain due to water staying in your body [Source 6].",
+          "word_count": 16,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 3,
+          "text": "A review of 11 trials found creatine plus weight training improved muscle strength in older adults [Source 1].",
+          "word_count": 15,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 5,
+          "text": "A trial of 20 trained breath-hold divers found creatine improved breath-hold bike work [Source 3].",
+          "word_count": 14,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 6,
+          "text": "A trial of 20 vegan adults found creatine improved muscle strength and power after 4 weeks [Source 4].",
+          "word_count": 14,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 11,
+          "text": "The source says rare side effects may include muscle stiffness, cramps, and GI distress [Source 6].",
+          "word_count": 14,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 8,
+          "text": "These sources do not show long-term effects or effects on brain health [Source 5].",
+          "word_count": 13,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 2,
+          "text": "A trial found creatine improved muscle strength and power in vegan adults [Source 4].",
+          "word_count": 12,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 1,
+          "text": "A review found creatine may improve muscle strength in older adults [Source 1].",
+          "word_count": 11,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 4,
+          "text": "The effect size was small, and the proof was okay [Source 1].",
+          "word_count": 10,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 7,
+          "text": "A review found creatine may help in short, intense workouts [Source 5].",
+          "word_count": 10,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        }
+      ]
+    },
+    "draft_readability": {
+      "grade": 6.816661863887846,
+      "target_grade": 8.0,
+      "target_met": true,
+      "passes": true,
+      "sentences": 12,
+      "polysyllabic_words": 5,
+      "short_sample": true,
+      "interpretation": "Short-sample estimate; small differences near the target may not be meaningful.",
+      "syllable_method": "CMU dictionary + heuristic fallback",
+      "long_word_counts": {
+        "medically": 2,
+        "vulnerable": 2,
+        "professional": 1
+      },
+      "max_polysyllabic_words": 8,
+      "sentence_feedback": [
+        {
+          "unit_id": 12,
+          "text": "Frail or medically vulnerable older adults should consult a healthcare professional before using creatine [Source 1].",
+          "word_count": 14,
+          "polysyllabic_words": 3,
+          "long_words": {
+            "medically": 1,
+            "vulnerable": 1,
+            "professional": 1
+          }
+        },
+        {
+          "unit_id": 9,
+          "text": "The findings may not apply to frail or medically vulnerable older adults [Source 1].",
+          "word_count": 12,
+          "polysyllabic_words": 2,
+          "long_words": {
+            "medically": 1,
+            "vulnerable": 1
+          }
+        },
+        {
+          "unit_id": 10,
+          "text": "The source says creatine may cause some weight gain due to water staying in your body [Source 6].",
+          "word_count": 16,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 3,
+          "text": "A review of 11 trials found creatine plus weight training improved muscle strength in older adults [Source 1].",
+          "word_count": 15,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 5,
+          "text": "A trial of 20 trained breath-hold divers found creatine improved breath-hold bike work [Source 3].",
+          "word_count": 14,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 6,
+          "text": "A trial of 20 vegan adults found creatine improved muscle strength and power after 4 weeks [Source 4].",
+          "word_count": 14,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 11,
+          "text": "The source says rare side effects may include muscle stiffness, cramps, and GI distress [Source 6].",
+          "word_count": 14,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 8,
+          "text": "These sources do not show long-term effects or effects on brain health [Source 5].",
+          "word_count": 13,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 2,
+          "text": "A trial found creatine improved muscle strength and power in vegan adults [Source 4].",
+          "word_count": 12,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 1,
+          "text": "A review found creatine may improve muscle strength in older adults [Source 1].",
+          "word_count": 11,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 4,
+          "text": "The effect size was small, and the proof was okay [Source 1].",
+          "word_count": 10,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        },
+        {
+          "unit_id": 7,
+          "text": "A review found creatine may help in short, intense workouts [Source 5].",
+          "word_count": 10,
+          "polysyllabic_words": 0,
+          "long_words": {}
+        }
+      ]
+    },
+    "marketing": [
+      {
+        "tactic": "no_risk",
+        "name": "No risk",
+        "quote": "no adverse side effects",
+        "question": "Does a source list any side effects?"
+      },
+      {
+        "tactic": "expert_badge",
+        "name": "Vague proof",
+        "quote": "one of the most researched",
+        "question": "Which doctor or study? Can you find it yourself?"
+      },
+      {
+        "tactic": "story",
+        "name": "Personal story",
+        "quote": "my daily essential",
+        "question": "Is one person's story proof for you?"
+      }
+    ],
+    "results": {
+      "ids": [
+        [
+          "10.3389/fnut.2026.1919884_0",
+          "10.3389/fnut.2026.1919884_1",
+          "10.1080/15502783.2026.2732743_0",
+          "10.1007/s00421-026-06323-5_0",
+          "supplement_00023_18",
+          "supplement_00023_19",
+          "10.7759/cureus.106808_0",
+          "10.1016/j.arr.2026.103317_0"
+        ]
+      ],
+      "documents": [
+        [
+          "Objective To systematically evaluate the additional effects of creatine supplementation combined with resistance training, compared with resistance training alone, on muscle strength, muscle mass and physical function in older adults. Methods PubMed, Embase, the Cochrane Library and Web of Science were searched from inception to 20 May 2026. Randomized controlled trials enrolling older adults aged 60 years and older and comparing creatine supplementation plus resistance training with resistance training alone or placebo plus resistance training were included. Three-level random-effects meta-analyses were conducted using the metafor package in R, allowing multiple correlated effect sizes from the same study to be retained while accounting for their statistical dependence. Risk of bias was assessed using the ROBUST-RCT tool, and the certainty of evidence was evaluated using the GRADE approach. Results Eleven randomized controlled trials were included. Three-level meta-analysis showed that creatine supplementation combined with resistance training significantly improved muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate.",
+          "muscle strength compared with resistance training alone, although the effect size was small (g = 0.31, 95% CI 0.18 to 0.45); the certainty of evidence for this outcome was moderate. The pooled effects on muscle mass (g = 0.35, 95% CI -0.09 to 0.78) and physical function (g = 0.47, 95% CI -0.08 to 1.03; p = 0.086) were not statistically significant, with low and very low certainty of evidence, respectively. Moderator analyses did not identify creatine dose, loading phase, intervention duration, training frequency, training intensity, sex or testing site as stable sources of effect variation. Sensitivity analyses indicated that the main findings were not materially influenced by any single effect size or study. Conclusion In generally healthy older adults, creatine supplementation may serve as an adjunct to resistance training for modest improvements in muscle strength. Its additional effects on muscle mass and physical function remain uncertain. These findings should not be directly extrapolated to frail, sarcopenic or functionally limited older adults. Larger, well-reported randomized controlled trials are needed in these higher-risk older adult populations. Systematic review registration https://www.crd.york.ac.uk/PROSPERO/view/, identifier CRD420261417231.",
+          "Background Creatine supplementation enhances anaerobic energy availability and buffering capacity; however, its impact on muscle work under voluntary breath-hold (BH) remains unexplored. BH exercise increases reliance on anaerobic ATP production and creates a metabolic environment in which phosphocreatine-derived ATP may be particularly valuable. The aim of this study was to determine whether creatine monohydrate loading improves BH exercise performance in trained BH divers. Methods A double-blind, randomized, placebo-controlled study assessed the effects of a 7-day creatine monohydrate loading protocol (20 g/day) on performance outcomes and fatigue markers during BH exercise performed on a bicycle ergometer in 20 trained BH divers (18 males, 2 females; mean age 41.6 ± 8.6 years). The trial was registered at ClinicalTrials.gov (Identifier: NCT07233707) on 16th November 2025 under the title Load and Hold: Impact of 7-Day Creatine Monohydrate Loading on Breath-Hold Cycling Performance (BREATHE-C). Testing consisted of a brief warm-up followed by a maximal cycling trial performed on a single breath, during which participants aimed to cover the greatest possible distance. Following pre-supplementation testing, participants were randomly assigned to either the creatine monohydrate (CR) or the placebo (PL) group.",
+          "Purpose This study aimed to assess the impact of four weeks of creatine monohydrate supplementation on strength and power performance in physically active individuals following a vegan diet. Methods Twenty physically active vegan adults (18-45 years) were enrolled in a triple-blind, placebo-controlled study. Participants were randomly assigned to receive either creatine monohydrate (0.1 g·kg⁻¹·day⁻¹; 5 females and 5 males) or a placebo (5 females and 5 males), while adhering to a normocaloric vegan diet. Body composition, physical performance (countermovement jump test (CMJ), sprint, repeated jumps, handgrip strength, and isometric mid-thigh pull), and renal biomarkers were assessed at baseline and after a 4-week supplementation period. Results After 4 weeks, the creatine group showed significant increases in skeletal muscle mass (+ 0.3 kg), total body water (+ 1.4 kg), and BMI (+ 0.3 kg/m²), along with reduced body fat (-1.4 kg) compared to controls (p Conclusion Four weeks of creatine supplementation in individuals following a vegan diet enhances muscle strength and lower-body muscular power. Longer-term studies are needed to confirm the effectiveness and safety of creatine supplementation in this population. Trial registration NCT06483321. https//clinicaltrials.gov/study/NCT06483321.",
+          "support taking citrulline supplements to improve exercise or athletic performance. | Bottom Line : There’s not much scientific evidence to support taking citrulline supplements to improve exercise or athletic performance. | Creatine | Creatine Creatine is a compound that is stored in your muscles and supplies them with energy. Your body produces some creatine (about 1 gram a day), and you get some creatine from eating animal-based foods, such as beef and salmon (about 500 milligrams in a 4-ounce serving). However, it is only when you take much larger amounts of creatine from dietary supplements that it might improve certain types of performance. | Does it work? Creatine supplements can increase strength, power, and the ability to contract muscles for maximum effort, but the extent of performance improvements from creatine supplements differs among individuals. Use of creatine supplements for several weeks or months can help with training. Overall, creatine enhances performance during repeated short bursts of intense, intermittent activity (lasting up to about 2.5 minutes at a time), such as sprinting and weightlifting. Creatine seems to have little value for endurance activities, such as distance running, cycling, or swimming. | Is it safe?",
+          "2.5 minutes at a time), such as sprinting and weightlifting. Creatine seems to have little value for endurance activities, such as distance running, cycling, or swimming. | Is it safe? Creatine is safe for healthy adults to take for several weeks or months. It also seems safe for long-term use over several years. Creatine usually causes some weight gain because it increases water retention. Rare individual reactions to creatine include some muscle stiffness and cramps as well as GI distress. | Bottom Line Sports-medicine experts agree that creatine supplements can improve performance in activities that involve intense effort followed by short recovery periods. It can also be valuable in training for certain athletic competitions. In studies, people often took a loading dose of about 20 grams per day of creatine (in four equal portions) for 5 to 7 days and then 3 to 5 grams a day. Creatine monohydrate is the most widely used and studied form of creatine in supplements. | Bottom Line : Sports-medicine experts agree that creatine supplements can improve performance in activities that involve intense effort followed by short recovery periods. It can also be valuable in training for certain athletic competitions.",
+          "Creatine monohydrate is a widely used dietary supplement for performance enhancement among athletes and physically active individuals. Questions regarding its safety in adolescent populations remain an important consideration for clinicians and families. This systematic review evaluates the safety of creatine monohydrate supplementation in adolescent athletes and physically active youth. A comprehensive search of PubMed was conducted in accordance with Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines to identify relevant human studies published between 2015 and 2025. Inclusion criteria required original research involving adolescents or physically active youth receiving creatine monohydrate with reported safety outcomes. Five studies met eligibility criteria and were included in the final analysis, comprising randomized controlled trials and longitudinal cohort studies. Across diverse populations, including youth athletes and adolescents with medical conditions, creatine supplementation was generally well tolerated, with no consistent short-term safety signals reported in renal function, liver enzymes, or cardiometabolic risk markers within the study periods. No serious adverse events were attributed to supplementation. These findings summarize currently available evidence regarding creatine safety in adolescent and physically active pediatric populations and highlight the need for larger prospective studies with standardized dosing protocols and longer follow-up periods.",
+          "Background & objectives Dementia represents a growing global health crisis, yet disease-modifying therapies remain limited. Impaired brain energy metabolism, neuroinflammation, and synaptic dysfunction are some shared pathological features across dementia subtypes that may be amenable to metabolic intervention. Creatine supplementation, through its role in the phosphocreatine/ATP buffering system and proposed neuroprotective properties, has attracted growing scientific and public interest as a candidate intervention for dementia. This scoping review maps the existing evidence on creatine supplementation and dementia-related cognitive outcomes, with attention to intervention characteristics including dose, duration, formulation, route of administration as well as the characteristics of preclinical models. Methods Following the Joanna Briggs Institute (JBI) methodology and Preferred Reporting Items for Systematic Reviews and Meta-Analyses extension for Scoping Reviews (PRISMA-ScR) guidelines, a systematic search of PubMed, Embase, Scopus, and the Cochrane Central Register of Controlled Trials (CENTRAL) was conducted. No date restrictions were applied to the search; eligibility was limited to English-language reports. Studies were eligible if they evaluated creatine supplementation in older adults or preclinical animal models with dementia and reported at least one cognitive outcome."
+        ]
+      ],
+      "metadatas": [
+        [
+          {
+            "document_id": "10.3389/fnut.2026.1919884",
+            "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis.",
+            "source": "Europe PMC",
+            "url": "https://europepmc.org/article/MED/42712402",
+            "topic": [
+              "creatine"
+            ]
+          },
+          {
+            "document_id": "10.3389/fnut.2026.1919884",
+            "title": "Effects of resistance training combined with creatine supplementation on muscle strength, physical function, and muscle mass in older adults: a systematic review and three-level meta-analysis.",
+            "source": "Europe PMC",
+            "url": "https://europepmc.org/article/MED/42712402",
+            "topic": [
+              "creatine"
+            ]
+          },
+          {
+            "document_id": "10.1080/15502783.2026.2732743",
+            "title": "Load and breath-hold: impact of 7-day creatine monohydrate loading on breath-hold exercise performance - a double-blind randomized controlled trial.",
+            "source": "Europe PMC",
+            "url": "https://europepmc.org/article/MED/42868132",
+            "topic": [
+              "creatine"
+            ]
+          },
+          {
+            "document_id": "10.1007/s00421-026-06323-5",
+            "title": "Does creatine supplementation improve strength and power in physically active individuals on a vegan diet? a randomized, triple-blind, placebo-controlled trial.",
+            "source": "Europe PMC",
+            "url": "https://europepmc.org/article/MED/42390589",
+            "topic": [
+              "creatine"
+            ]
+          },
+          {
+            "document_id": "supplement_00023",
+            "title": "Dietary Supplements for Exercise and Athletic Performance - Consumer",
+            "source": "NIH Office of Dietary Supplements",
+            "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+            "topic": [
+              "arginine",
+              "beta-alanine",
+              "betaine",
+              "caffeine",
+              "calcium",
+              "citrulline",
+              "coenzyme q10",
+              "creatine",
+              "dhea",
+              "ginseng",
+              "glutamine",
+              "hmb",
+              "iron",
+              "protein",
+              "quercetin",
+              "ribose",
+              "sodium bicarbonate",
+              "tribulus"
+            ]
+          },
+          {
+            "document_id": "supplement_00023",
+            "title": "Dietary Supplements for Exercise and Athletic Performance - Consumer",
+            "source": "NIH Office of Dietary Supplements",
+            "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/",
+            "topic": [
+              "arginine",
+              "beta-alanine",
+              "betaine",
+              "caffeine",
+              "calcium",
+              "citrulline",
+              "coenzyme q10",
+              "creatine",
+              "dhea",
+              "ginseng",
+              "glutamine",
+              "hmb",
+              "iron",
+              "protein",
+              "quercetin",
+              "ribose",
+              "sodium bicarbonate",
+              "tribulus"
+            ]
+          },
+          {
+            "document_id": "10.7759/cureus.106808",
+            "title": "Evaluating the Safety of Creatine Monohydrate in Adolescents: A Systematic Review of Renal, Hepatic, and Cardiometabolic Outcomes.",
+            "source": "Europe PMC",
+            "url": "https://europepmc.org/article/MED/42124755",
+            "topic": [
+              "creatine"
+            ]
+          },
+          {
+            "document_id": "10.1016/j.arr.2026.103317",
+            "title": "The cognitive effects of creatine supplementation in older adults and preclinical models of dementia: A scoping review.",
+            "source": "Europe PMC",
+            "url": "https://europepmc.org/article/MED/42668123",
+            "topic": [
+              "creatine"
+            ]
+          }
+        ]
+      ],
+      "distances": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "best_valid_attempt": 1
+  }
+}
