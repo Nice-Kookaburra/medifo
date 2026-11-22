@@ -1,3 +1,4 @@
+import argparse
 import json
 import re
 import time
@@ -41,7 +42,7 @@ SUPPLEMENTS = {
     ]
 }
 
-OUTPUT = Path("supplement_documents_v2.json")
+OUTPUT = Path(__file__).resolve().parent / "supplement_documents_v2.json"
 
 
 def clean_text(text):
@@ -113,6 +114,10 @@ def fetch_articles(supplement, limit=30):
     return results_container.get("result") or []
 
 def main():
+    parser = argparse.ArgumentParser(description="Build the Europe PMC supplement corpus.")
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+
     documents_by_id = {}
 
     for category, supplements_list in SUPPLEMENTS.items():
@@ -177,12 +182,13 @@ def main():
     documents = list(documents_by_id.values())
 
     # Save dataset
-    OUTPUT.write_text(
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
         json.dumps(documents, indent=2, ensure_ascii=False),
         encoding="utf-8"
     )
 
-    print(f"Saved {len(documents)} unique articles")
+    print(f"Saved {len(documents)} unique articles to {args.output}")
 
 
 if __name__ == "__main__":

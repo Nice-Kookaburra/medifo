@@ -424,6 +424,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--target", type=int, default=None)
     parser.add_argument("--delay", type=float, default=2.0)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
 
     with sync_playwright() as p:
@@ -454,14 +455,15 @@ def main():
 
         browser.close()
 
-    OUTPUT.write_text(
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
         json.dumps(final_docs, ensure_ascii=False, indent=2),
         encoding="utf-8"
     )
 
     print(
         f"\nProcess Complete. Generated {len(final_docs)} "
-        f"chunks inside: {OUTPUT}"
+        f"chunks inside: {args.output}"
     )
 
 

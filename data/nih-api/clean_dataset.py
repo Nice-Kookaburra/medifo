@@ -1,41 +1,86 @@
-import json, re, html
+import argparse
+import html
+import json
+import re
 from pathlib import Path
+
 from bs4 import BeautifulSoup
 
-SOURCE=Path('/mnt/data/files/Pasted text(20261031-081919).txt')
-OUTPUT=Path('/mnt/data/supplement_documents_cleaned.json')
-REPORT=Path('/mnt/data/supplement_cleaning_report.txt')
 
 def clean_text(raw):
-    raw=html.unescape(raw or '')
-    soup=BeautifulSoup(raw,'html.parser')
-    for tag in soup(['script','style','noscript']): tag.decompose()
-    # Keep headings and table cells distinguishable, even when source HTML is malformed.
-    for tag in soup.find_all(['h1','h2','h3','h4','h5','h6']):
-        tag.insert_before('\n\n')
-        tag.insert_after('\n')
-    for tag in soup.find_all(['p','li','tr','br']): tag.insert_before('\n')
-    for tag in soup.find_all(['td','th']): tag.insert_after(' | ')
-    text=soup.get_text(separator=' ',strip=False)
-    text=html.unescape(text)
-    text=text.replace('\xa0',' ').replace('\u200b','')
-    text=re.sub(r'[ \t]+',' ',text)
-    text=re.sub(r' *\| *(?:\| *)+',' | ',text)
-    text=re.sub(r' *\n *','\n',text)
-    text=re.sub(r'\n{3,}','\n\n',text)
-    return text.strip(' \n|')
+    raw = html.unescape(raw or "")
+    soup = BeautifulSoup(raw, "html.parser")
+    for tag in soup(["script", "style", "noscript"]):
+        tag.decompose()
 
-with SOURCE.open(encoding='utf-8') as f: data=json.load(f)
-cleaned=[];empty=[];changed=0; length_before=length_after=0
-for item in data:
-    new=dict(item)
-    old=item.get('text','')
-    new['text']=clean_text(old)
-    length_before+=len(old);length_after+=len(new['text'])
-    changed+=(new['text']!=old)
-    if not new['text']: empty.append(item.get('id'))
-    cleaned.append(new)
-with OUTPUT.open('w',encoding='utf-8') as f: json.dump(cleaned,f,ensure_ascii=False,indent=2)
-REPORT.write_text(f'''Supplement dataset cleaning report\n\nSource records: {len(data)}\nOutput records: {len(cleaned)}\nChanged text fields: {changed}\nEmpty text records after cleaning: {len(empty)}\nTotal text characters before: {length_before:,}\nTotal text characters after: {length_after:,}\n\nOperations:\n- Decode HTML entities (including repeated encodings where present).\n- Remove HTML/XML presentation tags while retaining visible text.\n- Remove script, style and noscript blocks.\n- Preserve paragraph, heading, list, row and cell boundaries as readable text.\n- Normalize whitespace.\n- Preserve original id, title, source, url, topic, and all other metadata.\n- Preserve original record count and ordering; no source text was added from outside the dataset.\n\nCautions:\n- This is markup and whitespace cleaning, not semantic re-chunking.\n- Original source segments may contain duplicated or incomplete context; inspect before indexing.\n- The source may include unrelated supplements; no topic filtering was applied.\n- Rebuild the vector and BM25 indexes from this file to see changes.\n''',encoding='utf-8')
-print(REPORT.read_text())
-print('Example:',cleaned[624]['text'][:700])
+    # Keep headings and table cells distinguishable even when source HTML is malformed.
+    for tag in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
+        tag.insert_before("\n\n")
+        tag.insert_after("\n")
+    for tag in soup.find_all(["p", "li", "tr", "br"]):
+        tag.insert_before("\n")
+    for tag in soup.find_all(["td", "th"]):
+        tag.insert_after(" | ")
+
+    text = html.unescape(soup.get_text(separator=" ", strip=False))
+    text = text.replace("\xa0", " ").replace("\u200b", "")
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r" *\| *(?:\| *)+", " | ", text)
+    text = re.sub(r" *\n *", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip(" \n|")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Clean text in a combined NIH dataset.")
+    parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+
+    paths = [args.input, args.output]
+    if args.report is not None:
+        paths.append(args.report)
+    if len({path.resolve() for path in paths}) != len(paths):
+        parser.error("Input, output and report paths must differ.")
+
+    with args.input.open(encoding="utf-8") as handle:
+        documents = json.load(handle)
+    if not isinstance(documents, list) or any(
+        not isinstance(document, dict) for document in documents
+    ):
+        parser.error("Expected a JSON list of document objects.")
+
+    cleaned = []
+    changed = empty = length_before = length_after = 0
+    for document in documents:
+        original = document.get("text") or ""
+        text = clean_text(original)
+        cleaned.append({**document, "text": text})
+        changed += text != original
+        empty += not text
+        length_before += len(original)
+        length_after += len(text)
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("w", encoding="utf-8") as handle:
+        json.dump(cleaned, handle, ensure_ascii=False, indent=2)
+
+    report = (
+        f"Source records: {len(documents)}\n"
+        f"Output records: {len(cleaned)}\n"
+        f"Changed text fields: {changed}\n"
+        f"Empty text records after cleaning: {empty}\n"
+        f"Total text characters before: {length_before:,}\n"
+        f"Total text characters after: {length_after:,}\n"
+    )
+    if args.report is not None:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(report, encoding="utf-8")
+
+    print(report, end="")
+    print(f"Saved to: {args.output}")
+
+
+if __name__ == "__main__":
+    main()
