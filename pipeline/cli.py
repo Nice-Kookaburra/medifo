@@ -7,7 +7,7 @@ Commands ([ ] means optional):
         [--json]               print the full result record instead of just the answer
     chat                load the pipeline once, then ask many questions in a loop
     marketing "<text>"  scan a text for selling tricks (instant, no LLM, no setup)
-    eval                run every question in eval/questions.txt and save a summary to eval/runs
+    eval                run every question in eval/data/questions.txt and save a summary to eval/runs
         [--questions FILE]     use a different question file
         [--limit N]            only run the first N questions
     index               build the vector index
@@ -21,7 +21,7 @@ import argparse
 import json
 from pathlib import Path
 
-DEFAULT_QUESTIONS = Path(__file__).parent.parent / "eval" / "questions.txt"
+DEFAULT_QUESTIONS = Path(__file__).parent.parent / "eval" / "data" / "questions.txt"
 
 
 def pipeline_options(args):

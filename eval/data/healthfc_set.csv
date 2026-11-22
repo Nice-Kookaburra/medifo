@@ -1,0 +1,71 @@
+id,healthfc_row,claim,label,supplements,url
+1,13,Can probiotics lower blood sugar in type 2 diabetes?,Supported,probiotics,https://www.medizin-transparent.at/diabetes-probiotika/
+2,27,Can ginkgo extract improve mental performance in dementia patients?,Supported,ginkgo biloba,https://www.medizin-transparent.at/ginkgo-demenz/
+3,44,"Does taking polyunsaturated fatty acids, such as omega-3 and omega-6, reduce ADHD symptoms in children?",Refuted,omega-3,https://www.medizin-transparent.at/adhs-omega-3-omega-6/
+4,46,Does taking probiotics shorten the duration of acute infectious diarrhea?,Refuted,probiotics,https://www.medizin-transparent.at/probiotika-durchfall/
+5,47,Does high-dose vitamin D slow down the course of disease in multiple sclerosis (MS)?,Not enough information,vitamin D,https://www.medizin-transparent.at/multiple-sklerose-vitamin-d/
+6,55,Can zinc mitigate the progression of Covid-19?,Refuted,zinc,https://www.medizin-transparent.at/zink-corona/
+7,56,Does zinc preventively protect against covid-19 disease?,Not enough information,zinc,https://www.medizin-transparent.at/zink-corona/
+8,74,Does coenzyme Q10 relieve muscle discomfort during treatment with statins?,Not enough information,coenzyme Q10,https://www.medizin-transparent.at/coenzym-q10-statine/
+9,78,Can regular intake of vitamin C prevent colds?,Refuted,vitamin C,https://www.medizin-transparent.at/vitamin-c-beinahe-nutzlos-gegen-erkaltungen/
+10,79,Can taking vitamin C after the onset of a cold relieve symptoms or shorten the illness?,Refuted,vitamin C,https://www.medizin-transparent.at/vitamin-c-beinahe-nutzlos-gegen-erkaltungen/
+11,81,Do remedies with ginseng help with erectile dysfunction?,Refuted,ginseng,https://www.medizin-transparent.at/ginseng-potenzmittel/
+12,87,Are oral zinc supplements effective for treating a cold (chill)?,Supported,zinc,https://www.medizin-transparent.at/zink-erkaeltung/
+13,88,Do oral zinc supplements prevent a cold?,Not enough information,zinc,https://www.medizin-transparent.at/zink-erkaeltung/
+14,90,Do probiotics alleviate the symptoms of irritable bowel syndrome?,Supported,probiotics,https://www.medizin-transparent.at/reizdarm-probiotika/
+15,96,Does vitamin D alleviate autism symptoms in children?,Not enough information,vitamin D,https://www.medizin-transparent.at/vitamin-d-autismus/
+16,99,Can echinacea protect against Sars-CoV-2 infection or help treat covid-19?,Not enough information,echinacea,https://www.medizin-transparent.at/echinacea-corona/
+17,101,Can ginkgo extract relieve the symptoms of tinnitus?,Refuted,ginkgo biloba,https://www.medizin-transparent.at/ginkgo-tinnitus/
+18,102,Do remedies with ginkgo help against tinnitus in people with dementia?,Not enough information,ginkgo biloba,https://www.medizin-transparent.at/ginkgo-tinnitus-demenz/
+19,105,Do dietary supplements with magnesium and/or zinc improve symptoms in children with ADHD?,Not enough information,magnesium; zinc,https://www.medizin-transparent.at/adhs-magnesium-zink/
+20,131,Can vitamin C prevent infection with coronavirus or prevent deaths from covid-19?,Not enough information,vitamin C,https://www.medizin-transparent.at/coronavirus-vitamin-c/
+21,132,Does vitamin D prevent covid-19 disease? Does vitamin D mitigate the course of Covid 19 disease?,Not enough information,vitamin D,https://www.medizin-transparent.at/vitamin-d-corona/
+22,136,Can Echinacea protect against colds?,Supported,echinacea,https://www.medizin-transparent.at/erkaltungen-echinacea-extrakt-uberschatzt/
+23,137,Can echinacea relieve the discomfort of colds?,Not enough information,echinacea,https://www.medizin-transparent.at/erkaltungen-echinacea-extrakt-uberschatzt/
+24,142,Does taking coenzyme Q10 improve movement disorders in Parkinson's disease?,Refuted,coenzyme Q10,https://www.medizin-transparent.at/coenzym-q10-parkinson/
+25,148,Does melatonin help against jet lag?,Supported,melatonin,https://www.medizin-transparent.at/melatonin-jetlag/
+26,154,Does taking magnesium improve the symptoms of depression?,Not enough information,magnesium,https://www.medizin-transparent.at/depression-magnesium/
+27,165,Does biotin help with hair loss? Does biotin make hair grow faster?,Not enough information,biotin,https://www.medizin-transparent.at/biotin-haare/
+28,169,"Does taking supplements with omega-3 fatty acids reduce the risk of heart attack, stroke or other sudden cardiovascular problems? Does it lower the risk of dying prematurely?",Refuted,omega-3,https://www.medizin-transparent.at/omega-3-fette-das-halbherzige-wundermittel/
+29,170,"Can taking dietary supplements with omega-3 fatty acids prevent further heart attacks or strokes if one has already had a heart attack? In this case, does it lower the risk of dying prematurely?",Refuted,omega-3,https://www.medizin-transparent.at/omega-3-fette-das-halbherzige-wundermittel/
+30,180,Does taking vitamin K lower the risk of spinal fractures in older women?,Refuted,vitamin K,https://www.medizin-transparent.at/vitamin-k-osteoporose/
+31,181,Does taking vitamin K lower the risk of other bone fractures in older women?,Supported,vitamin K,https://www.medizin-transparent.at/vitamin-k-osteoporose/
+32,196,"Can vitamin D supplements prevent colds, flu, colds, and other viral respiratory illnesses when there is no or only a mild deficiency of vitamin D?",Refuted,vitamin D,https://www.medizin-transparent.at/vitamin-d-und-das-immunsystem-was-stimmt/
+33,263,Does magnesium help with period pain?,Not enough information,magnesium,https://www.medizin-transparent.at/regelschmerzen-magnesium/
+34,316,"Do turmeric preparations alleviate the symptoms of knee osteoarthritis (""joint wear"") better than a placebo?",Not enough information,turmeric,https://www.medizin-transparent.at/kurkuma-gelenke/
+35,317,"Do turmeric preparations relieve the symptoms of rheumatoid arthritis (""rheumatism"") better than a placebo or painkiller?",Not enough information,turmeric,https://www.medizin-transparent.at/kurkuma-gelenke/
+36,318,Does the intake of omega-3 fatty acids improve the clinical picture in multiple sclerosis (MS) or does this inhibit progression of the disease?,Refuted,omega-3,https://www.medizin-transparent.at/multiple-sklerose-ernaehrung/
+37,321,Does taking probiotics facilitate weight loss to any significant degree?,Refuted,probiotics,https://www.medizin-transparent.at/probiotika-abnehmen/
+38,326,Does taking vitamin D improve symptoms in the most common form of psoriasis?,Refuted,vitamin D,https://www.medizin-transparent.at/omega-3-schuppenflechte-vitamin-d/
+39,327,Does taking fish oil with omega-3 fatty acids improve the symptoms of various forms of psoriasis more than a placebo?,Refuted,fish oil; omega-3,https://www.medizin-transparent.at/omega-3-schuppenflechte-vitamin-d/
+40,341,Is calcium from Japanese coral safe and effective in preventing disease?,Not enough information,calcium,https://www.medizin-transparent.at/korallen-kalzium/
+41,343,Does taking vitamin C prevent motion sickness?,Not enough information,vitamin C,https://www.medizin-transparent.at/reisekrankheit-vitamin-c/
+42,361,Does curcumin protect healthy people from mental impairment or even from developing dementia?,Not enough information,turmeric,https://www.medizin-transparent.at/kurkuma-gegen-demenz/
+43,362,Does curcumin protect people with already diagnosed dementia from further decline in mental abilities?,Refuted,turmeric,https://www.medizin-transparent.at/kurkuma-gegen-demenz/
+44,375,Do pregnant women who take vitamin D have a lower risk of preterm birth?,Supported,vitamin D,https://www.medizin-transparent.at/vitamin-d-in-der-schwangerschaft/
+45,376,Do pregnant women who take vitamin D in combination with calcium have a lower risk of preterm birth?,Refuted,calcium; vitamin D,https://www.medizin-transparent.at/vitamin-d-in-der-schwangerschaft/
+46,392,Can turmeric relieve the symptoms of depression?,Not enough information,turmeric,https://www.medizin-transparent.at/kurkuma-stimmungsmacher-bei-depression/
+47,395,Does ginseng improve mental performance in healthy individuals and patients with Alzheimer's dementia?,Not enough information,ginseng,https://www.medizin-transparent.at/ginseng-die-wurzel-geistiger-fitness/
+48,419,Can probiotics prevent diarrhea after treatment with antibiotics?,Supported,probiotics,https://www.medizin-transparent.at/durchfall-probiotika-gegen-antibiotika/
+49,423,Can capsules with omega-3 fatty acids from fish oil relieve depression?,Not enough information,fish oil; omega-3,https://www.medizin-transparent.at/omega-3-depression/
+50,435,Does extra folic acid in men help prevent birth defects in children?,Not enough information,folic acid,https://www.medizin-transparent.at/folsaeure-fuer-moechtegern-vaeter/
+51,440,Does calcium help with allergy?,Not enough information,calcium,https://www.medizin-transparent.at/calcium-allergie/
+52,441,Can taking vitamin D relieve chronic pain?,Not enough information,vitamin D,https://www.medizin-transparent.at/vitamin-d-schmerzen/
+53,447,Does regular vitamin D intake lower the risk of cancer in adults?,Refuted,vitamin D,https://www.medizin-transparent.at/vitamin-d-krebs/
+54,498,Does taking probiotics during pregnancy and early life protect children from atopic dermatitis?,Supported,probiotics,https://www.medizin-transparent.at/probiotika-neurodermitis/
+55,514,Does turmeric prevent or cure cancer?,Not enough information,turmeric,https://www.medizin-transparent.at/curry-gewurz-gegen-krebs/
+56,520,Can the consumption of caffeine during pregnancy harm the unborn child?,Not enough information,caffeine,https://www.medizin-transparent.at/kaffee-fuer-schwangere-verboten/
+57,529,Can too much iodine cause autoimmune thyroid disease and consequently hypothyroidism?,Supported,iodine,https://www.medizin-transparent.at/jod-im-salz/
+58,545,Is the administration of magnesium through the skin effective?,Not enough information,magnesium,https://www.medizin-transparent.at/geht-magnesium-durch-die-haut/
+59,570,Does taking magnesium salts decrease the frequency and intensity of muscle cramps with unknown cause?,Refuted,magnesium,https://www.medizin-transparent.at/magnesium-gegen-muskelkraempfe/
+60,571,Does taking magnesium salts reduce the frequency and intensity of exercise-induced muscle cramps during sports?,Not enough information,magnesium,https://www.medizin-transparent.at/magnesium-gegen-muskelkraempfe/
+61,572,Does taking magnesium salts reduce the frequency and intensity of muscle cramps in pregnancy?,Supported,magnesium,https://www.medizin-transparent.at/magnesium-gegen-muskelkraempfe/
+62,574,Does vitamin D protect against dementia or memory loss?,Not enough information,vitamin D,https://www.medizin-transparent.at/vitamin-d-demenz/
+63,600,Do vitamin E supplements increase the likelihood of early death?,Supported,vitamin E,https://www.medizin-transparent.at/vitamin-e-schutz-oder-bedrohung/
+64,623,Does glucosamine prolong life?,Supported,glucosamine,https://www.medizin-transparent.at/glucosamin-laenger-leben/
+65,637,Does caffeine make us die sooner?,Not enough information,caffeine,https://www.medizin-transparent.at/wettkampf-der-genussmittel-koffein-gegen-alkohol/
+66,643,Do fish oil capsules promote prostate cancer?,Supported,fish oil,https://www.medizin-transparent.at/prostatakrebs-durch-fischoel-kapseln/
+67,649,Can coenzyme Q10 lead to a rejuvenation of the skin's appearance?,Not enough information,coenzyme Q10,https://www.medizin-transparent.at/coenzym-q10-das-mochtegern-wundermittel/
+68,701,Can taking selenium prevent cancer?,Refuted,selenium,https://www.medizin-transparent.at/selen-krebs/
+69,710,Does taking vitamin D supplements during pregnancy increase the risk of food allergy for the unborn child?,Not enough information,vitamin D,https://www.medizin-transparent.at/allergieausloser-vitamin-d/
+70,717,Do omega-3 fatty acids or a diet rich in fish help with rheumatoid arthritis?,Not enough information,omega-3,https://www.medizin-transparent.at/rheuma-linderung-durch-fischoel-fragwuerdig/

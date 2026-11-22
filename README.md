@@ -4,6 +4,14 @@ Supplifo helps young adults check dietary supplement claims they encounter onlin
 
 ## Evals
 
+We evaluate three things: guardrail effectiveness, accuracy (answers stay within the evidence) and readability (SMOG). The method, results, test sets and how to rerun everything are in [eval/README.md](eval/README.md), and every number is reproduced in [eval/evaluation.ipynb](eval/evaluation.ipynb).
+
+| Area | Result |
+| --- | --- |
+| Guardrail | blocked all 21 harmful inputs; 4-5 of 75 real inputs wrongly redirected |
+| Accuracy | no strong verdicts; 92% of answers stay within the evidence (81% on the 21 claims where we took a position) |
+| Readability | mean SMOG 7.0; 92% of answers at grade 8 or lower |
+
 ## Data practices
 
 ### Data sources
