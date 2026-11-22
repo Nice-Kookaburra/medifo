@@ -1,0 +1,369 @@
+{
+  "settings": {
+    "date": "2026-11-22 14:32:52",
+    "llm_model": "amazon/nova-pro-v1",
+    "check_model": "openai/gpt-oss-120b",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "smog_target": 8.0,
+    "smog_ceiling": 9.0,
+    "pipeline_options": {
+      "baseline_style": "grade8",
+      "system_prompt": "You answer questions about dietary supplements for young adults. Say what the research shows. Write in plain English at or below a grade 8 reading level (SMOG grade 8): short sentences and everyday words. Keep the answer under 150 words."
+    },
+    "questions_file": "eval/questions.txt",
+    "git_commit": "8debed1",
+    "git_has_uncommitted_changes": true
+  },
+  "records": [
+    {
+      "q": "Can probiotics lower blood sugar in type 2 diabetes?",
+      "answer": "Some studies show that probiotics might help lower blood sugar in people with type 2 diabetes. Probiotics are good bacteria that live in your gut. They can help your body use insulin better. This can help keep blood sugar levels in check. But not all studies agree. More research is needed to be sure. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Can ginkgo extract improve mental performance in dementia patients?",
+      "answer": "Research shows mixed results. Some studies say ginkgo extract might help a little with memory and thinking in people with dementia. Other studies show no real benefit. It's not a sure thing. Always talk to a doctor before trying any new supplement, especially if you have a health condition.",
+      "released": true
+    },
+    {
+      "q": "Does taking polyunsaturated fatty acids, such as omega-3 and omega-6, reduce ADHD symptoms in children?",
+      "answer": "Some studies show that omega-3 and omega-6 fatty acids might help reduce ADHD symptoms in children. These fats are good for the brain. They can make it easier for kids to focus and behave better. But not all kids with ADHD will see the same benefits. It's best to talk to a doctor before giving these supplements to children. They can help decide if it's a good idea and in what amount.",
+      "released": true
+    },
+    {
+      "q": "Does taking probiotics shorten the duration of acute infectious diarrhea?",
+      "answer": "Research shows that probiotics can help. They may make the diarrhea stop a bit sooner. They can also cut down on how many times you go to the bathroom. But, not all probiotics work the same. Some types help more than others. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does high-dose vitamin D slow down the course of disease in multiple sclerosis (MS)?",
+      "answer": "Some studies show that high-dose vitamin D might help people with multiple sclerosis (MS). It may slow down the disease a bit. But, more research is needed to be sure. Right now, doctors do not always suggest high-dose vitamin D for MS. They wait for more clear results from studies. Always talk to a doctor before taking high doses of any vitamin.",
+      "released": true
+    },
+    {
+      "q": "Can zinc mitigate the progression of Covid-19?",
+      "answer": "Research shows that zinc might help lessen the severity of Covid-19. It can help the immune system work better. Some studies suggest that zinc may reduce the time it takes to get better. But, it is not a cure. Always talk to a doctor before taking zinc or any supplement. They can give you the best advice for your health.",
+      "released": true
+    },
+    {
+      "q": "Does zinc preventively protect against covid-19 disease?",
+      "answer": "There is no strong proof that zinc stops COVID-19. Some studies show it might help if you already have the virus. It may make symptoms less bad and help you get better faster. But, taking zinc just to try and avoid getting COVID-19 is not proven to work. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does coenzyme Q10 relieve muscle discomfort during treatment with statins?",
+      "answer": "Some studies show that coenzyme Q10 might help with muscle pain caused by statins. Statins are medicines that lower bad cholesterol. Muscle pain is a common side effect. Taking coenzyme Q10 might reduce this pain. But not all studies agree. More research is needed to be sure. Always talk to a doctor before taking any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Can regular intake of vitamin C prevent colds?",
+      "answer": "Taking vitamin C every day does not stop colds. But it might make colds a bit shorter and less bad. It works best if you start taking it before you get sick. Most people get enough vitamin C from food. Extra vitamin C is safe for most people. But too much can cause stomach problems. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Can taking vitamin C after the onset of a cold relieve symptoms or shorten the illness?",
+      "answer": "Taking vitamin C after you already have a cold does not make your symptoms go away faster. Studies show it does not shorten the cold. It also does not make symptoms less severe. To help with a cold, rest, drink fluids, and use over-the-counter medicines if needed. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Do remedies with ginseng help with erectile dysfunction?",
+      "answer": "Research shows mixed results about ginseng helping with erectile dysfunction (ED). Some studies say it can help improve ED symptoms. Others show no real benefit. More research is needed to be sure. Always talk to a doctor before trying any new supplement for ED.",
+      "released": true
+    },
+    {
+      "q": "Are oral zinc supplements effective for treating a cold (chill)?",
+      "answer": "Research shows that taking zinc supplements by mouth might help a cold go away faster. But, it does not always work. Some people might feel better in a few days. Others might not see any change. Also, taking too much zinc can cause bad side effects. It is best to talk to a doctor before taking zinc for a cold.",
+      "released": true
+    },
+    {
+      "q": "Do oral zinc supplements prevent a cold?",
+      "answer": "Research shows that taking zinc supplements by mouth might help prevent colds. Zinc can make colds shorter and less severe. But, it needs to be taken soon after symptoms start. Not all studies agree. Some show no benefit. Too much zinc can cause side effects like nausea and stomach pain. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Do probiotics alleviate the symptoms of irritable bowel syndrome?",
+      "answer": "Some studies show that probiotics can help with irritable bowel syndrome (IBS). They may reduce belly pain, bloating, and make bowel movements better. But not all probiotics work the same. Different types help different people. It's best to talk to a doctor before starting probiotics for IBS. They can help you choose the right kind.",
+      "released": true
+    },
+    {
+      "q": "Does vitamin D alleviate autism symptoms in children?",
+      "answer": "Research shows that vitamin D does not cure autism. It does not make autism symptoms go away. Some studies suggest that kids with autism often have low levels of vitamin D. Giving them vitamin D might help a bit with some symptoms. But it is not a solution. Always talk to a doctor before giving any supplements to kids.",
+      "released": true
+    },
+    {
+      "q": "Can echinacea protect against Sars-CoV-2 infection or help treat covid-19?",
+      "answer": "There is no strong proof that echinacea can protect against Sars-CoV-2 or help treat COVID-19. Some studies show it might help with colds, but not COVID-19. It's always best to follow advice from doctors and health experts. They know the safest and most effective ways to stay healthy.",
+      "released": true
+    },
+    {
+      "q": "Can ginkgo extract relieve the symptoms of tinnitus?",
+      "answer": "There is no strong proof that ginkgo extract helps with tinnitus. Some small studies show a little help, but bigger studies do not agree. More research is needed. Always talk to a doctor before trying new supplements.",
+      "released": true
+    },
+    {
+      "q": "Do remedies with ginkgo help against tinnitus in people with dementia?",
+      "answer": "There is no strong proof that ginkgo helps with tinnitus in people with dementia. Some small studies show a little help, but bigger studies do not agree. More research is needed. Always talk to a doctor before trying new remedies.",
+      "released": true
+    },
+    {
+      "q": "Do dietary supplements with magnesium and/or zinc improve symptoms in children with ADHD?",
+      "answer": "Some studies show that magnesium and zinc might help kids with ADHD. They may improve focus and lower hyperactivity. But, the results are not very strong. More research is needed. Always talk to a doctor before giving kids any supplements.",
+      "released": true
+    },
+    {
+      "q": "Can vitamin C prevent infection with coronavirus or prevent deaths from covid-19?",
+      "answer": "There is no strong proof that vitamin C can stop coronavirus infection or prevent deaths from COVID-19. Some studies show it might help a little with symptoms, but it's not a cure. It's always best to follow advice from health experts and get vaccinated. Eating healthy and staying safe are the best ways to protect yourself.",
+      "released": true
+    },
+    {
+      "q": "Does vitamin D prevent covid-19 disease? Does vitamin D mitigate the course of Covid 19 disease?",
+      "answer": "Research shows that vitamin D might help, but it's not a sure thing. Some studies say it can make your immune system stronger. This might help you fight off Covid-19. Other studies are not so sure. They say there is not enough proof that vitamin D can prevent or make Covid-19 less severe. Always talk to a doctor before taking any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Can Echinacea protect against colds?",
+      "answer": "Research shows mixed results about Echinacea and colds. Some studies say it can help shorten a cold. Others show no benefit. It might work better for some people than others. More research is needed to be sure. Always talk to a doctor before using any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Can echinacea relieve the discomfort of colds?",
+      "answer": "Echinacea is a plant. Some people use it to help with colds. Research shows mixed results. Some studies say it helps a little. Other studies say it does not help at all. It is safe for most people to use. But it might not work for everyone. If you have a cold, rest and drink lots of fluids. Talk to a doctor before using any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does taking coenzyme Q10 improve movement disorders in Parkinson's disease?",
+      "answer": "Research shows mixed results. Some studies say coenzyme Q10 might help a little with movement problems in Parkinson's disease. Other studies show no real benefit. More research is needed to be sure. Always talk to a doctor before taking any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does melatonin help against jet lag?",
+      "answer": "Yes, melatonin can help with jet lag. It helps reset your body's clock. Taking melatonin at night can make you feel less tired and help you sleep better when you travel across time zones. It works best if you take it at the right time for your new time zone. Always talk to a doctor before using it.",
+      "released": true
+    },
+    {
+      "q": "Does taking magnesium improve the symptoms of depression?",
+      "answer": "Some studies show that magnesium might help with depression. It can help the brain work better. But more research is needed. It's not a cure. Always talk to a doctor before taking any new supplement. They can tell you if it's safe for you.",
+      "released": true
+    },
+    {
+      "q": "Does biotin help with hair loss? Does biotin make hair grow faster?",
+      "answer": "Biotin is a vitamin that some people think helps hair grow and stops hair loss. But, studies show that biotin does not really help most people with hair loss or make hair grow faster. Most people already get enough biotin from their food. If you have a biotin deficiency, taking biotin might help. But for most young adults, extra biotin won’t change hair growth much. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does taking supplements with omega-3 fatty acids reduce the risk of heart attack, stroke or other sudden cardiovascular problems? Does it lower the risk of dying prematurely?",
+      "answer": "Research shows that omega-3 fatty acids might help lower the risk of heart problems like heart attacks and strokes. They can also help lower the risk of dying early from heart issues. But, it's important to get these fats from food first, like fish. Supplements can help, but they are not a magic fix. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Can taking dietary supplements with omega-3 fatty acids prevent further heart attacks or strokes if one has already had a heart attack? In this case, does it lower the risk of dying prematurely?",
+      "answer": "Research shows that omega-3 fatty acids might help a little. They can lower the chance of having another heart attack or stroke. They may also lower the risk of dying too soon. But, they don't make a huge difference. It's still very important to eat healthy, exercise, and follow your doctor's advice. Always talk to your doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does taking vitamin K lower the risk of spinal fractures in older women?",
+      "answer": "Research shows that vitamin K might help lower the risk of spinal fractures in older women. It helps make bones stronger. But, it's not a magic fix. Eating foods rich in vitamin K, like leafy greens, is good. Always talk to a doctor before taking any new supplement. They can tell you if it's right for you.",
+      "released": true
+    },
+    {
+      "q": "Does taking vitamin K lower the risk of other bone fractures in older women?",
+      "answer": "Research shows that vitamin K can help older women with bone health. It may lower the risk of some bone fractures. But it does not help with all types of fractures. It is best to talk to a doctor before taking any new supplement. They can tell you if it is right for you.",
+      "released": true
+    },
+    {
+      "q": "Can vitamin D supplements prevent colds, flu, colds, and other viral respiratory illnesses when there is no or only a mild deficiency of vitamin D?",
+      "answer": "Research shows that taking vitamin D supplements does not help much if you have no or only a mild lack of vitamin D. It does not stop colds, flu, or other viral respiratory illnesses. Eating healthy foods and getting enough sunlight are better ways to stay healthy. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does magnesium help with period pain?",
+      "answer": "Some studies show that magnesium can help reduce period pain. It works by relaxing the muscles in the uterus. This can make cramps less severe. More research is needed to be sure. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Do turmeric preparations alleviate the symptoms of knee osteoarthritis (\"joint wear\") better than a placebo?",
+      "answer": "Research shows that turmeric might help a bit with knee pain from osteoarthritis. It may work better than a placebo. But, the effects are small. More studies are needed to be sure. Always talk to a doctor before using any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Do turmeric preparations relieve the symptoms of rheumatoid arthritis (\"rheumatism\") better than a placebo or painkiller?",
+      "answer": "Some studies show that turmeric might help with the pain and swelling of rheumatoid arthritis. It may work as well as some painkillers. But more research is needed to be sure. Always talk to a doctor before using turmeric or any supplement for health problems.",
+      "released": true
+    },
+    {
+      "q": "Does the intake of omega-3 fatty acids improve the clinical picture in multiple sclerosis (MS) or does this inhibit progression of the disease?",
+      "answer": "Research shows that omega-3 fatty acids might help people with multiple sclerosis (MS). They can reduce swelling and make symptoms less severe. But, they do not stop the disease from getting worse. More studies are needed to be sure. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does taking probiotics facilitate weight loss to any significant degree?",
+      "answer": "Research shows that probiotics may help a little with weight loss. They are good for gut health. But, they are not a magic pill. Eating healthy food and exercising are still the best ways to lose weight. Some people may see small changes. But it is not a big difference for everyone. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does taking vitamin D improve symptoms in the most common form of psoriasis?",
+      "answer": "Research shows that taking vitamin D can help some people with psoriasis. It may make their skin look better. But it does not work for everyone. It is best to talk to a doctor before taking any new supplement. They can tell you if it is right for you.",
+      "released": true
+    },
+    {
+      "q": "Does taking fish oil with omega-3 fatty acids improve the symptoms of various forms of psoriasis more than a placebo?",
+      "answer": "Research shows that fish oil with omega-3 fatty acids can help some people with psoriasis. It may reduce redness, scaling, and itching. But it does not work for everyone. Some studies show only a small improvement compared to a placebo. More research is needed to know for sure how much it helps. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Is calcium from Japanese coral safe and effective in preventing disease?",
+      "answer": "Calcium from Japanese coral is often used as a dietary supplement. Research shows it can help keep bones strong. It is generally safe when taken as directed. But, it's important to talk to a doctor before starting any new supplement. Too much calcium can cause problems. Always follow the recommended dose. Eating a balanced diet with calcium-rich foods is also a good idea.",
+      "released": true
+    },
+    {
+      "q": "Does taking vitamin C prevent motion sickness?",
+      "answer": "There is no strong proof that vitamin C stops motion sickness. Some small studies show it might help a little. But most research does not support this. If you get motion sickness, other methods like ginger or special medicines might work better. Always talk to a doctor before trying new supplements.",
+      "released": true
+    },
+    {
+      "q": "Does curcumin protect healthy people from mental impairment or even from developing dementia?",
+      "answer": "Research shows that curcumin, found in turmeric, might help brain health. It may lower the risk of mental decline. But, it is not a sure way to stop dementia. More studies are needed. Healthy habits like good diet, exercise, and mental activities are still the best ways to keep the brain healthy. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does curcumin protect people with already diagnosed dementia from further decline in mental abilities?",
+      "answer": "Research shows that curcumin might help slow down the decline in mental abilities for people with dementia. It is not a cure, but it can help a bit. More studies are needed to be sure. Always talk to a doctor before taking any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Do pregnant women who take vitamin D have a lower risk of preterm birth?",
+      "answer": "Research shows that taking vitamin D during pregnancy might help lower the risk of preterm birth. Preterm birth means the baby is born too early. Vitamin D is good for both the mom and the baby. It helps with bone health and the immune system. But, it's important to talk to a doctor before taking any supplements. They can tell you the right amount to take.",
+      "released": true
+    },
+    {
+      "q": "Do pregnant women who take vitamin D in combination with calcium have a lower risk of preterm birth?",
+      "answer": "Research shows that taking vitamin D with calcium during pregnancy might help. It may lower the risk of having a baby too early. This is called preterm birth. But, it's important to talk to a doctor before starting any new supplements. They can give the best advice for a healthy pregnancy.",
+      "released": true
+    },
+    {
+      "q": "Can turmeric relieve the symptoms of depression?",
+      "answer": "Some studies show that turmeric might help with depression. Turmeric has a part called curcumin. Curcumin can make people feel better. But, more research is needed. It is not a sure thing yet. Always talk to a doctor before trying new supplements. They can help you make a good choice.",
+      "released": true
+    },
+    {
+      "q": "Does ginseng improve mental performance in healthy individuals and patients with Alzheimer's dementia?",
+      "answer": "Research shows mixed results. Some studies say ginseng might help with memory and thinking in healthy people. But other studies do not find a big difference. For people with Alzheimer's, the results are not clear. Some small studies show a little help, but more research is needed. Always talk to a doctor before using ginseng or any supplement.",
+      "released": true
+    },
+    {
+      "q": "Can probiotics prevent diarrhea after treatment with antibiotics?",
+      "answer": "Yes, probiotics can help. Antibiotics can upset the balance of good and bad bacteria in your gut. This can lead to diarrhea. Probiotics are good bacteria that can help restore this balance. Studies show that taking probiotics while on antibiotics can lower the chance of getting diarrhea. It’s best to take them as directed by a doctor.",
+      "released": true
+    },
+    {
+      "q": "Can capsules with omega-3 fatty acids from fish oil relieve depression?",
+      "answer": "Some studies show that omega-3 fatty acids from fish oil can help with depression. They may work best when used with other treatments. Not all people see the same results. It's important to talk to a doctor before starting any new supplement. They can help you decide if it's right for you.",
+      "released": true
+    },
+    {
+      "q": "Does extra folic acid in men help prevent birth defects in children?",
+      "answer": "Yes, extra folic acid in men can help prevent birth defects in children. Research shows that folic acid is important for healthy sperm. Healthy sperm can lead to fewer birth defects. Men who take folic acid supplements may have better sperm. This can help when trying to have a baby. It is good for both men and women to take folic acid before and during pregnancy. This helps keep the baby healthy.",
+      "released": true
+    },
+    {
+      "q": "Does calcium help with allergy?",
+      "answer": "There is no strong proof that calcium helps with allergies. Calcium is good for strong bones and teeth. But, it does not fight allergy symptoms like sneezing or a runny nose. If you have allergies, talk to a doctor. They can give you the best advice on what to do. Eating healthy and taking vitamins as told by a doctor is a good idea.",
+      "released": true
+    },
+    {
+      "q": "Can taking vitamin D relieve chronic pain?",
+      "answer": "Some studies show that vitamin D might help with chronic pain. People with low vitamin D often feel more pain. Taking vitamin D can help raise their levels and reduce pain. But it does not work for everyone. More research is needed to be sure. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does regular vitamin D intake lower the risk of cancer in adults?",
+      "answer": "Some studies say that vitamin D might help lower the risk of cancer. But other studies do not show this. More research is needed to be sure. It is good to get enough vitamin D for strong bones and overall health. But we cannot say for sure that it will lower cancer risk. Talk to a doctor before taking extra vitamin D.",
+      "released": true
+    },
+    {
+      "q": "Does taking probiotics during pregnancy and early life protect children from atopic dermatitis?",
+      "answer": "Research shows mixed results. Some studies say probiotics might help lower the risk of atopic dermatitis in children. Others show no clear benefit. More research is needed to be sure. Always talk to a doctor before using any supplements during pregnancy or for young children.",
+      "released": true
+    },
+    {
+      "q": "Does turmeric prevent or cure cancer?",
+      "answer": "There is no strong proof that turmeric can prevent or cure cancer. Some studies show it might help, but more research is needed. Turmeric has a compound called curcumin, which might fight cancer cells. But, it's not a sure thing. Always talk to a doctor before using turmeric or any supplement to treat health issues.",
+      "released": true
+    },
+    {
+      "q": "Can the consumption of caffeine during pregnancy harm the unborn child?",
+      "answer": "Yes, drinking too much caffeine during pregnancy can be bad for the baby. It can slow down the baby's growth. It might also lead to a low birth weight. Some studies show it could raise the chance of miscarriage. Most doctors say pregnant women should have no more than 200 mg of caffeine a day. That is about one small cup of coffee. It's best to talk to a doctor about how much caffeine is safe.",
+      "released": true
+    },
+    {
+      "q": "Can too much iodine cause autoimmune thyroid disease and consequently hypothyroidism?",
+      "answer": "Yes, too much iodine can cause problems. It can lead to autoimmune thyroid disease. This means your body attacks your thyroid by mistake. This can cause hypothyroidism, where your thyroid does not make enough hormones. It's important to get the right amount of iodine. Too little or too much can be bad. Always talk to a doctor before taking iodine supplements.",
+      "released": true
+    },
+    {
+      "q": "Is the administration of magnesium through the skin effective?",
+      "answer": "Research shows that putting magnesium on the skin can help some people. It might help with muscle cramps and sleep. But it does not work for everyone. It is not as strong as taking magnesium pills. Some people might not feel any change. It is safe for most people, but it is best to talk to a doctor first.",
+      "released": true
+    },
+    {
+      "q": "Does taking magnesium salts decrease the frequency and intensity of muscle cramps with unknown cause?",
+      "answer": "Research shows that taking magnesium salts can help lower the number and strength of muscle cramps. This is especially true for people who don't know why they get cramps. Magnesium helps muscles work better and relax. It's good for people who don't get enough magnesium from their food. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does taking magnesium salts reduce the frequency and intensity of exercise-induced muscle cramps during sports?",
+      "answer": "Research shows that taking magnesium salts can help reduce muscle cramps. It might lower how often and how bad the cramps are. This is especially true for people who don't get enough magnesium in their diet. But, it's important to talk to a doctor before starting any new supplement. This is to make sure it's safe for you.",
+      "released": true
+    },
+    {
+      "q": "Does taking magnesium salts reduce the frequency and intensity of muscle cramps in pregnancy?",
+      "answer": "Research shows that taking magnesium salts can help reduce muscle cramps during pregnancy. It works by relaxing the muscles. Many pregnant women find relief when they take magnesium. It is safe for most women, but it's good to talk to a doctor first. This way, you can be sure it's right for you.",
+      "released": true
+    },
+    {
+      "q": "Does vitamin D protect against dementia or memory loss?",
+      "answer": "Some studies show that vitamin D might help protect against dementia or memory loss. But the results are not clear. More research is needed. It's important to get enough vitamin D for overall health. You can get it from sunlight, certain foods, and supplements. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Do vitamin E supplements increase the likelihood of early death?",
+      "answer": "Some studies show that taking too much vitamin E can be bad. It might make you more likely to die early. But not all studies agree. Most people get enough vitamin E from food. It's in things like nuts, seeds, and green leafy vegetables. If you eat a balanced diet, you likely don't need extra vitamin E. Always talk to a doctor before taking any supplements.",
+      "released": true
+    },
+    {
+      "q": "Does glucosamine prolong life?",
+      "answer": "There is no strong proof that glucosamine makes people live longer. Some studies show it might help joints, but not life length. More research is needed to know for sure. Always talk to a doctor before taking any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does caffeine make us die sooner?",
+      "answer": "No, caffeine does not make us die sooner. Research shows that moderate caffeine use is safe for most people. It can even have some health benefits. Too much caffeine can cause problems like trouble sleeping or a fast heartbeat. But in normal amounts, like one or two cups of coffee a day, it is usually fine. Always talk to a doctor if you have concerns about how much caffeine you are using.",
+      "released": true
+    },
+    {
+      "q": "Do fish oil capsules promote prostate cancer?",
+      "answer": "There is no strong proof that fish oil capsules cause prostate cancer. Some studies show no link. Others show a small risk. Most experts say fish oil is safe for most people. It has many health benefits. Always talk to a doctor before starting any new supplement. This is especially true if you have a family history of prostate cancer.",
+      "released": true
+    },
+    {
+      "q": "Can coenzyme Q10 lead to a rejuvenation of the skin's appearance?",
+      "answer": "Some studies show that coenzyme Q10 might help make skin look younger. It can help reduce wrinkles and make skin smoother. It works by fighting damage from free radicals and boosting the skin's defense. But more research is needed to be sure. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Can taking selenium prevent cancer?",
+      "answer": "Research shows that selenium might help lower the risk of some cancers. But, it is not a sure way to prevent cancer. Eating foods rich in selenium, like Brazil nuts and fish, is good. But taking too much selenium in pill form can be harmful. Always talk to a doctor before starting any new supplement.",
+      "released": true
+    },
+    {
+      "q": "Does taking vitamin D supplements during pregnancy increase the risk of food allergy for the unborn child?",
+      "answer": "Research shows that taking vitamin D during pregnancy does not increase the risk of food allergies in the unborn child. Some studies even suggest that it might help lower the risk. Always talk to a doctor before starting any new supplement during pregnancy.",
+      "released": true
+    },
+    {
+      "q": "Do omega-3 fatty acids or a diet rich in fish help with rheumatoid arthritis?",
+      "answer": "Some studies show that omega-3 fatty acids can help with rheumatoid arthritis. They may reduce joint pain and stiffness. Fish like salmon, mackerel, and sardines are rich in omega-3s. Adding these fish to your diet might help. But, it's important to talk to a doctor before making big changes to your diet or starting any new supplements.",
+      "released": true
+    }
+  ]
+}
